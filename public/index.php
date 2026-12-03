@@ -162,15 +162,15 @@
   .login-hint { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
   /* ── APP SHELL (GLASS BENTO GRID ARCHITECTURE + AMBIENT MOTION) ── */
-  #app-view { position: relative; display: none; height: 100vh; overflow: hidden; background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 45%, #eff6ff 100%); }
-  #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-1.jpg') center/cover no-repeat; opacity: 0.07; pointer-events: none; z-index: 0; animation: pnsMotion 34s ease-in-out infinite alternate; }
+  #app-view { position: relative; display: none; height: 100vh; overflow: hidden; background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 48%, #ecfeff 100%); }
+  #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-app.jpg') center/cover no-repeat; opacity: 0.28; pointer-events: none; z-index: 0; animation: pnsMotion 34s ease-in-out infinite alternate; }
   .app-ambient { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .amb-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.36; will-change: transform; }
+  .amb-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.38; will-change: transform; }
   .amb-orb.o1 { width: 420px; height: 420px; top: -110px; right: 8%; background: radial-gradient(circle, rgba(16,185,129,0.45), transparent 70%); animation: orbFloat1 18s ease-in-out infinite alternate; }
   .amb-orb.o2 { width: 380px; height: 380px; bottom: -100px; left: 22%; background: radial-gradient(circle, rgba(14,165,233,0.35), transparent 70%); animation: orbFloat2 22s ease-in-out infinite alternate; }
   body.logged-in #app-view { display: flex; }
 
-  .sidebar { position: relative; z-index: 2; width: 236px; flex-shrink: 0; background: rgba(255,255,255,0.78); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-right: 1px solid rgba(226,232,240,0.85); display: flex; flex-direction: column; height: 100vh; }
+  .sidebar { position: relative; z-index: 2; width: 236px; flex-shrink: 0; background: rgba(255,255,255,0.68); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border-right: 1px solid rgba(255,255,255,0.75); display: flex; flex-direction: column; height: 100vh; }
   .side-head { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(226,232,240,0.65); }
   .side-head > div { min-width: 0; }
   .side-head .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
@@ -195,7 +195,7 @@
   .foot-actions { display: flex; gap: 2px; }
 
   .main { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: transparent; }
-  .topbar { height: 56px; flex-shrink: 0; background: rgba(255,255,255,0.76); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid rgba(226,232,240,0.85); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .topbar { height: 56px; flex-shrink: 0; background: rgba(255,255,255,0.66); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid rgba(255,255,255,0.75); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .tb-menu-btn { display: none; }
   .tb-title { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -210,21 +210,21 @@
   .cal-nav-grp { display: flex; align-items: center; gap: 8px; }
   .cal-month-title { font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; min-width: 155px; }
   .cal-meta { font-size: 12.5px; color: var(--muted); }
-  .filter-pills { display: flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); padding: 3px; border-radius: 8px; }
+  .filter-pills { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.68); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.8); padding: 3px; border-radius: 8px; }
   .fpill { border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 500; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
   .fpill.active { background: var(--brand-soft); color: var(--brand); }
 
   .cal-layout { display: grid; grid-template-columns: 1.08fr 1.25fr; gap: 16px; align-items: start; }
-  .card { background: rgba(255,255,255,0.82); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.8); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,0.04); transition: box-shadow 0.2s, border-color 0.2s; }
-  .card:hover { box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
-  .dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--border); background: #fcfcfd; }
+  .card { background: rgba(255,255,255,0.68); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(255,255,255,0.82); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(15,23,42,0.05); transition: box-shadow 0.2s, border-color 0.2s; }
+  .card:hover { box-shadow: 0 8px 26px rgba(15,23,42,0.07); }
+  .dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid rgba(226,232,240,0.7); background: rgba(255,255,255,0.45); }
   .dow-cell { text-align: center; padding: 9px 4px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--border); gap: 1px; }
-  .cal-day { background: var(--surface); min-width: 0; overflow: hidden; min-height: 92px; padding: 7px 6px; border: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; vertical-align: top; transition: background 0.12s, box-shadow 0.12s; }
-  .cal-day:hover:not(.is-empty) { background: #f1f5f9; }
-  .cal-day.is-empty { background: #fafafa; cursor: default; }
-  .cal-day.is-wkd { background: #fcfcfd; }
-  .cal-day.is-sel { background: var(--brand-soft); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: rgba(203,213,225,0.45); gap: 1px; }
+  .cal-day { background: rgba(255,255,255,0.62); min-width: 0; overflow: hidden; min-height: 92px; padding: 7px 6px; border: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; vertical-align: top; transition: background 0.12s, box-shadow 0.12s; }
+  .cal-day:hover:not(.is-empty) { background: rgba(255,255,255,0.86); }
+  .cal-day.is-empty { background: rgba(248,250,252,0.42); cursor: default; }
+  .cal-day.is-wkd { background: rgba(248,250,252,0.52); }
+  .cal-day.is-sel { background: rgba(240,253,250,0.88); box-shadow: inset 0 0 0 1.5px var(--brand); }
   .day-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 500; color: var(--ink); }
   .cal-day.is-wkd .day-num { color: var(--muted); }
   .cal-day.is-holiday .day-num { color: var(--red); font-weight: 600; }
@@ -295,7 +295,7 @@
   .day-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .day-head h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
   .day-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-  .room-cols-head { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--border); background: #fcfcfd; }
+  .room-cols-head { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgba(226,232,240,0.7); background: rgba(255,255,255,0.45); }
   .rch-cell { padding: 9px 6px; font-size: 11.5px; font-weight: 600; color: var(--ink); text-align: center; border-left: 1px solid var(--border-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rch-cell:first-child { border-left: none; color: var(--muted); }
   .rch-cell.active { color: var(--brand); background: var(--brand-soft); }
