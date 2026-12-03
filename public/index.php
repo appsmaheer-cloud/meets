@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ruang Meeting — PT Pratama Nusantara Sakti</title>
+<title>General Support — PT Pratama Nusantara Sakti</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,12 +25,12 @@
     --blue-bg: #eff6ff;
     --amber: #d97706;
     --amber-bg: #fffbeb;
-    --room-b: #1d4ed8;
-    --room-b-bg: #eff6ff;
-    --room-k: #0284c7;
-    --room-k-bg: #f0f9ff;
-    --room-v: #4f46e5;
-    --room-v-bg: #eef2ff;
+    --room-b: #0284c7;
+    --room-b-bg: #e0f2fe;
+    --room-k: #059669;
+    --room-k-bg: #d1fae5;
+    --room-v: #6d28d9;
+    --room-v-bg: #ede9fe;
     --red: #dc2626;
     --red-bg: #fef2f2;
     --red-bd: #fecaca;
@@ -334,9 +334,41 @@
   .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
   .slot-busy { border: 1px solid rgba(226,232,240,0.8); border-left: 4px solid var(--brand); border-radius: 10px; padding: 8px 10px; background: #fcfdfd; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-width: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: transform 0.16s, box-shadow 0.16s; }
   .slot-busy:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,23,42,0.08); }
-  .slot-busy.b-besar { border-left-color: #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe; }
-  .slot-busy.b-kecil { border-left-color: #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bae6fd; }
-  .slot-busy.b-virtual { border-left-color: #4f46e5; background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
+  .slot-busy.b-besar { border-left-color: #0284c7; background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%); border-color: #7dd3fc; }
+  .slot-busy.b-kecil { border-left-color: #059669; background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; }
+  .slot-busy.b-virtual { border-left-color: #6d28d9; background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%); border-color: #c4b5fd; }
+  .slot-busy.is-now, .gantt-ev.is-now { box-shadow: 0 0 0 2px #ef4444, 0 4px 12px rgba(239,68,68,0.22); }
+  .zoom-chip { display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #7c3aed; color: #ffffff; margin-left: 4px; vertical-align: middle; }
+
+  /* ── GANTT CHART MINGGUAN (GOOGLE CALENDAR STYLE) ── */
+  .gantt-wrap { display: none; }
+  .gantt-wrap.show { display: block; }
+  .gantt-scroll { overflow-x: auto; }
+  .gantt-head { display: grid; grid-template-columns: 58px repeat(7, minmax(120px, 1fr)); border-bottom: 1px solid rgba(226,232,240,0.85); background: rgba(255,255,255,0.65); }
+  .gantt-hcell { padding: 10px 6px; text-align: center; border-left: 1px solid rgba(226,232,240,0.55); }
+  .gantt-hcell:first-child { border-left: none; font-size: 11px; font-weight: 600; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+  .gantt-dow { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .gantt-dnum { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+  .gantt-hcell.is-today .gantt-dow { color: var(--brand); }
+  .gantt-hcell.is-today .gantt-dnum { background: var(--brand); color: #ffffff; box-shadow: 0 3px 10px rgba(37,99,235,0.32); }
+  .gantt-hcell.is-hol .gantt-dnum { color: var(--red); }
+  .gantt-body { display: grid; grid-template-columns: 58px repeat(7, minmax(120px, 1fr)); position: relative; min-height: 520px; }
+  .gantt-times { display: flex; flex-direction: column; }
+  .gantt-tcell { height: 52px; font-size: 11px; font-weight: 500; color: var(--muted); text-align: center; padding-top: 4px; border-bottom: 1px solid rgba(226,232,240,0.5); font-variant-numeric: tabular-nums; }
+  .gantt-col { position: relative; border-left: 1px solid rgba(226,232,240,0.6); height: 520px; background: rgba(255,255,255,0.42); }
+  .gantt-col.is-today { background: rgba(239,246,255,0.48); }
+  .gantt-hslot { height: 52px; border-bottom: 1px solid rgba(226,232,240,0.45); cursor: pointer; transition: background 0.12s; }
+  .gantt-hslot:hover { background: rgba(37,99,235,0.06); }
+  .gantt-ev { position: absolute; left: 4px; right: 4px; border-radius: 8px; padding: 5px 7px; color: #ffffff; font-size: 11px; line-height: 1.3; overflow: hidden; cursor: pointer; z-index: 2; box-shadow: 0 2px 8px rgba(15,23,42,0.12); transition: transform 0.14s, box-shadow 0.14s; }
+  .gantt-ev:hover { transform: scale(1.015); box-shadow: 0 6px 16px rgba(15,23,42,0.18); z-index: 5; }
+  .gantt-ev.g-besar { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+  .gantt-ev.g-kecil { background: linear-gradient(135deg, #059669, #10b981); }
+  .gantt-ev.g-virtual { background: linear-gradient(135deg, #6d28d9, #7c3aed); }
+  .gantt-ev-t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gantt-ev-m { font-size: 10px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gantt-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid rgba(226,232,240,0.75); font-size: 11.5px; color: var(--body); background: rgba(255,255,255,0.55); }
+  .gantt-leg-it { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+  .gantt-leg-sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
   .sb-time { font-size: 10.5px; font-weight: 600; color: var(--body); opacity: 0.85; font-variant-numeric: tabular-nums; }
   .sb-title { font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sb-meta { font-size: 11px; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -456,8 +488,8 @@
           <img src="favicon.png" alt="Logo PNS" class="brand-logo">
         </div>
         <div>
-          <div class="brand-name">Pratama Nusantara Sakti</div>
-          <div class="brand-sub">Maheer Apps &middot; General Services</div>
+          <div class="brand-name">General Support</div>
+          <div class="brand-sub">PT Pratama Nusantara Sakti</div>
         </div>
       </div>
 
@@ -508,7 +540,7 @@
         <img src="favicon.png" alt="Logo PNS" class="brand-logo">
       </div>
       <div>
-        <div class="brand-name">Maheer Apps</div>
+        <div class="brand-name">General Support</div>
         <div class="brand-sub">PT Pratama Nusantara Sakti</div>
       </div>
     </div>
@@ -537,15 +569,15 @@
             <span class="nav-sub-lbl">Semua Ruangan</span>
           </button>
           <button type="button" class="nav-sub" data-v="calendar" data-rf="besar" onclick="openRoomCategory('besar')">
-            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#2563eb"></span>Ruang Besar (10)</span>
+            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#0284c7"></span>Ruang Besar (10)</span>
             <span class="nav-sub-cnt" id="nb-besar">0</span>
           </button>
           <button type="button" class="nav-sub" data-v="calendar" data-rf="kecil" onclick="openRoomCategory('kecil')">
-            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#0284c7"></span>Ruang Kecil (4)</span>
+            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#10b981"></span>Ruang Kecil (4)</span>
             <span class="nav-sub-cnt" id="nb-kecil">0</span>
           </button>
           <button type="button" class="nav-sub" data-v="calendar" data-rf="virtual" onclick="openRoomCategory('virtual')">
-            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#4f46e5"></span>Zoom Virtual</span>
+            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#7c3aed"></span>Zoom Virtual</span>
             <span class="nav-sub-cnt" id="nb-virtual">0</span>
           </button>
           <button type="button" class="nav-sub" data-v="mine" onclick="switchView('mine')">
@@ -690,10 +722,10 @@
 
         <div class="cal-bar">
           <div class="cal-nav-grp">
-            <button type="button" class="btn btn-ghost btn-icon" onclick="shiftMonth(-1)" aria-label="Bulan sebelumnya">
+            <button type="button" class="btn btn-ghost btn-icon" onclick="shiftPeriod(-1)" aria-label="Sebelumnya">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button type="button" class="btn btn-ghost btn-icon" onclick="shiftMonth(1)" aria-label="Bulan berikutnya">
+            <button type="button" class="btn btn-ghost btn-icon" onclick="shiftPeriod(1)" aria-label="Berikutnya">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
             <button type="button" class="btn btn-ghost" onclick="goToday()">Hari ini</button>
@@ -703,15 +735,31 @@
             </div>
           </div>
 
-          <div class="filter-pills" role="group" aria-label="Filter ruangan">
-            <button type="button" class="fpill active" data-rf="all" onclick="setRoomFilter('all')">Semua</button>
-            <button type="button" class="fpill" data-rf="besar" onclick="setRoomFilter('besar')">Besar</button>
-            <button type="button" class="fpill" data-rf="kecil" onclick="setRoomFilter('kecil')">Kecil</button>
-            <button type="button" class="fpill" data-rf="virtual" onclick="setRoomFilter('virtual')">Zoom</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="filter-pills" role="group" aria-label="Mode tampilan">
+              <button type="button" class="fpill active" data-cm="month" onclick="setCalMode('month')">Bulanan</button>
+              <button type="button" class="fpill" data-cm="gantt" onclick="setCalMode('gantt')">Gantt Mingguan</button>
+            </div>
+            <div class="filter-pills" role="group" aria-label="Filter ruangan">
+              <button type="button" class="fpill active" data-rf="all" onclick="setRoomFilter('all')">Semua</button>
+              <button type="button" class="fpill" data-rf="besar" onclick="setRoomFilter('besar')">Besar</button>
+              <button type="button" class="fpill" data-rf="kecil" onclick="setRoomFilter('kecil')">Kecil</button>
+              <button type="button" class="fpill" data-rf="virtual" onclick="setRoomFilter('virtual')">Zoom</button>
+            </div>
           </div>
         </div>
 
-        <div class="cal-layout">
+        <div class="card gantt-wrap" id="gantt-wrap">
+          <div class="gantt-scroll" id="gantt-board"></div>
+          <div class="gantt-legend">
+            <span class="gantt-leg-it"><span class="gantt-leg-sw" style="background:#0284c7"></span>Ruang Besar (10)</span>
+            <span class="gantt-leg-it"><span class="gantt-leg-sw" style="background:#10b981"></span>Ruang Kecil (4)</span>
+            <span class="gantt-leg-it"><span class="gantt-leg-sw" style="background:#7c3aed"></span>Zoom Virtual</span>
+            <span class="gantt-leg-it"><span class="gantt-leg-sw" style="background:#ef4444"></span>Sedang Berlangsung</span>
+          </div>
+        </div>
+
+        <div class="cal-layout" id="cal-layout">
           <div class="card">
             <div class="dow-row">
               <div class="dow-cell">Sen</div><div class="dow-cell">Sel</div><div class="dow-cell">Rab</div>
@@ -1476,7 +1524,7 @@
       else b.classList.toggle('active', bv === v);
     });
     var titles = { calendar: 'Kalender Meeting', mine: 'Tabel Jadwal Meeting', 'edoc-out': 'E-DOC · Dokumen Keluar', 'edoc-in': 'E-DOC · Dokumen Masuk', users: 'Pengguna & Akses Modul' };
-    document.getElementById('tb-title').textContent = titles[v] || 'Maheer Apps Portal';
+    document.getElementById('tb-title').textContent = titles[v] || 'General Support Portal';
 
     var topBtn = document.getElementById('btn-top-primary');
     var topLbl = document.getElementById('btn-top-lbl');
@@ -1523,6 +1571,7 @@
       });
       renderCalendar();
       renderDaySlots();
+      renderGanttWeek();
       renderMine();
       updateKpis();
       if (showNotice) toast('Jadwal diperbarui (' + _bookings.length + ' data).', 'ok');
@@ -1536,6 +1585,27 @@
     return 'besar';
   }
 
+  var _calMode = 'month';
+  window.setCalMode = function (mode) {
+    _calMode = mode === 'gantt' ? 'gantt' : 'month';
+    document.querySelectorAll('.fpill[data-cm]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-cm') === _calMode); });
+    var gw = document.getElementById('gantt-wrap');
+    var cl = document.getElementById('cal-layout');
+    if (gw) gw.classList.toggle('show', _calMode === 'gantt');
+    if (cl) cl.style.display = _calMode === 'gantt' ? 'none' : '';
+    if (_calMode === 'gantt') renderGanttWeek();
+    else renderCalendar();
+  };
+  window.shiftPeriod = function (delta) {
+    if (_calMode === 'gantt') {
+      var parts = (_selDate || toYmd(new Date())).split('-');
+      var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + delta * 7);
+      _curY = dt.getFullYear(); _curM = dt.getMonth(); _selDate = toYmd(dt);
+      renderGanttWeek(); renderCalendar(); renderDaySlots(); updateKpis();
+      return;
+    }
+    shiftMonth(delta);
+  };
   window.shiftMonth = function (delta) {
     _curM += delta;
     if (_curM < 0) { _curM = 11; _curY--; }
@@ -1546,7 +1616,7 @@
   window.goToday = function () {
     var n = new Date();
     _curY = n.getFullYear(); _curM = n.getMonth(); _selDate = toYmd(n);
-    renderCalendar(); renderDaySlots(); updateKpis();
+    renderCalendar(); renderDaySlots(); renderGanttWeek(); updateKpis();
   };
   window.toggleAcc = function (id) {
     var el = document.getElementById(id);
@@ -1576,6 +1646,7 @@
     else if (rf === 'kecil') setDayRoom('Ruang Meeting Kecil');
     else if (rf === 'virtual') setDayRoom('Ruang Virtual (Zoom)');
     renderCalendar();
+    renderGanttWeek();
   };
   window.setBallFilter = function (bf) {
     _ballFilter = bf;
@@ -1642,7 +1713,12 @@
     animNum(document.getElementById('kpi-month'), monthCnt);
     animNum(document.getElementById('kpi-today'), todayCnt);
     var fEl = document.getElementById('kpi-free'); if (fEl) fEl.textContent = freeTotal + ' / 30';
-    var bar = document.getElementById('kpi-free-bar'); if (bar) bar.style.width = Math.round((freeTotal / 30) * 100) + '%';
+    var pctFree = Math.round((freeTotal / 30) * 100);
+    var bar = document.getElementById('kpi-free-bar');
+    if (bar) {
+      bar.style.width = pctFree + '%';
+      bar.style.background = pctFree >= 50 ? '#10b981' : (pctFree >= 25 ? '#f59e0b' : '#ef4444');
+    }
     animNum(document.getElementById('kpi-mine'), mineCnt);
     var nb = document.getElementById('nb-mine');
     if (nb) { nb.textContent = mineCnt; nb.style.display = mineCnt > 0 ? 'inline-block' : 'none'; }
@@ -1779,8 +1855,14 @@
         var myN = _session ? String(_session.nama || '').toLowerCase() : '';
         var canEdit = _session && (_session.isAdmin || hit.isMine || Number(hit.user_id) === Number(_session.id) || (myN && String(hit.person || '').toLowerCase().indexOf(myN) !== -1));
         var spanTime = String(hit.start || '').substring(11, 16) + '–' + String(hit.end || '').substring(11, 16);
-        html += '<div class="slot-busy b-' + rm.key + '" style="grid-column:' + colIdx + ';grid-row:' + rStart + ' / ' + rEnd + '" onclick="openBookingDetail(\'' + esc(hit.reqNum) + '\')" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
-          + '<div><div class="sb-time">' + esc(spanTime) + '</div>'
+        var nowChk = new Date();
+        var curMin = nowChk.getHours() * 60 + nowChk.getMinutes();
+        var sMin = parseInt(String(hit.start || '').substring(11, 13), 10) * 60 + (parseInt(String(hit.start || '').substring(14, 16), 10) || 0);
+        var eMin = parseInt(String(hit.end || '').substring(11, 13), 10) * 60 + (parseInt(String(hit.end || '').substring(14, 16), 10) || 0);
+        var isNow = _selDate === toYmd(nowChk) && curMin >= sMin && curMin < eMin;
+        var zTag = hit.pakaiZoom && rm.key !== 'virtual' ? '<span class="zoom-chip">Zoom</span>' : '';
+        html += '<div class="slot-busy b-' + rm.key + (isNow ? ' is-now' : '') + '" style="grid-column:' + colIdx + ';grid-row:' + rStart + ' / ' + rEnd + '" onclick="openBookingDetail(\'' + esc(hit.reqNum) + '\')" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
+          + '<div><div class="sb-time">' + esc(spanTime) + (isNow ? ' · LIVE' : '') + zTag + '</div>'
           + '<div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
           + '<div class="sb-meta">' + esc((hit.person || '-').split(' ')[0]) + (hit.section ? ' · ' + esc(hit.section) : '') + '</div></div>'
           + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn" style="padding:2px 7px;font-size:10.5px" onclick="event.stopPropagation();openRescheduleModal(\'' + esc(hit.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" style="padding:2px 7px;font-size:10.5px" onclick="event.stopPropagation();cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
@@ -1803,6 +1885,102 @@
     }
     html += '</div>';
     document.getElementById('slot-list').innerHTML = html;
+  }
+
+  function renderGanttWeek() {
+    var board = document.getElementById('gantt-board');
+    if (!board) return;
+    var parts = (_selDate || toYmd(new Date())).split('-');
+    var base = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var dow0 = (base.getDay() + 6) % 7;
+    var mon = new Date(base.getFullYear(), base.getMonth(), base.getDate() - dow0);
+    var days = [];
+    var dowLbls = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+    for (var i = 0; i < 7; i++) {
+      var dObj = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+      days.push({ ymd: toYmd(dObj), num: dObj.getDate(), dow: dowLbls[i], m: dObj.getMonth(), y: dObj.getFullYear() });
+    }
+    var todayStr = toYmd(new Date());
+    var nowD = new Date();
+    var curMin = nowD.getHours() * 60 + nowD.getMinutes();
+
+    if (_calMode === 'gantt') {
+      document.getElementById('cal-month-lbl').textContent = days[0].num + ' – ' + days[6].num + ' ' + MONTHS_ID[days[6].m] + ' ' + days[6].y;
+    }
+
+    var weekCount = 0;
+    var head = '<div class="gantt-head"><div class="gantt-hcell">WIB</div>';
+    days.forEach(function (dy) {
+      var hol = HOLIDAYS_ID[dy.ymd] || '';
+      var cls = 'gantt-hcell' + (dy.ymd === todayStr ? ' is-today' : '') + (hol ? ' is-hol' : '');
+      head += '<div class="' + cls + '"' + (hol ? ' title="' + esc(hol) + '"' : '') + '>'
+        + '<div class="gantt-dow">' + dy.dow + '</div>'
+        + '<div class="gantt-dnum">' + dy.num + '</div>'
+        + (hol ? '<div style="font-size:9.5px;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(hol) + '</div>' : '')
+        + '</div>';
+    });
+    head += '</div>';
+
+    var body = '<div class="gantt-body"><div class="gantt-times">';
+    for (var h = 8; h <= 17; h++) body += '<div class="gantt-tcell">' + String(h).padStart(2, '0') + ':00</div>';
+    body += '</div>';
+
+    days.forEach(function (dy) {
+      var items = _bookings.filter(function (b) {
+        if (String(b.status || '').toLowerCase() === 'cancelled') return false;
+        if (String(b.startDate || b.start || '').substring(0, 10) !== dy.ymd) return false;
+        if (_roomFilter !== 'all' && roomTypeKey(b.room) !== _roomFilter) return false;
+        return true;
+      }).sort(function (a, b) { return String(a.start || '').localeCompare(String(b.start || '')); });
+      weekCount += items.length;
+
+      body += '<div class="gantt-col' + (dy.ymd === todayStr ? ' is-today' : '') + '">';
+      for (var h2 = 8; h2 <= 17; h2++) {
+        var hh2 = String(h2).padStart(2, '0') + ':00';
+        var nx2 = String(h2 + 1).padStart(2, '0') + ':00';
+        body += '<div class="gantt-hslot" onclick="openBookingModal(\'' + dy.ymd + '\',\'' + hh2 + '\',\'' + nx2 + '\')"></div>';
+      }
+
+      // Split overlapping bookings side-by-side cleanly
+      var lanes = [];
+      items.forEach(function (b) {
+        var sM = parseInt(String(b.start || '').substring(11, 13), 10) * 60 + (parseInt(String(b.start || '').substring(14, 16), 10) || 0);
+        var eM = parseInt(String(b.end || '').substring(11, 13), 10) * 60 + (parseInt(String(b.end || '').substring(14, 16), 10) || 0);
+        if (isNaN(sM) || sM < 480) sM = 480;
+        if (isNaN(eM) || eM <= sM) eM = sM + 60;
+        if (eM > 1080) eM = 1080;
+        var laneIdx = 0;
+        while (lanes[laneIdx] && lanes[laneIdx] > sM) laneIdx++;
+        lanes[laneIdx] = eM;
+        b._sM = sM; b._eM = eM; b._lane = laneIdx;
+      });
+      var totalLanes = Math.max(1, lanes.length);
+
+      items.forEach(function (b) {
+        var rk = roomTypeKey(b.room);
+        var topPct = ((b._sM - 480) / 600) * 100;
+        var hPct = Math.max(7.5, ((b._eM - b._sM) / 600) * 100);
+        var wPct = 100 / totalLanes;
+        var lPct = b._lane * wPct;
+        var isNow = dy.ymd === todayStr && curMin >= b._sM && curMin < b._eM;
+        var jam = String(b.start || '').substring(11, 16) + '–' + String(b.end || '').substring(11, 16);
+        body += '<div class="gantt-ev g-' + rk + (isNow ? ' is-now' : '') + '" style="top:' + topPct.toFixed(2) + '%;height:calc(' + hPct.toFixed(2) + '% - 3px);left:calc(' + lPct.toFixed(2) + '% + 3px);width:calc(' + wPct.toFixed(2) + '% - 6px)" onclick="event.stopPropagation();openBookingDetail(\'' + esc(b.reqNum) + '\')" title="' + esc((b.tujuan || '') + ' · ' + (b.room || '') + ' (' + jam + ')') + '">'
+          + '<div class="gantt-ev-t">' + esc(b.tujuan || b.person || 'Meeting') + '</div>'
+          + '<div class="gantt-ev-m">' + esc(jam + ' · ' + (b.person || '-').split(' ')[0]) + (b.pakaiZoom && rk !== 'virtual' ? ' · Zoom' : '') + '</div>'
+          + '</div>';
+      });
+
+      if (dy.ymd === todayStr && curMin >= 480 && curMin <= 1080) {
+        var nowPct = ((curMin - 480) / 600) * 100;
+        body += '<div class="now-line" style="left:0;right:0;top:' + nowPct.toFixed(2) + '%"></div>';
+      }
+      body += '</div>';
+    });
+    body += '</div>';
+    board.innerHTML = head + body;
+    if (_calMode === 'gantt') {
+      document.getElementById('cal-count-lbl').textContent = '7 hari · ' + weekCount + ' jadwal minggu ini';
+    }
   }
 
   window.openBookingDetail = function (reqNum) {
