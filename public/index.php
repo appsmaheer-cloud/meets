@@ -709,14 +709,34 @@
         </div>
       </section>
 
-      <!-- VIEW 2: JADWAL SAYA -->
+      <!-- VIEW 2: JADWAL SAYA & TABEL SEMUA MEETING -->
       <section class="view-sec" id="view-mine">
         <div class="page-head">
           <div>
-            <h2>Jadwal Saya</h2>
-            <p>Daftar reservasi ruang meeting atas nama Anda.</p>
+            <h2>Jadwal Meeting</h2>
+            <p>Daftar reservasi ruang meeting atas nama Anda maupun seluruh karyawan dalam format tabel.</p>
           </div>
           <button type="button" class="btn btn-primary" onclick="openBookingModal()">+ Booking Baru</button>
+        </div>
+        <div class="toolbar">
+          <div class="pill-tabs" role="tablist" aria-label="Cakupan jadwal meeting">
+            <button type="button" class="ptab active" data-ms="mine" onclick="setMineScope('mine')">Jadwal Saya</button>
+            <button type="button" class="ptab" data-ms="all" onclick="setMineScope('all')">Semua Jadwal Meeting</button>
+          </div>
+          <div class="tb-controls">
+            <select id="mine-room" class="tb-select" onchange="renderMine()" aria-label="Filter ruangan">
+              <option value="all">Semua Ruangan</option>
+              <option value="besar">Ruang Meeting Besar</option>
+              <option value="kecil">Ruang Meeting Kecil</option>
+              <option value="virtual">Zoom Virtual</option>
+            </select>
+            <select id="mine-status" class="tb-select" onchange="renderMine()" aria-label="Filter status">
+              <option value="active">Aktif (Confirmed)</option>
+              <option value="all">Semua Status</option>
+              <option value="cancelled">Dibatalkan</option>
+            </select>
+            <input type="text" id="mine-q" class="tb-search" placeholder="Cari pemesan, bagian, tujuan..." oninput="renderMine()" aria-label="Cari jadwal meeting">
+          </div>
         </div>
         <div class="card">
           <div class="tbl-scroll">
@@ -724,13 +744,14 @@
               <thead>
                 <tr>
                   <th>Tanggal &amp; Jam</th>
+                  <th>Pemesan &amp; Bagian</th>
                   <th>Ruangan</th>
                   <th>Tujuan Meeting</th>
                   <th>Status</th>
                   <th style="text-align:right">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="mine-tbody"><tr><td colspan="5" class="empty-box">Memuat jadwal...</td></tr></tbody>
+              <tbody id="mine-tbody"><tr><td colspan="6" class="empty-box">Memuat jadwal...</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -1632,28 +1653,57 @@
     document.getElementById('slot-list').innerHTML = html;
   }
 
+  var _mineScope = 'mine';
+  window.setMineScope = function (sc) {
+    _mineScope = sc || 'mine';
+    document.querySelectorAll('.ptab[data-ms]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-ms') === _mineScope);
+    });
+    renderMine();
+  };
   function renderMine() {
     var tb = document.getElementById('mine-tbody');
-    if (!_session) return;
+    if (!_session || !tb) return;
     var myName = String(_session.nama || '').toLowerCase();
-    var mine = _bookings.filter(function (b) {
-      return b.isMine || (myName && String(b.person || '').toLowerCase().indexOf(myName) !== -1);
-    }).sort(function (a, b) { return String(b.start || '').localeCompare(String(a.start || '')); }).slice(0, 30);
+    var q = (document.getElementById('mine-q') ? document.getElementById('mine-q').value : '').trim().toLowerCase();
+    var rf = document.getElementById('mine-room') ? document.getElementById('mine-room').value : 'all';
+    var sf = document.getElementById('mine-status') ? document.getElementById('mine-status').value : 'active';
+    var isMgr = !!(_session.isAdmin || _session.is_admin || _session.isGs || _session.role === 'gs');
 
-    if (!mine.length) {
-      tb.innerHTML = '<tr><td colspan="5" class="empty-box">Belum ada jadwal meeting atas nama Anda.</td></tr>';
+    var list = _bookings.filter(function (b) {
+      var isOwn = b.isMine || (myName && String(b.person || '').toLowerCase().indexOf(myName) !== -1);
+      if (_mineScope === 'mine' && !isOwn) return false;
+      var isC = String(b.status || '').toLowerCase() === 'cancelled';
+      if (sf === 'active' && isC) return false;
+      if (sf === 'cancelled' && !isC) return false;
+      if (rf !== 'all' && roomTypeKey(b.room) !== rf) return false;
+      if (q) {
+        var hay = (String(b.person || '') + ' ' + String(b.section || '') + ' ' + String(b.tujuan || '') + ' ' + String(b.room || '') + ' ' + String(b.reqNum || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return String(b.start || '').localeCompare(String(a.start || '')); }).slice(0, 150);
+
+    if (!list.length) {
+      var emptyMsg = _mineScope === 'mine' ? 'Belum ada jadwal meeting atas nama Anda untuk filter ini.' : 'Belum ada jadwal meeting yang sesuai filter.';
+      tb.innerHTML = '<tr><td colspan="6" class="empty-box">' + emptyMsg + '</td></tr>';
       return;
     }
-    tb.innerHTML = mine.map(function (b) {
+    tb.innerHTML = list.map(function (b) {
       var isC = String(b.status || '').toLowerCase() === 'cancelled';
+      var isOwn = b.isMine || (myName && String(b.person || '').toLowerCase().indexOf(myName) !== -1);
+      var canAct = !isC && (isOwn || isMgr);
       var tgl = fmtDateId(String(b.startDate || b.start || '').substring(0, 10));
       var jam = String(b.start || '').substring(11, 16) + '–' + String(b.end || '').substring(11, 16);
+      var rk = roomTypeKey(b.room);
+      var rCls = rk === 'besar' ? 'st-info' : (rk === 'kecil' ? 'st-wait' : 'st-ok');
       return '<tr>'
         + '<td><div style="font-weight:500;color:var(--ink)">' + esc(tgl) + '</div><div style="font-size:12px;color:var(--muted)">' + esc(jam) + '</div></td>'
-        + '<td>' + esc(b.room) + '</td>'
-        + '<td>' + esc(b.tujuan || '-') + '</td>'
+        + '<td><div style="font-weight:500;color:var(--ink)">' + esc(b.person || '-') + '</div><div class="sub-txt">' + esc(b.section || '-') + '</div></td>'
+        + '<td><span class="st-pill ' + rCls + '">' + esc(b.room || '-') + '</span></td>'
+        + '<td><div style="color:var(--ink)">' + esc(b.tujuan || '-') + '</div><div class="sub-txt">' + esc(b.reqNum || '') + '</div></td>'
         + '<td><span class="pill ' + (isC ? 'pill-cancel' : 'pill-ok') + '">' + esc(b.status || 'Confirmed') + '</span></td>'
-        + '<td style="text-align:right;white-space:nowrap">' + (isC ? '-' : '<button type="button" class="mini-btn" style="margin-right:6px" onclick="openRescheduleModal(\'' + esc(b.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" onclick="cancelBk(\'' + esc(b.reqNum) + '\',\'' + esc(b.id) + '\')">Batalkan</button>') + '</td>'
+        + '<td style="text-align:right;white-space:nowrap">' + (canAct ? '<button type="button" class="mini-btn" style="margin-right:6px" onclick="openRescheduleModal(\'' + esc(b.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" onclick="cancelBk(\'' + esc(b.reqNum) + '\',\'' + esc(b.id) + '\')">Batalkan</button>' : '<span style="color:var(--muted);font-size:12px">-</span>') + '</td>'
         + '</tr>';
     }).join('');
   }
@@ -1812,14 +1862,23 @@
       var mHtml = mods.split(',').filter(Boolean).map(function (m) {
         return mLabels[m.trim()] ? '<span class="pill" style="margin-right:4px">' + mLabels[m.trim()] + '</span>' : '';
       }).join('') || '<span class="pill">Meeting</span>';
+      var isSelf = _session && Number(_session.id) === Number(u.id);
       return '<tr>'
         + '<td><div style="font-weight:500;color:var(--ink)">' + esc(u.nama) + '</div><div style="font-size:12px;color:var(--muted)">' + esc(u.nik || u.email || '-') + '</div></td>'
         + '<td>' + esc(u.section || '-') + '</td>'
         + '<td><span class="role-tag ' + rCls + '">' + rTxt + '</span></td>'
         + '<td>' + mHtml + '</td>'
-        + '<td style="text-align:right"><button type="button" class="mini-btn" onclick="openEditUser(' + idx + ')">Atur Akses</button></td>'
+        + '<td style="text-align:right;white-space:nowrap"><button type="button" class="mini-btn" onclick="openEditUser(' + idx + ')">Atur Akses</button>' + (isSelf ? '' : ' <button type="button" class="mini-btn del" onclick="deleteAdminUser(' + Number(u.id) + ',\'' + esc(u.nama) + '\')">Hapus</button>') + '</td>'
         + '</tr>';
     }).join('');
+  };
+  window.deleteAdminUser = function (id, nama) {
+    if (!confirm('Hapus pengguna "' + nama + '" dari sistem? Riwayat booking lama tetap tersimpan.')) return;
+    api('deleteUser', { id: id }).then(function (res) {
+      toast((res && res.message) || 'Pengguna dihapus.', 'ok');
+      loadAdminUsers();
+      loadUsersList();
+    }).catch(function (e) { toast(e.message, 'err'); });
   };
   window.openEditUser = function (idx) {
     var u = _adminUsers[idx];

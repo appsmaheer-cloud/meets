@@ -343,6 +343,28 @@ try {
         }
     }
 
+    if ($action === 'deleteUser') {
+        $admin = require_admin($pdo);
+        require_csrf();
+        $targetId = (int)($in['id'] ?? 0);
+        if ($targetId <= 0) {
+            json_err('ID pengguna tidak valid.', 400);
+        }
+        if ($targetId === (int)$admin['id']) {
+            json_err('Tidak dapat menghapus akun Anda sendiri yang sedang aktif.', 400);
+        }
+        $q = $pdo->prepare('SELECT nama FROM users WHERE id = ? LIMIT 1');
+        $q->execute([$targetId]);
+        $targetName = $q->fetchColumn();
+        if (!$targetName) {
+            json_err('Pengguna tidak ditemukan.', 404);
+        }
+        $del = $pdo->prepare('DELETE FROM users WHERE id = ?');
+        $del->execute([$targetId]);
+        audit_log($pdo, $admin, 'delete_user', 'user', (string)$targetId, 'Hapus user: ' . (string)$targetName);
+        json_ok(['id' => $targetId, 'message' => 'Pengguna "' . (string)$targetName . '" berhasil dihapus.']);
+    }
+
     json_err('Action tidak dikenal pada API Meeting.', 404);
 } catch (PDOException $e) {
     error_log('[meeting.php PDO] ' . $e->getMessage());
