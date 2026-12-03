@@ -1,0 +1,54 @@
+services:
+  meeting_db:
+    image: mariadb:11
+    container_name: meeting_db
+    restart: unless-stopped
+    # Tuning ringan untuk VPS 1 vCPU / 2 GB RAM
+    command: --innodb-buffer-pool-size=128M --max-connections=50
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-maheer_meeting}
+      MARIADB_USER: ${DB_USER:-meeting_app}
+      MARIADB_PASSWORD: ${DB_PASS}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
+      TZ: Asia/Jakarta
+    volumes:
+      - meeting_db_data:/var/lib/mysql
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    networks:
+      - meeting_internal
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Database TIDAK diekspos ke internet!
+    # Jika butuh akses DBeaver via SSH Tunnel, aktifkan baris berikut:
+    # ports:
+    #   - "127.0.0.1:3306:3306"
+
+  meeting_app:
+    build: .
+    container_name: meeting_app
+    restart: unless-stopped
+    depends_on:
+      meeting_db:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - meeting_logs:/var/www/html/storage/logs
+    networks:
+      - meeting_internal
+      - npm_proxy
+
+volumes:
+  meeting_db_data:
+  meeting_logs:
+
+networks:
+  meeting_internal:
+    driver: bridge
+  npm_proxy:
+    external: true
+    # Sesuaikan NPM_NETWORK di .env dengan nama network container `npm` di VPS
+    name: ${NPM_NETWORK:-npm_default}

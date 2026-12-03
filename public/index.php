@@ -302,7 +302,7 @@
       </form>
 
       <div class="login-hint">
-        Hak akses modul dan peran (Karyawan / GS / Admin) terdeteksi otomatis dari akun Google Sheets Anda.
+        Hak akses modul dan peran (Karyawan / GS / Admin) terdeteksi otomatis otomatis dari server perusahaan.
       </div>
     </div>
   </section>
@@ -341,15 +341,6 @@
           <span>Pengguna &amp; Akses</span>
         </button>
       </div>
-
-      <div id="edoc-link-grp" style="display:none">
-        <div class="nav-sep"></div>
-        <div class="nav-lbl">Aplikasi Terpisah</div>
-        <a class="nav-btn" href="edoc.html">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-          <span>Buka E-DOC</span>
-        </a>
-      </div>
     </nav>
 
     <div class="side-foot">
@@ -378,7 +369,7 @@
         <h1 class="tb-title" id="tb-title">Kalender Meeting</h1>
       </div>
       <div class="tb-right">
-        <button type="button" class="btn btn-ghost" onclick="loadBookings(true)" title="Tarik data terbaru dari Google Sheets">
+        <button type="button" class="btn btn-ghost" onclick="loadBookings(true)" title="Tarik data terbaru dari server">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span>Refresh</span>
         </button>
@@ -622,8 +613,8 @@
 
 <script>
 (function () {
-  // Dedicated Meeting Backend URL (Ganti 1 baris ini jika sudah deploy app_meeting/kode_google/ terpisah)
-  var DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwGWJu-yKAJAmcLBzOu825p-F-D83eMhdO_lVnBzau5b3vlvTVvw8pDUu7PrvQN6QYRMQ/exec';
+  var DEFAULT_API_URL = './api/meeting.php';
+  var _csrfToken = '';
   var MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var DAYS_ID = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
 
@@ -661,12 +652,21 @@
   }
   function api(action, extra) {
     var payload = Object.assign({}, extra || {}, { action: action });
+    var headers = { 'Content-Type': 'application/json' };
+    if (_csrfToken) headers['X-CSRF-Token'] = _csrfToken;
     return fetch(DEFAULT_API_URL, {
       method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      credentials: 'same-origin',
+      headers: headers,
       body: JSON.stringify(payload)
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, body: j }; });
+    }).then(function (res) {
+      var j = res.body;
+      if (res.status === 401 && action !== 'verifyPin' && action !== 'getMe') {
+        _session = null;
+        document.body.classList.remove('logged-in');
+      }
       if (!j || j.ok === false) throw new Error((j && j.error) || 'Gagal menghubungi server.');
       return j.data !== undefined ? j.data : j;
     });
@@ -708,7 +708,7 @@
              String(u.section || '').toLowerCase().indexOf(term) !== -1;
     });
     if (!list.length) {
-      m.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:var(--muted)">Memuat daftar karyawan dari Google Sheets...</div>';
+      m.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:var(--muted)">Memuat daftar karyawan dari server...</div>';
       return;
     }
     m.innerHTML = list.slice(0, 40).map(function (u) {
@@ -747,7 +747,7 @@
     btn.disabled = true; btn.textContent = 'Memverifikasi...';
     api('verifyPin', { email: user, pin: pin }).then(function (u) {
       _session = u;
-      try { localStorage.setItem('pns_session', JSON.stringify(u)); } catch (e) {}
+      _csrfToken = u.csrfToken || _csrfToken;
       enterApp();
       toast('Selamat datang, ' + u.nama, 'ok');
     }).catch(function (e) {
@@ -758,8 +758,9 @@
   };
 
   window.doLogout = function () {
+    api('logout').catch(function () {});
     _session = null;
-    try { localStorage.removeItem('pns_session'); } catch (e) {}
+    _csrfToken = '';
     document.body.classList.remove('logged-in');
     document.getElementById('login-pin').value = '';
     var btn = document.getElementById('btn-login');
@@ -779,7 +780,6 @@
     document.getElementById('u-name').textContent = _session.nama || '-';
     document.getElementById('u-sec').textContent = (_session.section || '-') + (_session.isAdmin ? ' · Admin' : '');
     document.getElementById('admin-nav-grp').style.display = _session.isAdmin ? 'block' : 'none';
-    document.getElementById('edoc-link-grp').style.display = canAccessEdoc() ? 'block' : 'none';
     switchView(window.IS_ADMIN_PORTAL && _session.isAdmin ? 'users' : 'calendar');
     loadBookings(false);
     if (_session.isAdmin) loadAdminUsers();
@@ -805,7 +805,7 @@
   // ── BOOKINGS & CALENDAR ──
   window.loadBookings = function (showNotice) {
     if (!_session) return;
-    if (showNotice) toast('Memuat jadwal terbaru dari Google Sheets...');
+    if (showNotice) toast('Memuat jadwal terbaru dari server...');
     api('getDashboard', { userId: _session.id, email: _session.email, nama: _session.nama }).then(function (d) {
       _bookings = (d && d.recentRows) || [];
       renderCalendar();
@@ -1140,13 +1140,16 @@
     });
   };
 
-  // ── BOOT ──
+  // ── BOOT (Verifikasi Sesi PHP Server-Side) ──
   fillTimeSelects();
   loadUsersList();
-  try {
-    var saved = JSON.parse(localStorage.getItem('pns_session') || 'null');
-    if (saved && saved.nama) { _session = saved; enterApp(); }
-  } catch (e) {}
+  api('getMe').then(function (res) {
+    if (res && res.csrfToken) _csrfToken = res.csrfToken;
+    if (res && res.authenticated && res.user) {
+      _session = res.user;
+      enterApp();
+    }
+  }).catch(function () {});
 })();
 </script>
 </body>
