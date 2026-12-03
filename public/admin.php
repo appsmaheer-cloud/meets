@@ -38,24 +38,25 @@
   button, input, select, textarea { font-family: inherit; font-size: inherit; }
   button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-  /* ── LOGIN SPLIT-SCREEN (MOTION PHOTO LEFT + CLEAN WHITE FORM RIGHT) ── */
-  @keyframes pnsMotion {
-    0%   { transform: scale(1.0) translate3d(0, 0, 0); }
-    50%  { transform: scale(1.08) translate3d(-1.6%, -0.8%, 0); }
-    100% { transform: scale(1.03) translate3d(1.0%, -0.4%, 0); }
-  }
-  #login-view { display: grid; grid-template-columns: 1.25fr 1fr; min-height: 100vh; background: var(--surface); }
+  /* ── LOGIN VIDEO + FROSTED GLASS ENTERPRISE ── */
+  @keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  #login-view { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; overflow: hidden; background: #0f172a url('bg-1.jpg') center/cover no-repeat; }
   body.logged-in #login-view { display: none; }
-  .login-visual { position: relative; overflow: hidden; background: #0f172a; display: flex; align-items: flex-end; padding: 40px; }
-  .login-photo { position: absolute; inset: -4%; width: 108%; height: 108%; background: url('bg-1.jpg') center/cover no-repeat, url('https://appsmaheer-cloud.github.io/meets/bg-1.jpg') center/cover no-repeat; animation: pnsMotion 28s ease-in-out infinite alternate; will-change: transform; }
-  .login-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0.72) 100%); }
-  .login-caption { position: relative; z-index: 2; color: #ffffff; max-width: 440px; }
-  .login-caption .cap-kicker { font-size: 11.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #ccfbf1; margin-bottom: 6px; }
-  .login-caption h2 { margin: 0 0 8px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-  .login-caption p { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.85); }
+  .login-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+  .login-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.56) 52%, rgba(15,118,110,0.42) 100%); }
+  .login-visual { position: relative; z-index: 2; padding: 48px 52px; color: #ffffff; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .login-caption { max-width: 480px; }
+  .login-caption .cap-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #99f6e4; margin-bottom: 10px; }
+  .cap-dot { width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; animation: pulseDot 2.2s ease-in-out infinite; }
+  .login-caption h2 { margin: 0 0 10px; font-size: 28px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: #ffffff; }
+  .login-caption p { margin: 0; font-size: 14px; color: rgba(241,245,249,0.88); line-height: 1.6; }
+  .login-feats { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
+  .lfeat { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.92); background: rgba(15,23,42,0.36); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(8px); padding: 9px 13px; border-radius: 9px; }
+  .lfeat svg { color: #5eead4; flex-shrink: 0; }
 
-  .login-panel { display: flex; align-items: center; justify-content: center; padding: 36px 28px; background: var(--surface); }
-  .login-form-wrap { width: 100%; max-width: 380px; }
+  .login-panel { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 32px 28px; }
+  .login-form-wrap { width: 100%; max-width: 400px; background: rgba(255,255,255,0.88); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.62); border-radius: 14px; padding: 30px 28px; box-shadow: 0 24px 60px rgba(15,23,42,0.32); }
   .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
   .brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--brand-soft); border: 1px solid var(--brand-bd); display: flex; align-items: center; justify-content: center; color: var(--brand); flex-shrink: 0; }
   .brand-name { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.2; }
@@ -83,7 +84,15 @@
   .role-tag.is-admin { background: var(--ink); color: #ffffff; }
   .role-tag.is-gs { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-bd); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; white-space: nowrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, transform 0.1s; white-space: nowrap; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .clock-pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--body); font-variant-numeric: tabular-nums; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; transition: border-color 0.15s, transform 0.15s; text-align: left; }
+  .kpi-card.clickable { cursor: pointer; }
+  .kpi-card.clickable:hover { border-color: var(--brand); transform: translateY(-1px); }
+  .kpi-k { font-size: 12px; color: var(--muted); font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
+  .kpi-v { font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .btn-primary { background: var(--brand); color: #ffffff; border-color: var(--brand); }
   .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
   .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -148,8 +157,8 @@
   .dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--border); background: #fcfcfd; }
   .dow-cell { text-align: center; padding: 9px 4px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--border); gap: 1px; }
-  .cal-day { background: var(--surface); min-width: 0; overflow: hidden; min-height: 92px; padding: 7px 6px; border: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; vertical-align: top; transition: background 0.12s; }
-  .cal-day:hover:not(.is-empty) { background: #f8fafc; }
+  .cal-day { background: var(--surface); min-width: 0; overflow: hidden; min-height: 92px; padding: 7px 6px; border: none; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 3px; vertical-align: top; transition: background 0.12s, box-shadow 0.12s; }
+  .cal-day:hover:not(.is-empty) { background: #f1f5f9; }
   .cal-day.is-empty { background: #fafafa; cursor: default; }
   .cal-day.is-wkd { background: #fcfcfd; }
   .cal-day.is-sel { background: var(--brand-soft); box-shadow: inset 0 0 0 1.5px var(--brand); }
@@ -174,8 +183,8 @@
   .slot-list { padding: 10px 12px; max-height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
   .slot-row { display: grid; grid-template-columns: 52px 1fr; align-items: stretch; gap: 8px; }
   .slot-time { font-size: 12px; font-weight: 500; color: var(--muted); padding-top: 9px; font-variant-numeric: tabular-nums; }
-  .slot-free { border: 1px dashed var(--border); border-radius: 7px; padding: 8px 12px; background: var(--surface); color: var(--muted); font-size: 12.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-  .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .slot-free { border: 1px dashed var(--border); border-radius: 7px; padding: 8px 12px; background: var(--surface); color: var(--muted); font-size: 12.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.12s; }
+  .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); transform: translateX(2px); }
   .slot-busy { border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 7px; padding: 8px 12px; background: #fcfdfd; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .slot-busy.b-besar { border-left-color: var(--room-b); background: var(--room-b-bg); }
   .slot-busy.b-kecil { border-left-color: var(--room-k); background: var(--room-k-bg); }
@@ -206,7 +215,7 @@
   /* ── MODAL ── */
   .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-bg.open { display: flex; }
-  .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; animation: modalIn 0.18s ease-out; }
   .modal-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
   .modal-head h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
   .modal-body { padding: 18px 20px; }
@@ -226,9 +235,12 @@
   /* ── MOBILE RESPONSIVE (ZERO OVERLAP, >=40px TAP TARGETS) ── */
   .side-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.4); z-index: 40; }
   @media (max-width: 960px) {
-    #login-view { grid-template-columns: 1fr; }
-    .login-visual { min-height: 210px; padding: 24px 20px; }
-    .login-caption h2 { font-size: 19px; }
+    #login-view { grid-template-columns: 1fr; padding: 20px 0; }
+    .login-visual { padding: 24px 20px 8px; }
+    .login-caption h2 { font-size: 21px; }
+    .login-feats { display: none; }
+    .login-panel { padding: 12px 16px 28px; }
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cal-layout { grid-template-columns: 1fr; }
   }
   @media (max-width: 768px) {
@@ -237,7 +249,7 @@
     .side-backdrop.open { display: block; }
     .tb-menu-btn { display: inline-flex; width: 40px; height: 40px; }
     .topbar { padding: 0 12px; }
-    .topbar .btn-ghost span { display: none; }
+    .topbar .btn-ghost span, .clock-pill { display: none; }
     .content { padding: 14px 12px 32px; }
     .fpill { min-height: 36px; padding: 6px 12px; }
     .mini-btn { min-height: 34px; }
@@ -252,15 +264,32 @@
 </head>
 <body>
 
-<!-- ════════════════════ 1. SPLIT-SCREEN LOGIN ════════════════════ -->
+<!-- ════════════════════ 1. VIDEO + FROSTED GLASS LOGIN ════════════════════ -->
 <main id="login-view">
+  <video class="login-video" autoplay muted loop playsinline poster="bg-1.jpg" aria-hidden="true">
+    <source src="video-pns.mp4" type="video/mp4">
+  </video>
+  <div class="login-scrim" aria-hidden="true"></div>
+
   <section class="login-visual" aria-hidden="true">
-    <div class="login-photo"></div>
-    <div class="login-scrim"></div>
     <div class="login-caption">
-      <div class="cap-kicker">PT Pratama Nusantara Sakti</div>
-      <h2>Portal Pemesanan Ruang Meeting</h2>
-      <p>Lihat ketersediaan ruang rapat secara real-time dan buat reservasi dalam hitungan detik.</p>
+      <div class="cap-kicker"><span class="cap-dot"></span> PT Pratama Nusantara Sakti</div>
+      <h2>General Services Portal</h2>
+      <p>Reservasi ruang rapat, jadwal Zoom, dan pengelolaan dokumen E-DOC terintegrasi dalam satu portal internal.</p>
+    </div>
+    <div class="login-feats">
+      <div class="lfeat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Kalender Ruang Besar, Kecil &amp; Virtual Zoom real-time</span>
+      </div>
+      <div class="lfeat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+        <span>E-DOC Keluar/Masuk &amp; Cetak Label Kode General Service</span>
+      </div>
+      <div class="lfeat">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Autentikasi Hash PIN &amp; Kontrol Hak Akses Per Pengguna</span>
+      </div>
     </div>
   </section>
 
@@ -342,6 +371,15 @@
           <span>Pengguna &amp; Akses</span>
         </button>
       </div>
+
+      <div id="edoc-link-grp" style="display:none">
+        <div class="nav-sep"></div>
+        <div class="nav-lbl">Modul Lain</div>
+        <a class="nav-btn" href="edoc.php">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>E-DOC &amp; Label GS</span>
+        </a>
+      </div>
     </nav>
 
     <div class="side-foot">
@@ -370,6 +408,10 @@
         <h1 class="tb-title" id="tb-title">Kalender Meeting</h1>
       </div>
       <div class="tb-right">
+        <div class="clock-pill" aria-label="Waktu server WIB">
+          <span class="cap-dot"></span>
+          <span id="tb-clock">--:--:-- WIB</span>
+        </div>
         <button type="button" class="btn btn-ghost" onclick="loadBookings(true)" title="Tarik data terbaru dari server">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span>Refresh</span>
@@ -384,6 +426,25 @@
     <div class="content">
       <!-- VIEW 1: KALENDER MEETING -->
       <section class="view-sec active" id="view-calendar">
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-k"><span>Booking Bulan Ini</span></div>
+            <div class="kpi-v" id="kpi-month">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-k"><span>Jadwal Hari Ini</span></div>
+            <div class="kpi-v" id="kpi-today">0</div>
+          </div>
+          <button type="button" class="kpi-card clickable" onclick="openBookingModal(_selDate)">
+            <div class="kpi-k"><span>Slot Kosong (<span id="kpi-room-lbl">Besar</span>)</span></div>
+            <div class="kpi-v" id="kpi-free">-</div>
+          </button>
+          <button type="button" class="kpi-card clickable" onclick="switchView('mine')">
+            <div class="kpi-k"><span>Jadwal Saya</span></div>
+            <div class="kpi-v" id="kpi-mine">0</div>
+          </button>
+        </div>
+
         <div class="cal-bar">
           <div class="cal-nav-grp">
             <button type="button" class="btn btn-ghost btn-icon" onclick="shiftMonth(-1)" aria-label="Bulan sebelumnya">
@@ -781,6 +842,7 @@
     document.getElementById('u-name').textContent = _session.nama || '-';
     document.getElementById('u-sec').textContent = (_session.section || '-') + (_session.isAdmin ? ' · Admin' : '');
     document.getElementById('admin-nav-grp').style.display = _session.isAdmin ? 'block' : 'none';
+    document.getElementById('edoc-link-grp').style.display = canAccessEdoc() ? 'block' : 'none';
     switchView(window.IS_ADMIN_PORTAL && _session.isAdmin ? 'users' : 'calendar');
     loadBookings(false);
     if (_session.isAdmin) loadAdminUsers();
@@ -808,10 +870,23 @@
     if (!_session) return;
     if (showNotice) toast('Memuat jadwal terbaru dari server...');
     api('getDashboard', { userId: _session.id, email: _session.email, nama: _session.nama }).then(function (d) {
-      _bookings = (d && d.recentRows) || [];
+      var raw = (d && d.recentRows) || [];
+      _bookings = raw.map(function (b) {
+        var s = b.start_at || b.start || b.startDate || '';
+        var e = b.end_at || b.end || '';
+        return Object.assign({}, b, {
+          start: s,
+          startDate: s.substring(0, 10),
+          end: e,
+          room: b.room_name || b.room || 'Ruang Meeting Besar',
+          person: b.user_name || b.person || '-',
+          reqNum: b.request_no || b.reqNum || ''
+        });
+      });
       renderCalendar();
       renderDaySlots();
       renderMine();
+      updateKpis();
       if (showNotice) toast('Jadwal diperbarui (' + _bookings.length + ' data).', 'ok');
     }).catch(function (e) { toast(e.message, 'err'); });
   };
@@ -843,12 +918,42 @@
     _dayRoom = rName;
     document.querySelectorAll('.rtab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rt') === rName); });
     renderDaySlots();
+    updateKpis();
   };
   window.selectDay = function (ymd) {
     _selDate = ymd;
     renderCalendar();
     renderDaySlots();
+    updateKpis();
   };
+
+  function updateKpis() {
+    var todayStr = toYmd(new Date());
+    var prefix = _curY + '-' + String(_curM + 1).padStart(2, '0') + '-';
+    var monthCnt = 0, todayCnt = 0, mineCnt = 0;
+    var myName = _session ? String(_session.nama || '').toLowerCase() : '';
+    var busyHours = {};
+    _bookings.forEach(function (b) {
+      if (String(b.status || '').toLowerCase() === 'cancelled') return;
+      var ds = String(b.startDate || '').substring(0, 10);
+      if (ds.indexOf(prefix) === 0) monthCnt++;
+      if (ds === todayStr) todayCnt++;
+      if (myName && String(b.person || '').toLowerCase().indexOf(myName) !== -1) mineCnt++;
+      if (ds === _selDate && roomTypeKey(b.room) === roomTypeKey(_dayRoom)) {
+        var s = parseInt(String(b.start || '').substring(11, 13), 10);
+        var e = parseInt(String(b.end || '').substring(11, 13), 10);
+        if (isNaN(e) || e <= s) e = s + 1;
+        for (var h = s; h < e; h++) busyHours[h] = true;
+      }
+    });
+    var freeCnt = 0;
+    for (var h2 = 8; h2 <= 17; h2++) if (!busyHours[h2]) freeCnt++;
+    var mEl = document.getElementById('kpi-month'); if (mEl) mEl.textContent = monthCnt;
+    var tEl = document.getElementById('kpi-today'); if (tEl) tEl.textContent = todayCnt;
+    var fEl = document.getElementById('kpi-free'); if (fEl) fEl.textContent = freeCnt + ' / 10';
+    var rEl = document.getElementById('kpi-room-lbl'); if (rEl) rEl.textContent = /kecil/i.test(_dayRoom) ? 'Kecil' : (/virtual|zoom/i.test(_dayRoom) ? 'Zoom' : 'Besar');
+    var miEl = document.getElementById('kpi-mine'); if (miEl) miEl.textContent = mineCnt;
+  }
 
   function renderCalendar() {
     var firstDow = (new Date(_curY, _curM, 1).getDay() + 6) % 7;
@@ -1141,7 +1246,15 @@
     });
   };
 
-  // ── BOOT (Verifikasi Sesi PHP Server-Side) ──
+  // ── BOOT (Verifikasi Sesi PHP Server-Side + Jam Live WIB) ──
+  function tickClock() {
+    var el = document.getElementById('tb-clock');
+    if (!el) return;
+    var d = new Date();
+    el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0') + ' WIB';
+  }
+  tickClock();
+  setInterval(tickClock, 1000);
   fillTimeSelects();
   loadUsersList();
   api('getMe').then(function (res) {
