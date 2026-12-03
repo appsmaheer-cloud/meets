@@ -52,21 +52,22 @@
   .login-caption h2 { margin: 0 0 10px; font-size: 28px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: #ffffff; }
   .login-caption p { margin: 0; font-size: 14px; color: rgba(241,245,249,0.88); line-height: 1.6; }
   .login-feats { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
-  .lfeat { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.92); background: rgba(15,23,42,0.36); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(8px); padding: 9px 13px; border-radius: 9px; }
+  .lfeat { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.94); background: rgba(15,23,42,0.34); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 9px 13px; border-radius: 10px; }
   .lfeat svg { color: #5eead4; flex-shrink: 0; }
 
   .login-panel { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 32px 28px; }
-  .login-form-wrap { width: 100%; max-width: 400px; background: rgba(255,255,255,0.88); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.62); border-radius: 14px; padding: 30px 28px; box-shadow: 0 24px 60px rgba(15,23,42,0.32); }
-  .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-  .brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--brand-soft); border: 1px solid var(--brand-bd); display: flex; align-items: center; justify-content: center; color: var(--brand); flex-shrink: 0; }
+  .login-form-wrap { width: 100%; max-width: 400px; background: rgba(255,255,255,0.72); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,0.58); border-radius: 16px; padding: 30px 28px; box-shadow: 0 24px 60px rgba(15,23,42,0.30); }
+  .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.92); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; padding: 4px; }
+  .brand-logo { width: 100%; height: 100%; object-fit: contain; display: block; }
   .brand-name { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.2; }
-  .brand-sub { font-size: 12px; color: var(--muted); }
+  .brand-sub { font-size: 12px; color: var(--body); }
   .login-form-wrap h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
-  .login-lead { margin: 0 0 22px; font-size: 13.5px; color: var(--muted); }
+  .login-lead { margin: 0 0 22px; font-size: 13.5px; color: var(--body); }
 
   .field { margin-bottom: 16px; position: relative; }
-  .field label { display: block; font-size: 12.5px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
-  .field input, .field select, .field textarea { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--ink); transition: border-color 0.15s; }
+  .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .field input, .field select, .field textarea { width: 100%; height: 42px; padding: 0 12px; border: 1px solid rgba(203,213,225,0.9); border-radius: var(--radius); background: rgba(255,255,255,0.92); color: var(--ink); transition: border-color 0.15s, background 0.15s; }
   .field textarea { height: auto; padding: 10px 12px; resize: vertical; min-height: 76px; }
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brand); outline: none; }
   .field .has-right-btn { padding-right: 44px; }
@@ -164,7 +165,21 @@
   .cal-day.is-sel { background: var(--brand-soft); box-shadow: inset 0 0 0 1.5px var(--brand); }
   .day-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 500; color: var(--ink); }
   .cal-day.is-wkd .day-num { color: var(--muted); }
+  .cal-day.is-holiday .day-num { color: var(--red); font-weight: 600; }
   .cal-day.is-today .day-num { background: var(--brand); color: #ffffff; font-weight: 600; }
+  .cal-day.is-today.is-holiday .day-num { background: var(--red); color: #ffffff; }
+  .chip-hol { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); font-weight: 500; }
+  .chip-ball { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .hol-banner { margin: 10px 12px 0; padding: 8px 11px; border-radius: 7px; background: var(--red-bg); border: 1px solid var(--red-bd); color: var(--red); font-size: 12px; font-weight: 500; display: none; align-items: center; gap: 7px; }
+  .hol-banner.show { display: flex; }
+  .ball-panel { margin-top: 14px; }
+  .ball-head { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .ball-head h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .ball-tabs { display: flex; gap: 4px; }
+  .ball-list { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+  .ball-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border-soft); border-radius: 7px; font-size: 12px; background: #fcfcfd; }
+  .ball-lg { font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .ball-lg.idn { background: var(--red-bg); color: var(--red); }
 
   .chip { display: flex; align-items: center; gap: 4px; width: 100%; padding: 2px 5px; border-radius: 4px; font-size: 11px; line-height: 1.35; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .chip-b { background: var(--room-b-bg); color: var(--room-b); }
@@ -296,7 +311,7 @@
     <div class="login-form-wrap">
       <div class="brand-row">
         <div class="brand-mark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <img src="favicon.png" alt="Logo PNS" class="brand-logo">
         </div>
         <div>
           <div class="brand-name">Pratama Nusantara Sakti</div>
@@ -343,8 +358,8 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="side-head">
-      <div class="brand-mark">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <div class="brand-mark" style="width:32px;height:32px">
+        <img src="favicon.png" alt="Logo PNS" class="brand-logo">
       </div>
       <div>
         <div class="brand-name">Ruang Meeting</div>
@@ -484,6 +499,7 @@
               </div>
               <button type="button" class="btn btn-primary" style="height:32px;padding:0 10px;font-size:12px" onclick="openBookingModal(_selDate)">+ Pesan</button>
             </div>
+            <div class="hol-banner" id="day-hol-banner"></div>
             <div class="room-tabs">
               <button type="button" class="rtab active" data-rt="Ruang Meeting Besar" onclick="setDayRoom('Ruang Meeting Besar')">Besar (10)</button>
               <button type="button" class="rtab" data-rt="Ruang Meeting Kecil" onclick="setDayRoom('Ruang Meeting Kecil')">Kecil (4)</button>
@@ -491,6 +507,18 @@
             </div>
             <div class="slot-list" id="slot-list"></div>
           </div>
+        </div>
+
+        <div class="card ball-panel">
+          <div class="ball-head">
+            <h4>Info Jadwal Sepak Bola (Liga Inggris &amp; Liga Indonesia)</h4>
+            <div class="ball-tabs">
+              <button type="button" class="fpill active" data-bf="all" onclick="setBallFilter('all')">Semua</button>
+              <button type="button" class="fpill" data-bf="eng.1" onclick="setBallFilter('eng.1')">Liga Inggris</button>
+              <button type="button" class="fpill" data-bf="idn.1" onclick="setBallFilter('idn.1')">Liga Indonesia</button>
+            </div>
+          </div>
+          <div class="ball-list" id="ball-list"><div style="padding:8px;font-size:12px;color:var(--muted)">Memuat jadwal resmi Liga Inggris &amp; Liga 1 Indonesia...</div></div>
         </div>
       </section>
 
@@ -678,6 +706,54 @@
   var _csrfToken = '';
   var MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
   var DAYS_ID = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+
+  // Tanggal Merah / Hari Libur Nasional Indonesia (2025–2030)
+  var HOLIDAYS_ID = {
+    // 2025
+    '2025-01-01':'Tahun Baru 2025','2025-01-27':'Isra Mikraj','2025-01-29':'Tahun Baru Imlek',
+    '2025-03-29':'Hari Suci Nyepi','2025-03-31':'Idulfitri 1446 H','2025-04-01':'Idulfitri 1446 H',
+    '2025-04-18':'Wafat Isa Almasih','2025-04-20':'Hari Paskah','2025-05-01':'Hari Buruh Internasional',
+    '2025-05-12':'Hari Raya Waisak','2025-05-29':'Kenaikan Isa Almasih','2025-06-01':'Hari Lahir Pancasila',
+    '2025-06-06':'Iduladha 1446 H','2025-06-27':'Tahun Baru Islam 1447 H','2025-08-17':'HUT Kemerdekaan RI',
+    '2025-09-05':'Maulid Nabi Muhammad SAW','2025-12-25':'Hari Raya Natal',
+    // 2026
+    '2026-01-01':'Tahun Baru 2026','2026-01-16':'Isra Mikraj','2026-02-17':'Tahun Baru Imlek',
+    '2026-03-19':'Hari Suci Nyepi','2026-03-20':'Idulfitri 1447 H','2026-03-21':'Idulfitri 1447 H',
+    '2026-04-03':'Wafat Isa Almasih','2026-04-05':'Hari Paskah','2026-05-01':'Hari Buruh Internasional',
+    '2026-05-14':'Kenaikan Isa Almasih','2026-05-27':'Iduladha 1447 H','2026-05-31':'Hari Raya Waisak',
+    '2026-06-01':'Hari Lahir Pancasila','2026-06-16':'Tahun Baru Islam 1448 H','2026-08-17':'HUT Kemerdekaan RI',
+    '2026-08-25':'Maulid Nabi Muhammad SAW','2026-12-25':'Hari Raya Natal',
+    // 2027
+    '2027-01-01':'Tahun Baru 2027','2027-01-05':'Isra Mikraj','2027-02-06':'Tahun Baru Imlek',
+    '2027-03-08':'Hari Suci Nyepi','2027-03-10':'Idulfitri 1448 H','2027-03-11':'Idulfitri 1448 H',
+    '2027-03-26':'Wafat Isa Almasih','2027-03-28':'Hari Paskah','2027-05-01':'Hari Buruh Internasional',
+    '2027-05-06':'Kenaikan Isa Almasih','2027-05-17':'Iduladha 1448 H','2027-05-20':'Hari Raya Waisak',
+    '2027-06-01':'Hari Lahir Pancasila','2027-06-06':'Tahun Baru Islam 1449 H','2027-08-15':'Maulid Nabi Muhammad SAW',
+    '2027-08-17':'HUT Kemerdekaan RI','2027-12-25':'Hari Raya Natal',
+    // 2028
+    '2028-01-01':'Tahun Baru 2028','2028-01-26':'Tahun Baru Imlek','2028-02-27':'Idulfitri 1449 H',
+    '2028-02-28':'Idulfitri 1449 H','2028-03-26':'Hari Suci Nyepi','2028-04-14':'Wafat Isa Almasih',
+    '2028-04-16':'Hari Paskah','2028-05-01':'Hari Buruh Internasional','2028-05-05':'Iduladha 1449 H',
+    '2028-05-09':'Hari Raya Waisak','2028-05-25':'Kenaikan Isa Almasih','2028-05-25':'Tahun Baru Islam 1450 H',
+    '2028-06-01':'Hari Lahir Pancasila','2028-08-03':'Maulid Nabi Muhammad SAW','2028-08-17':'HUT Kemerdekaan RI',
+    '2028-12-13':'Isra Mikraj','2028-12-25':'Hari Raya Natal',
+    // 2029
+    '2029-01-01':'Tahun Baru 2029','2029-02-13':'Tahun Baru Imlek','2029-02-15':'Idulfitri 1450 H',
+    '2029-02-16':'Idulfitri 1450 H','2029-03-15':'Hari Suci Nyepi','2029-03-30':'Wafat Isa Almasih',
+    '2029-04-01':'Hari Paskah','2029-04-24':'Iduladha 1450 H','2029-05-01':'Hari Buruh Internasional',
+    '2029-05-10':'Kenaikan Isa Almasih','2029-05-14':'Tahun Baru Islam 1451 H','2029-05-27':'Hari Raya Waisak',
+    '2029-06-01':'Hari Lahir Pancasila','2029-07-24':'Maulid Nabi Muhammad SAW','2029-08-17':'HUT Kemerdekaan RI',
+    '2029-12-02':'Isra Mikraj','2029-12-25':'Hari Raya Natal',
+    // 2030
+    '2030-01-01':'Tahun Baru 2030','2030-02-03':'Tahun Baru Imlek','2030-02-04':'Idulfitri 1451 H',
+    '2030-02-05':'Idulfitri 1451 H','2030-03-04':'Hari Suci Nyepi','2030-04-13':'Iduladha 1451 H',
+    '2030-04-19':'Wafat Isa Almasih','2030-04-21':'Hari Paskah','2030-05-01':'Hari Buruh Internasional',
+    '2030-05-03':'Tahun Baru Islam 1452 H','2030-05-17':'Hari Raya Waisak','2030-05-30':'Kenaikan Isa Almasih',
+    '2030-06-01':'Hari Lahir Pancasila','2030-07-13':'Maulid Nabi Muhammad SAW','2030-08-17':'HUT Kemerdekaan RI',
+    '2030-11-22':'Isra Mikraj','2030-12-25':'Hari Raya Natal'
+  };
+  var _ballMatches = [];
+  var _ballFilter = 'all';
 
   var _session = null;
   var _users = [];
@@ -910,8 +986,16 @@
   };
   window.setRoomFilter = function (rf) {
     _roomFilter = rf;
-    document.querySelectorAll('.fpill').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rf') === rf); });
+    document.querySelectorAll('.fpill[data-rf]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rf') === rf); });
+    if (rf === 'besar') setDayRoom('Ruang Meeting Besar');
+    else if (rf === 'kecil') setDayRoom('Ruang Meeting Kecil');
+    else if (rf === 'virtual') setDayRoom('Ruang Virtual (Zoom)');
     renderCalendar();
+  };
+  window.setBallFilter = function (bf) {
+    _ballFilter = bf;
+    document.querySelectorAll('.fpill[data-bf]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-bf') === bf); });
+    renderBallList();
   };
   window.setDayRoom = function (rName) {
     _dayRoom = rName;
@@ -982,18 +1066,25 @@
       var ds = prefix + String(d).padStart(2, '0');
       var dow = (firstDow + d - 1) % 7;
       var isWkd = (dow === 5 || dow === 6);
-      var cls = 'cal-day' + (isWkd ? ' is-wkd' : '') + (ds === todayStr ? ' is-today' : '') + (ds === _selDate ? ' is-sel' : '');
+      var hol = HOLIDAYS_ID[ds] || '';
+      var cls = 'cal-day' + (isWkd ? ' is-wkd' : '') + (hol ? ' is-holiday' : '') + (ds === todayStr ? ' is-today' : '') + (ds === _selDate ? ' is-sel' : '');
       var items = (byDate[ds] || []).sort(function (a, b) { return String(a.start || '').localeCompare(String(b.start || '')); });
-      html += '<button type="button" class="' + cls + '" onclick="selectDay(\'' + ds + '\')">';
+      var dayBalls = _ballMatches.filter(function (m) { return m.ymd === ds; });
+      html += '<button type="button" class="' + cls + '" onclick="selectDay(\'' + ds + '\')"' + (hol ? ' title="' + esc(hol) + '"' : '') + '>';
       html += '<span class="day-num">' + d + '</span>';
-      items.slice(0, 2).forEach(function (it) {
+      if (hol) html += '<span class="chip chip-hol">' + esc(hol) + '</span>';
+      items.slice(0, hol ? 1 : 2).forEach(function (it) {
         var rk = roomTypeKey(it.room);
         var clsC = rk === 'besar' ? 'chip-b' : (rk === 'kecil' ? 'chip-k' : 'chip-v');
         var hh = String(it.start || '').substring(11, 16);
         var nm = String(it.person || it.section || 'Meeting').split(' ')[0];
         html += '<span class="chip ' + clsC + '"><span class="chip-dot"></span><span>' + esc(hh + ' ' + nm) + '</span></span>';
       });
-      if (items.length > 2) html += '<span class="chip-more">+' + (items.length - 2) + ' lagi</span>';
+      if (!hol && items.length < 2 && dayBalls.length) {
+        html += '<span class="chip chip-ball">' + esc(dayBalls[0].short + ' ' + dayBalls[0].time) + '</span>';
+      }
+      var shownCnt = hol ? 1 : 2;
+      if (items.length > shownCnt) html += '<span class="chip-more">+' + (items.length - shownCnt) + ' lagi</span>';
       html += '</button>';
     }
     var trail = (firstDow + daysInM) % 7;
@@ -1003,6 +1094,16 @@
 
   function renderDaySlots() {
     document.getElementById('day-title').textContent = fmtDateId(_selDate);
+    var hol = HOLIDAYS_ID[_selDate] || '';
+    var hb = document.getElementById('day-hol-banner');
+    if (hb) {
+      if (hol) {
+        hb.textContent = 'Tanggal Merah: ' + hol;
+        hb.classList.add('show');
+      } else {
+        hb.classList.remove('show');
+      }
+    }
     var dayItems = _bookings.filter(function (b) {
       return String(b.status || '').toLowerCase() !== 'cancelled' &&
              String(b.startDate || b.start || '').substring(0, 10) === _selDate &&
@@ -1079,7 +1180,9 @@
   window.openBookingModal = function (ymd, startH, endH, room) {
     document.getElementById('bk-err').classList.remove('show');
     document.getElementById('bk-reqno').value = '';
-    document.getElementById('bk-room').value = room || _dayRoom || 'Ruang Meeting Besar';
+    var rPick = room || _dayRoom || 'Ruang Meeting Besar';
+    if (/virtual|zoom/i.test(rPick)) rPick = 'Ruang Meeting Virtual';
+    document.getElementById('bk-room').value = rPick;
     document.getElementById('bk-date').value = ymd || _selDate || toYmd(new Date());
     document.getElementById('bk-start').value = startH || '09:00';
     document.getElementById('bk-end').value = endH || '10:00';
@@ -1245,6 +1348,49 @@
     });
   };
 
+  // ── JADWAL SEPAK BOLA (LIGA INGGRIS & LIGA INDONESIA LIVE) ──
+  function renderBallList() {
+    var box = document.getElementById('ball-list');
+    if (!box) return;
+    var list = _ballMatches.filter(function (m) { return _ballFilter === 'all' || m.league === _ballFilter; });
+    if (!list.length) {
+      box.innerHTML = '<div style="padding:8px;font-size:12px;color:var(--muted)">Belum ada jadwal pertandingan terbaru untuk filter ini (sumber publik EPL &amp; Liga 1).</div>';
+      return;
+    }
+    box.innerHTML = list.slice(0, 12).map(function (m) {
+      return '<div class="ball-row">'
+        + '<div><span class="ball-lg ' + (m.league === 'idn.1' ? 'idn' : '') + '">' + esc(m.leagueName) + '</span> '
+        + '<strong style="color:var(--ink);margin-left:6px">' + esc(m.name) + '</strong></div>'
+        + '<div style="color:var(--muted);white-space:nowrap">' + esc(fmtDateId(m.ymd) + ' · ' + m.time + ' WIB') + '</div>'
+        + '</div>';
+    }).join('');
+  }
+  function loadBallSchedule() {
+    var leagues = [
+      { id: 'eng.1', name: 'Liga Inggris' },
+      { id: 'idn.1', name: 'Liga 1 ID' }
+    ];
+    Promise.all(leagues.map(function (lg) {
+      return fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + lg.id + '/scoreboard')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          return (j.events || []).map(function (ev) {
+            var dt = new Date(ev.date);
+            var wib = new Date(dt.getTime() + 7 * 3600000);
+            var ymd = wib.getUTCFullYear() + '-' + String(wib.getUTCMonth() + 1).padStart(2, '0') + '-' + String(wib.getUTCDate()).padStart(2, '0');
+            var tm = String(wib.getUTCHours()).padStart(2, '0') + ':' + String(wib.getUTCMinutes()).padStart(2, '0');
+            return { league: lg.id, leagueName: lg.name, name: ev.name || ev.shortName || '-', short: ev.shortName || 'Match', ymd: ymd, time: tm };
+          });
+        }).catch(function () { return []; });
+    })).then(function (res) {
+      _ballMatches = [].concat(res[0] || [], res[1] || []).sort(function (a, b) {
+        return (a.ymd + a.time).localeCompare(b.ymd + b.time);
+      });
+      renderBallList();
+      renderCalendar();
+    });
+  }
+
   // ── BOOT (Verifikasi Sesi PHP Server-Side + Jam Live WIB) ──
   function tickClock() {
     var el = document.getElementById('tb-clock');
@@ -1256,6 +1402,7 @@
   setInterval(tickClock, 1000);
   fillTimeSelects();
   loadUsersList();
+  loadBallSchedule();
   api('getMe').then(function (res) {
     if (res && res.csrfToken) _csrfToken = res.csrfToken;
     if (res && res.authenticated && res.user) {

@@ -23,6 +23,7 @@ $ROOM_MAP = [
     'Ruang Meeting Besar'   => 1,
     'Ruang Meeting Kecil'   => 2,
     'Ruang Meeting Virtual' => 3,
+    'Ruang Virtual (Zoom)'  => 3,
 ];
 
 function validate_meeting_slot(array $in, array $roomMap): array
