@@ -56,10 +56,10 @@
   .lfeat svg { color: #5eead4; flex-shrink: 0; }
 
   .login-panel { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 32px 28px; }
-  .login-form-wrap { width: 100%; max-width: 400px; background: rgba(255,255,255,0.72); backdrop-filter: blur(20px) saturate(150%); -webkit-backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255,255,255,0.58); border-radius: 16px; padding: 30px 28px; box-shadow: 0 24px 60px rgba(15,23,42,0.30); }
+  .login-form-wrap { width: 100%; max-width: 400px; background: rgba(255,255,255,0.56); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.52); border-radius: 16px; padding: 30px 28px; box-shadow: 0 24px 60px rgba(15,23,42,0.30); }
   .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
   .brand-mark { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.92); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; padding: 4px; }
-  .brand-logo { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .brand-logo { width: 24px; height: 24px; max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .brand-name { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.2; }
   .brand-sub { font-size: 12px; color: var(--body); }
   .login-form-wrap h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
@@ -153,7 +153,7 @@
   .fpill { border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 500; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
   .fpill.active { background: var(--brand-soft); color: var(--brand); }
 
-  .cal-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+  .cal-layout { display: grid; grid-template-columns: 1.08fr 1.25fr; gap: 16px; align-items: start; }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
   .dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--border); background: #fcfcfd; }
   .dow-cell { text-align: center; padding: 9px 4px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -192,21 +192,22 @@
   .day-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .day-head h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
   .day-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-  .room-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--border); background: #fcfcfd; }
-  .rtab { border: none; background: transparent; padding: 9px 6px; font-size: 12px; font-weight: 500; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
-  .rtab.active { color: var(--brand); border-bottom-color: var(--brand); background: var(--surface); }
-  .slot-list { padding: 10px 12px; max-height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-  .slot-row { display: grid; grid-template-columns: 52px 1fr; align-items: stretch; gap: 8px; }
-  .slot-time { font-size: 12px; font-weight: 500; color: var(--muted); padding-top: 9px; font-variant-numeric: tabular-nums; }
-  .slot-free { border: 1px dashed var(--border); border-radius: 7px; padding: 8px 12px; background: var(--surface); color: var(--muted); font-size: 12.5px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.12s; }
-  .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); transform: translateX(2px); }
-  .slot-busy { border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 7px; padding: 8px 12px; background: #fcfdfd; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .room-cols-head { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--border); background: #fcfcfd; }
+  .rch-cell { padding: 9px 6px; font-size: 11.5px; font-weight: 600; color: var(--ink); text-align: center; border-left: 1px solid var(--border-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rch-cell:first-child { border-left: none; color: var(--muted); }
+  .rch-cell.active { color: var(--brand); background: var(--brand-soft); }
+  .slot-list { padding: 8px 10px; max-height: 560px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+  .slot-row-3 { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 5px; }
+  .slot-time { font-size: 11.5px; font-weight: 500; color: var(--muted); padding-top: 8px; font-variant-numeric: tabular-nums; text-align: center; }
+  .slot-free { border: 1px dashed var(--border); border-radius: 6px; padding: 6px 8px; background: var(--surface); color: var(--muted); font-size: 11.5px; text-align: center; cursor: pointer; display: flex; justify-content: center; align-items: center; min-height: 36px; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+  .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .slot-busy { border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 6px; padding: 5px 7px; background: #fcfdfd; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; min-width: 0; }
   .slot-busy.b-besar { border-left-color: var(--room-b); background: var(--room-b-bg); }
   .slot-busy.b-kecil { border-left-color: var(--room-k); background: var(--room-k-bg); }
   .slot-busy.b-virtual { border-left-color: var(--room-v); background: var(--room-v-bg); }
-  .sb-title { font-size: 13px; font-weight: 500; color: var(--ink); }
-  .sb-meta { font-size: 11.5px; color: var(--body); margin-top: 2px; }
-  .sb-act { display: flex; gap: 4px; flex-shrink: 0; }
+  .sb-title { font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-meta { font-size: 10.5px; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-act { display: flex; gap: 4px; margin-top: 2px; }
   .mini-btn { border: 1px solid var(--border); background: var(--surface); color: var(--body); font-size: 11.5px; padding: 4px 8px; border-radius: 5px; cursor: pointer; }
   .mini-btn:hover { border-color: var(--ink); color: var(--ink); }
   .mini-btn.del { color: var(--red); border-color: var(--red-bd); }
@@ -501,10 +502,11 @@
               <button type="button" class="btn btn-primary" style="height:32px;padding:0 10px;font-size:12px" onclick="openBookingModal(_selDate)">+ Pesan</button>
             </div>
             <div class="hol-banner" id="day-hol-banner"></div>
-            <div class="room-tabs">
-              <button type="button" class="rtab active" data-rt="Ruang Meeting Besar" onclick="setDayRoom('Ruang Meeting Besar')">Besar (10)</button>
-              <button type="button" class="rtab" data-rt="Ruang Meeting Kecil" onclick="setDayRoom('Ruang Meeting Kecil')">Kecil (4)</button>
-              <button type="button" class="rtab" data-rt="Ruang Virtual (Zoom)" onclick="setDayRoom('Ruang Virtual (Zoom)')">Zoom Virtual</button>
+            <div class="room-cols-head">
+              <div class="rch-cell">Jam</div>
+              <div class="rch-cell" data-rc="besar">Besar (10)</div>
+              <div class="rch-cell" data-rc="kecil">Kecil (4)</div>
+              <div class="rch-cell" data-rc="virtual">Zoom Virtual</div>
             </div>
             <div class="slot-list" id="slot-list"></div>
           </div>
@@ -1105,37 +1107,46 @@
         hb.classList.remove('show');
       }
     }
+    var rooms = [
+      { key: 'besar', name: 'Ruang Meeting Besar', label: 'Besar' },
+      { key: 'kecil', name: 'Ruang Meeting Kecil', label: 'Kecil' },
+      { key: 'virtual', name: 'Ruang Meeting Virtual', label: 'Zoom' }
+    ];
+    document.querySelectorAll('.rch-cell[data-rc]').forEach(function (el) {
+      var rk = el.getAttribute('data-rc');
+      el.classList.toggle('active', _roomFilter === 'all' || _roomFilter === rk);
+    });
     var dayItems = _bookings.filter(function (b) {
       return String(b.status || '').toLowerCase() !== 'cancelled' &&
-             String(b.startDate || b.start || '').substring(0, 10) === _selDate &&
-             roomTypeKey(b.room) === roomTypeKey(_dayRoom);
+             String(b.startDate || b.start || '').substring(0, 10) === _selDate;
     });
-    document.getElementById('day-sub').textContent = dayItems.length + ' jadwal di ' + _dayRoom + ' · klik slot kosong untuk pesan';
+    document.getElementById('day-sub').textContent = dayItems.length + ' jadwal aktif di 3 ruangan · klik slot kosong untuk pesan';
 
     var html = '';
     for (var h = 8; h <= 17; h++) {
       var hh = String(h).padStart(2, '0') + ':00';
       var nextHh = String(h + 1).padStart(2, '0') + ':00';
-      var hit = dayItems.find(function (b) {
-        var s = parseInt(String(b.start || '').substring(11, 13), 10);
-        var e = parseInt(String(b.end || '').substring(11, 13), 10);
-        if (isNaN(e) || e <= s) e = s + 1;
-        return h >= s && h < e;
-      });
-      html += '<div class="slot-row"><div class="slot-time">' + hh + '</div>';
-      if (hit) {
-        var rk = roomTypeKey(hit.room);
-        var canEdit = _session && (_session.isAdmin || hit.isMine || String(hit.person || '').toLowerCase() === String(_session.nama || '').toLowerCase());
-        var spanTime = String(hit.start || '').substring(11, 16) + '–' + String(hit.end || '').substring(11, 16);
-        html += '<div class="slot-busy b-' + rk + '"><div><div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
-          + '<div class="sb-meta">' + esc(hit.person || '-') + (hit.section ? ' · ' + esc(hit.section) : '') + ' · ' + esc(spanTime) + '</div></div>';
-        if (canEdit) {
-          html += '<div class="sb-act"><button type="button" class="mini-btn del" onclick="cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>';
+      html += '<div class="slot-row-3"><div class="slot-time">' + hh + '</div>';
+      rooms.forEach(function (rm) {
+        var hit = dayItems.find(function (b) {
+          if (roomTypeKey(b.room) !== rm.key) return false;
+          var s = parseInt(String(b.start || '').substring(11, 13), 10);
+          var e = parseInt(String(b.end || '').substring(11, 13), 10);
+          if (isNaN(e) || e <= s) e = s + 1;
+          return h >= s && h < e;
+        });
+        if (hit) {
+          var canEdit = _session && (_session.isAdmin || hit.isMine || String(hit.person || '').toLowerCase() === String(_session.nama || '').toLowerCase());
+          var spanTime = String(hit.start || '').substring(11, 16) + '–' + String(hit.end || '').substring(11, 16);
+          html += '<div class="slot-busy b-' + rm.key + '" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
+            + '<div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
+            + '<div class="sb-meta">' + esc((hit.person || '-').split(' ')[0]) + ' · ' + esc(spanTime) + '</div>'
+            + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn del" style="padding:2px 6px;font-size:10.5px" onclick="cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
+            + '</div>';
+        } else {
+          html += '<button type="button" class="slot-free" onclick="openBookingModal(\'' + _selDate + '\',\'' + hh + '\',\'' + nextHh + '\',\'' + rm.name + '\')">+ Pesan</button>';
         }
-        html += '</div>';
-      } else {
-        html += '<button type="button" class="slot-free" onclick="openBookingModal(\'' + _selDate + '\',\'' + hh + '\',\'' + nextHh + '\',\'' + esc(_dayRoom) + '\')"><span>Tersedia</span><span>+ Pesan</span></button>';
-      }
+      });
       html += '</div>';
     }
     document.getElementById('slot-list').innerHTML = html;

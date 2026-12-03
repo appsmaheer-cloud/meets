@@ -49,13 +49,14 @@
   .login-caption h2 { margin: 0 0 10px; font-size: 28px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: #ffffff; }
   .login-caption p { margin: 0; font-size: 14px; color: rgba(241,245,249,0.88); line-height: 1.6; }
   .login-feats { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
-  .lfeat { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.92); background: rgba(15,23,42,0.36); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(8px); padding: 9px 13px; border-radius: 9px; }
+  .lfeat { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.94); background: rgba(15,23,42,0.34); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 9px 13px; border-radius: 10px; }
   .lfeat svg { color: #5eead4; flex-shrink: 0; }
 
   .login-panel { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 32px 28px; }
-  .login-form-wrap { width: 100%; max-width: 400px; background: rgba(255,255,255,0.88); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.62); border-radius: 14px; padding: 30px 28px; box-shadow: 0 24px 60px rgba(15,23,42,0.32); }
-  .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-  .brand-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--brand-soft); border: 1px solid var(--brand-bd); display: flex; align-items: center; justify-content: center; color: var(--brand); flex-shrink: 0; }
+  .login-form-wrap { width: 100%; max-width: 400px; background: rgba(255,255,255,0.56); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid rgba(255,255,255,0.52); border-radius: 16px; padding: 30px 28px; box-shadow: 0 24px 60px rgba(15,23,42,0.30); }
+  .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.92); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; padding: 4px; }
+  .brand-logo { width: 24px; height: 24px; max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .brand-name { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.2; }
   .brand-sub { font-size: 12px; color: var(--muted); }
   .login-form-wrap h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
@@ -95,6 +96,7 @@
 
   .sidebar { width: 228px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100vh; }
   .side-head { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-soft); }
+  .side-head .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; padding: 4px; }
   .side-head > div { min-width: 0; }
   .side-head .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
   .side-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
