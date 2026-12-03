@@ -300,16 +300,24 @@
   .rch-cell:first-child { border-left: none; color: var(--muted); }
   .rch-cell.active { color: var(--brand); background: var(--brand-soft); }
   .slot-list { padding: 8px 10px; max-height: 560px; overflow-y: auto; }
-  .slot-grid-3 { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(42px, auto)); gap: 5px; align-items: stretch; }
+  .slot-grid-3 { position: relative; display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(44px, auto)); gap: 6px; align-items: stretch; }
+  .now-line { position: absolute; left: 44px; right: 0; height: 2px; background: #ef4444; z-index: 4; pointer-events: none; box-shadow: 0 0 8px rgba(239,68,68,0.45); }
+  .now-line::before { content: ''; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #ef4444; border: 2px solid #ffffff; }
   .slot-time { font-size: 11.5px; font-weight: 500; color: var(--muted); padding-top: 8px; font-variant-numeric: tabular-nums; text-align: center; }
-  .slot-free { border: 1px dashed rgba(203,213,225,0.85); border-radius: 6px; padding: 6px 8px; background: rgba(255,255,255,0.65); color: var(--muted); font-size: 11.5px; text-align: center; cursor: pointer; display: flex; justify-content: center; align-items: center; min-height: 36px; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+  .slot-free { border: 1px dashed rgba(203,213,225,0.85); border-radius: 8px; padding: 6px 8px; background: rgba(255,255,255,0.65); color: var(--muted); font-size: 11.5px; text-align: center; cursor: pointer; display: flex; justify-content: center; align-items: center; min-height: 36px; transition: border-color 0.15s, background 0.15s, color 0.15s; }
   .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
-  .slot-busy { border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 7px; padding: 6px 8px; background: #fcfdfd; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-width: 0; }
-  .slot-busy.b-besar { border-left-color: var(--room-b); background: var(--room-b-bg); }
-  .slot-busy.b-kecil { border-left-color: var(--room-k); background: var(--room-k-bg); }
-  .slot-busy.b-virtual { border-left-color: var(--room-v); background: var(--room-v-bg); }
-  .sb-title { font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sb-meta { font-size: 10.5px; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot-busy { border: 1px solid rgba(226,232,240,0.8); border-left: 4px solid var(--brand); border-radius: 10px; padding: 8px 10px; background: #fcfdfd; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-width: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: transform 0.16s, box-shadow 0.16s; }
+  .slot-busy:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,23,42,0.08); }
+  .slot-busy.b-besar { border-left-color: var(--room-b); background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe; }
+  .slot-busy.b-kecil { border-left-color: var(--room-k); background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
+  .slot-busy.b-virtual { border-left-color: var(--room-v); background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%); border-color: #ddd6fe; }
+  .sb-time { font-size: 10.5px; font-weight: 600; color: var(--body); opacity: 0.85; font-variant-numeric: tabular-nums; }
+  .sb-title { font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-meta { font-size: 11px; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bk-det-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
+  .bk-det-row:last-child { border-bottom: none; }
+  .bk-det-lbl { width: 110px; flex-shrink: 0; color: var(--muted); font-size: 12px; font-weight: 500; }
+  .bk-det-val { flex: 1; color: var(--ink); font-weight: 500; }
   .sb-act { display: flex; gap: 4px; margin-top: 2px; }
   .mini-btn { border: 1px solid var(--border); background: var(--surface); color: var(--body); font-size: 11.5px; padding: 4px 8px; border-radius: 5px; cursor: pointer; }
   .mini-btn:hover { border-color: var(--ink); color: var(--ink); }
@@ -716,7 +724,10 @@
             <h2>Jadwal Meeting</h2>
             <p>Daftar reservasi ruang meeting atas nama Anda maupun seluruh karyawan dalam format tabel.</p>
           </div>
-          <button type="button" class="btn btn-primary" onclick="openBookingModal()">+ Booking Baru</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" onclick="exportMeetingsCsv()">Export CSV</button>
+            <button type="button" class="btn btn-primary" onclick="openBookingModal()">+ Booking Baru</button>
+          </div>
         </div>
         <div class="toolbar">
           <div class="pill-tabs" role="tablist" aria-label="Cakupan jadwal meeting">
@@ -883,6 +894,20 @@
         </div>
       </section>
     </div>
+  </div>
+</div>
+
+<!-- ════════════════════ MODAL DETAIL BOOKING (POPOVER STYLE) ════════════════════ -->
+<div class="modal-bg" id="bk-detail-modal" onclick="if(event.target===this)closeModal('bk-detail-modal')">
+  <div class="modal-card" style="max-width:440px">
+    <div class="modal-head">
+      <h3 id="bkd-title">Detail Jadwal Meeting</h3>
+      <button type="button" class="btn btn-ghost btn-icon" onclick="closeModal('bk-detail-modal')" aria-label="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="bkd-body"></div>
+    <div class="modal-foot" id="bkd-foot"></div>
   </div>
 </div>
 
@@ -1636,10 +1661,11 @@
         var myN = _session ? String(_session.nama || '').toLowerCase() : '';
         var canEdit = _session && (_session.isAdmin || hit.isMine || Number(hit.user_id) === Number(_session.id) || (myN && String(hit.person || '').toLowerCase().indexOf(myN) !== -1));
         var spanTime = String(hit.start || '').substring(11, 16) + '–' + String(hit.end || '').substring(11, 16);
-        html += '<div class="slot-busy b-' + rm.key + '" style="grid-column:' + colIdx + ';grid-row:' + rStart + ' / ' + rEnd + '" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
-          + '<div><div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
-          + '<div class="sb-meta">' + esc((hit.person || '-').split(' ')[0]) + ' · ' + esc(spanTime) + '</div></div>'
-          + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn" style="padding:2px 7px;font-size:10.5px" onclick="openRescheduleModal(\'' + esc(hit.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" style="padding:2px 7px;font-size:10.5px" onclick="cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
+        html += '<div class="slot-busy b-' + rm.key + '" style="grid-column:' + colIdx + ';grid-row:' + rStart + ' / ' + rEnd + '" onclick="openBookingDetail(\'' + esc(hit.reqNum) + '\')" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
+          + '<div><div class="sb-time">' + esc(spanTime) + '</div>'
+          + '<div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
+          + '<div class="sb-meta">' + esc((hit.person || '-').split(' ')[0]) + (hit.section ? ' · ' + esc(hit.section) : '') + '</div></div>'
+          + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn" style="padding:2px 7px;font-size:10.5px" onclick="event.stopPropagation();openRescheduleModal(\'' + esc(hit.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" style="padding:2px 7px;font-size:10.5px" onclick="event.stopPropagation();cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
           + '</div>';
       });
       for (var h2 = 8; h2 <= 17; h2++) {
@@ -1649,9 +1675,69 @@
         html += '<button type="button" class="slot-free" style="grid-column:' + colIdx + ';grid-row:' + (h2 - 7) + '" onclick="openBookingModal(\'' + _selDate + '\',\'' + hh2 + '\',\'' + nextHh2 + '\',\'' + rm.name + '\')">+ Pesan</button>';
       }
     });
+    var nowD = new Date();
+    if (_selDate === toYmd(nowD)) {
+      var minsFrom8 = (nowD.getHours() - 8) * 60 + nowD.getMinutes();
+      if (minsFrom8 >= 0 && minsFrom8 <= 600) {
+        var pct = (minsFrom8 / 600) * 100;
+        html += '<div class="now-line" style="top:' + pct.toFixed(2) + '%"></div>';
+      }
+    }
     html += '</div>';
     document.getElementById('slot-list').innerHTML = html;
   }
+
+  window.openBookingDetail = function (reqNum) {
+    var b = _bookings.find(function (x) { return String(x.reqNum) === String(reqNum); });
+    if (!b) return;
+    var myN = _session ? String(_session.nama || '').toLowerCase() : '';
+    var isMgr = _session && (_session.isAdmin || _session.is_admin || _session.isGs || _session.role === 'gs');
+    var canEdit = _session && (isMgr || b.isMine || Number(b.user_id) === Number(_session.id) || (myN && String(b.person || '').toLowerCase().indexOf(myN) !== -1));
+    var tgl = fmtDateId(String(b.startDate || b.start || '').substring(0, 10));
+    var jam = String(b.start || '').substring(11, 16) + ' – ' + String(b.end || '').substring(11, 16) + ' WIB';
+    document.getElementById('bkd-title').textContent = b.tujuan || 'Detail Meeting';
+    document.getElementById('bkd-body').innerHTML =
+      '<div class="bk-det-row"><div class="bk-det-lbl">No. Request</div><div class="bk-det-val"><span class="code-pill">' + esc(b.reqNum || '-') + '</span></div></div>'
+      + '<div class="bk-det-row"><div class="bk-det-lbl">Tanggal &amp; Jam</div><div class="bk-det-val">' + esc(tgl) + ' · ' + esc(jam) + '</div></div>'
+      + '<div class="bk-det-row"><div class="bk-det-lbl">Ruangan</div><div class="bk-det-val">' + esc(b.room || '-') + '</div></div>'
+      + '<div class="bk-det-row"><div class="bk-det-lbl">Pemesan</div><div class="bk-det-val">' + esc(b.person || '-') + (b.section ? ' (' + esc(b.section) + ')' : '') + '</div></div>'
+      + '<div class="bk-det-row"><div class="bk-det-lbl">Zoom Tambahan</div><div class="bk-det-val">' + (b.pakaiZoom ? 'Ya, diperlukan' : 'Tidak') + '</div></div>';
+    document.getElementById('bkd-foot').innerHTML = canEdit
+      ? '<button type="button" class="btn btn-danger" onclick="closeModal(\'bk-detail-modal\');cancelBk(\'' + esc(b.reqNum) + '\',\'' + esc(b.id) + '\')">Batalkan</button><button type="button" class="btn btn-primary" onclick="closeModal(\'bk-detail-modal\');openRescheduleModal(\'' + esc(b.reqNum) + '\')">Ubah / Reschedule</button>'
+      : '<button type="button" class="btn btn-ghost" onclick="closeModal(\'bk-detail-modal\')">Tutup</button>';
+    document.getElementById('bk-detail-modal').classList.add('open');
+  };
+
+  window.exportMeetingsCsv = function () {
+    var rows = [['No Request', 'Tanggal', 'Jam Mulai', 'Jam Selesai', 'Pemesan', 'Bagian', 'Ruangan', 'Tujuan', 'Status']];
+    _bookings.forEach(function (b) {
+      rows.push([
+        b.reqNum || '', String(b.startDate || b.start || '').substring(0, 10),
+        String(b.start || '').substring(11, 16), String(b.end || '').substring(11, 16),
+        b.person || '', b.section || '', b.room || '', b.tujuan || '', b.status || 'Confirmed'
+      ]);
+    });
+    var csv = rows.map(function (r) {
+      return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'jadwal-meeting-pns-' + toYmd(new Date()) + '.csv';
+    a.click();
+  };
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && _session) {
+      e.preventDefault();
+      switchView('mine');
+      setMineScope('all');
+      setTimeout(function () {
+        var inp = document.getElementById('mine-q');
+        if (inp) inp.focus();
+      }, 60);
+    }
+  });
 
   var _mineScope = 'mine';
   window.setMineScope = function (sc) {
