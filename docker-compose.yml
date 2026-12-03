@@ -18,10 +18,9 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    # Database TIDAK diekspos ke internet!
-    # Jika ingin akses dari DBeaver lewat SSH Tunnel, aktifkan 2 baris ini:
-    # ports:
-    #   - "127.0.0.1:5432:5432"
+    # Loopback only (tidak terbuka ke internet) agar bisa diakses DBeaver via SSH Tunnel:
+    ports:
+      - "127.0.0.1:5432:5432"
 
   meeting_app:
     build: .
