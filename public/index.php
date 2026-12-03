@@ -187,6 +187,28 @@
   .nav-btn svg { flex-shrink: 0; opacity: 0.85; }
   .nav-btn.active svg { opacity: 1; }
   .nav-sep { height: 1px; background: rgba(226,232,240,0.7); margin: 10px 6px; }
+  .side-search-row { display: flex; align-items: center; gap: 7px; padding: 10px 10px 4px; }
+  .side-search-btn { flex: 1; height: 34px; padding: 0 9px; border-radius: 8px; border: 1px solid rgba(226,232,240,0.95); background: rgba(248,250,252,0.88); color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .side-search-btn:hover { border-color: var(--brand-bd); background: #ffffff; color: var(--ink); }
+  .side-search-kbd { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px; background: #ffffff; border: 1px solid var(--border); color: var(--muted); }
+  .side-add-btn { width: 34px; height: 34px; border-radius: 8px; border: none; background: var(--brand); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 3px 10px rgba(37,99,235,0.28); transition: background 0.15s, transform 0.12s; }
+  .side-add-btn:hover { background: var(--brand-hover); transform: translateY(-1px); }
+  .nav-acc { margin-bottom: 4px; }
+  .nav-acc-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--ink); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+  .nav-acc-head:hover { background: rgba(255,255,255,0.82); border-color: rgba(226,232,240,0.8); }
+  .nav-acc-head.active { background: var(--brand); color: #ffffff; box-shadow: 0 4px 14px rgba(37,99,235,0.28); }
+  .nav-acc-left { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+  .nav-acc-chev { flex-shrink: 0; opacity: 0.75; transition: transform 0.2s ease; }
+  .nav-acc.open .nav-acc-chev { transform: rotate(180deg); }
+  .nav-acc-body { display: none; flex-direction: column; gap: 2px; padding: 4px 0 6px; }
+  .nav-acc.open .nav-acc-body { display: flex; }
+  .nav-sub { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px 7px 34px; border-radius: 8px; border: none; background: transparent; color: var(--body); font-size: 13px; font-weight: 400; cursor: pointer; text-align: left; transition: background 0.14s, color 0.14s; }
+  .nav-sub:hover { background: rgba(255,255,255,0.75); color: var(--ink); }
+  .nav-sub.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .nav-sub-cnt { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: rgba(226,232,240,0.65); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .nav-sub.active .nav-sub-cnt { background: #dbeafe; color: var(--brand); }
+  .nav-sub-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; flex-shrink: 0; }
+  .nav-sub-lbl { display: inline-flex; align-items: center; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .side-mod-card { margin: 8px 10px; padding: 10px 12px; border-radius: 9px; background: rgba(248,250,252,0.82); border: 1px solid rgba(226,232,240,0.85); font-size: 11.5px; }
   .side-mod-title { font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
   .side-mod-list { color: var(--muted); line-height: 1.4; }
@@ -491,38 +513,83 @@
       </div>
     </div>
 
+    <div class="side-search-row">
+      <button type="button" class="side-search-btn" onclick="openQuickSearch()" title="Cari jadwal meeting (Ctrl+K)">
+        <span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Cari...</span>
+        <span class="side-search-kbd">Ctrl+K</span>
+      </button>
+      <button type="button" class="side-add-btn" onclick="openBookingModal()" title="Booking Meeting Baru" aria-label="Booking Meeting Baru">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
     <nav class="side-nav" aria-label="Navigasi Utama">
-      <div class="nav-lbl">Meeting</div>
-      <button type="button" class="nav-btn active" data-v="calendar" onclick="switchView('calendar')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Kalender Meeting</span>
-      </button>
-      <button type="button" class="nav-btn" data-v="mine" onclick="switchView('mine')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <span>Jadwal Saya</span>
-        <span class="nav-badge" id="nb-mine" style="display:none">0</span>
-      </button>
+      <div class="nav-acc open" id="acc-meeting">
+        <button type="button" class="nav-acc-head active" id="acch-meeting" onclick="toggleAcc('acc-meeting')">
+          <span class="nav-acc-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Ruang Meeting</span>
+          </span>
+          <svg class="nav-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-acc-body">
+          <button type="button" class="nav-sub active" data-v="calendar" data-rf="all" onclick="openRoomCategory('all')">
+            <span class="nav-sub-lbl">Semua Ruangan</span>
+          </button>
+          <button type="button" class="nav-sub" data-v="calendar" data-rf="besar" onclick="openRoomCategory('besar')">
+            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#2563eb"></span>Ruang Besar (10)</span>
+            <span class="nav-sub-cnt" id="nb-besar">0</span>
+          </button>
+          <button type="button" class="nav-sub" data-v="calendar" data-rf="kecil" onclick="openRoomCategory('kecil')">
+            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#0284c7"></span>Ruang Kecil (4)</span>
+            <span class="nav-sub-cnt" id="nb-kecil">0</span>
+          </button>
+          <button type="button" class="nav-sub" data-v="calendar" data-rf="virtual" onclick="openRoomCategory('virtual')">
+            <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#4f46e5"></span>Zoom Virtual</span>
+            <span class="nav-sub-cnt" id="nb-virtual">0</span>
+          </button>
+          <button type="button" class="nav-sub" data-v="mine" onclick="switchView('mine')">
+            <span class="nav-sub-lbl">Tabel Jadwal</span>
+            <span class="nav-sub-cnt" id="nb-mine" style="display:none">0</span>
+          </button>
+        </div>
+      </div>
 
       <div id="edoc-nav-grp" style="display:none">
-        <div class="nav-sep"></div>
-        <div class="nav-lbl">E-DOC &amp; Kurir GS</div>
-        <button type="button" class="nav-btn" id="nav-edoc-out" data-v="edoc-out" onclick="switchView('edoc-out')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          <span>Dokumen Keluar</span>
-        </button>
-        <button type="button" class="nav-btn" id="nav-edoc-in" data-v="edoc-in" onclick="switchView('edoc-in')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-          <span>Dokumen Masuk</span>
-        </button>
+        <div class="nav-acc open" id="acc-edoc">
+          <button type="button" class="nav-acc-head" id="acch-edoc" onclick="toggleAcc('acc-edoc')">
+            <span class="nav-acc-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>E-DOC &amp; Kurir GS</span>
+            </span>
+            <svg class="nav-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-acc-body">
+            <button type="button" class="nav-sub" id="nav-edoc-out" data-v="edoc-out" onclick="switchView('edoc-out')">
+              <span class="nav-sub-lbl">Dokumen Keluar</span>
+            </button>
+            <button type="button" class="nav-sub" id="nav-edoc-in" data-v="edoc-in" onclick="switchView('edoc-in')">
+              <span class="nav-sub-lbl">Dokumen Masuk</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div id="admin-nav-grp" style="display:none">
-        <div class="nav-sep"></div>
-        <div class="nav-lbl">Admin</div>
-        <button type="button" class="nav-btn" data-v="users" onclick="switchView('users')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Pengguna &amp; Akses</span>
-        </button>
+        <div class="nav-acc open" id="acc-admin">
+          <button type="button" class="nav-acc-head" id="acch-admin" onclick="toggleAcc('acc-admin')">
+            <span class="nav-acc-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Administrasi</span>
+            </span>
+            <svg class="nav-acc-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-acc-body">
+            <button type="button" class="nav-sub" data-v="users" onclick="switchView('users')">
+              <span class="nav-sub-lbl">Pengguna &amp; Akses</span>
+            </button>
+          </div>
+        </div>
       </div>
     </nav>
 
@@ -1391,8 +1458,24 @@
     if (v === 'edoc-in' && !canAccessEdocIn()) return;
     _activeView = v;
     document.querySelectorAll('.view-sec').forEach(function (s) { s.classList.toggle('active', s.id === 'view-' + v); });
-    document.querySelectorAll('.nav-btn[data-v]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-v') === v); });
-    var titles = { calendar: 'Kalender Meeting', mine: 'Jadwal Saya', 'edoc-out': 'E-DOC · Dokumen Keluar', 'edoc-in': 'E-DOC · Dokumen Masuk', users: 'Pengguna & Akses Modul' };
+    document.querySelectorAll('.nav-acc-head').forEach(function (h) { h.classList.remove('active'); });
+    if (v === 'calendar' || v === 'mine') {
+      var hm = document.getElementById('acch-meeting'); if (hm) hm.classList.add('active');
+      var am = document.getElementById('acc-meeting'); if (am) am.classList.add('open');
+    } else if (v === 'edoc-out' || v === 'edoc-in') {
+      var he = document.getElementById('acch-edoc'); if (he) he.classList.add('active');
+      var ae = document.getElementById('acc-edoc'); if (ae) ae.classList.add('open');
+    } else if (v === 'users') {
+      var ha = document.getElementById('acch-admin'); if (ha) ha.classList.add('active');
+      var aa = document.getElementById('acc-admin'); if (aa) aa.classList.add('open');
+    }
+    document.querySelectorAll('.nav-sub[data-v]').forEach(function (b) {
+      var bv = b.getAttribute('data-v');
+      var brf = b.getAttribute('data-rf');
+      if (v === 'calendar' && bv === 'calendar') b.classList.toggle('active', brf === _roomFilter);
+      else b.classList.toggle('active', bv === v);
+    });
+    var titles = { calendar: 'Kalender Meeting', mine: 'Tabel Jadwal Meeting', 'edoc-out': 'E-DOC · Dokumen Keluar', 'edoc-in': 'E-DOC · Dokumen Masuk', users: 'Pengguna & Akses Modul' };
     document.getElementById('tb-title').textContent = titles[v] || 'Maheer Apps Portal';
 
     var topBtn = document.getElementById('btn-top-primary');
@@ -1458,15 +1541,37 @@
     if (_curM < 0) { _curM = 11; _curY--; }
     if (_curM > 11) { _curM = 0; _curY++; }
     renderCalendar();
+    updateKpis();
   };
   window.goToday = function () {
     var n = new Date();
     _curY = n.getFullYear(); _curM = n.getMonth(); _selDate = toYmd(n);
-    renderCalendar(); renderDaySlots();
+    renderCalendar(); renderDaySlots(); updateKpis();
+  };
+  window.toggleAcc = function (id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('open');
+  };
+  window.openRoomCategory = function (rf) {
+    _roomFilter = rf || 'all';
+    if (_activeView !== 'calendar') switchView('calendar');
+    setRoomFilter(_roomFilter);
+    toggleSide(false);
+  };
+  window.openQuickSearch = function () {
+    switchView('mine');
+    setMineScope('all');
+    setTimeout(function () {
+      var inp = document.getElementById('mine-q');
+      if (inp) inp.focus();
+    }, 60);
   };
   window.setRoomFilter = function (rf) {
     _roomFilter = rf;
     document.querySelectorAll('.fpill[data-rf]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-rf') === rf); });
+    document.querySelectorAll('.nav-sub[data-v="calendar"]').forEach(function (b) {
+      b.classList.toggle('active', _activeView === 'calendar' && b.getAttribute('data-rf') === rf);
+    });
     if (rf === 'besar') setDayRoom('Ruang Meeting Besar');
     else if (rf === 'kecil') setDayRoom('Ruang Meeting Kecil');
     else if (rf === 'virtual') setDayRoom('Ruang Virtual (Zoom)');
@@ -1509,16 +1614,21 @@
     var todayStr = toYmd(new Date());
     var prefix = _curY + '-' + String(_curM + 1).padStart(2, '0') + '-';
     var monthCnt = 0, todayCnt = 0, mineCnt = 0;
+    var catCnt = { besar: 0, kecil: 0, virtual: 0 };
     var myName = _session ? String(_session.nama || '').toLowerCase() : '';
     var busyMap = { besar: {}, kecil: {}, virtual: {} };
     _bookings.forEach(function (b) {
       if (String(b.status || '').toLowerCase() === 'cancelled') return;
       var ds = String(b.startDate || '').substring(0, 10);
-      if (ds.indexOf(prefix) === 0) monthCnt++;
+      var rkAll = roomTypeKey(b.room);
+      if (ds.indexOf(prefix) === 0) {
+        monthCnt++;
+        if (catCnt[rkAll] !== undefined) catCnt[rkAll]++;
+      }
       if (ds === todayStr) todayCnt++;
       if (myName && String(b.person || '').toLowerCase().indexOf(myName) !== -1) mineCnt++;
       if (ds === _selDate) {
-        var rk = roomTypeKey(b.room);
+        var rk = rkAll;
         var s = parseInt(String(b.start || '').substring(11, 13), 10);
         var e = parseInt(String(b.end || '').substring(11, 13), 10);
         if (isNaN(e) || e <= s) e = s + 1;
@@ -1536,6 +1646,10 @@
     animNum(document.getElementById('kpi-mine'), mineCnt);
     var nb = document.getElementById('nb-mine');
     if (nb) { nb.textContent = mineCnt; nb.style.display = mineCnt > 0 ? 'inline-block' : 'none'; }
+    ['besar', 'kecil', 'virtual'].forEach(function (rk) {
+      var elC = document.getElementById('nb-' + rk);
+      if (elC) elC.textContent = catCnt[rk];
+    });
   }
 
   function renderCalendar() {
