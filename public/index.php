@@ -62,9 +62,14 @@
     0%   { transform: translate3d(-6%, 0, 0); }
     100% { transform: translate3d(8%, 0, 0); }
   }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+  @keyframes orbFloat1 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(5%, 4%, 0) scale(1.08); } 100% { transform: translate3d(-3%, 6%, 0) scale(0.96); } }
+  @keyframes orbFloat2 { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-6%, -4%, 0) scale(1.1); } 100% { transform: translate3d(4%, -2%, 0) scale(0.98); } }
+  @keyframes icoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+  @keyframes liveBeat { 0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.45); } 70% { box-shadow: 0 0 0 6px rgba(220,38,38,0); } }
   #login-view { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; overflow: hidden; background: #0f172a; }
   body.logged-in #login-view { display: none; }
   .login-photo { position: absolute; inset: -4%; width: 108%; height: 108%; background: url('bg-1.jpg') center/cover no-repeat; animation: pnsMotion 30s ease-in-out infinite alternate; will-change: transform; z-index: 0; }
@@ -115,20 +120,26 @@
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, transform 0.1s; white-space: nowrap; }
   .btn:active:not(:disabled) { transform: translateY(1px); }
-  .clock-pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--body); font-variant-numeric: tabular-nums; }
+  .clock-pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 7px; background: rgba(255,255,255,0.75); border: 1px solid rgba(226,232,240,0.9); font-size: 12px; font-weight: 500; color: var(--body); font-variant-numeric: tabular-nums; }
+  .clock-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: pulseDot 1.6s ease-in-out infinite; }
   .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .kpi-card { position: relative; background: rgba(255,255,255,0.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); border-radius: 12px; padding: 14px 16px; transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s; text-align: left; animation: cardIn 0.25s ease-out both; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,0.04); }
-  .kpi-card:nth-child(2) { animation-delay: 0.04s; }
-  .kpi-card:nth-child(3) { animation-delay: 0.08s; }
-  .kpi-card:nth-child(4) { animation-delay: 0.12s; }
-  .kpi-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.22s ease; }
-  .kpi-card:hover { border-color: #cbd5e1; box-shadow: 0 6px 18px rgba(15,23,42,0.05); }
+  .kpi-card { position: relative; background: rgba(255,255,255,0.78); backdrop-filter: blur(14px) saturate(145%); -webkit-backdrop-filter: blur(14px) saturate(145%); border: 1px solid rgba(255,255,255,0.8); border-radius: 12px; padding: 14px 16px; transition: border-color 0.22s, transform 0.24s cubic-bezier(0.22,1,0.36,1), box-shadow 0.24s; text-align: left; animation: cardIn 0.35s ease-out both; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,0.045); }
+  .kpi-card:nth-child(2) { animation-delay: 0.05s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.1s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.15s; }
+  .kpi-card::before { content: ''; position: absolute; top: 0; left: -120%; width: 65%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent); transform: skewX(-18deg); transition: left 0.65s ease; pointer-events: none; }
+  .kpi-card:hover::before { left: 150%; }
+  .kpi-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.24s ease; }
+  .kpi-card:hover { border-color: rgba(15,118,110,0.3); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.07); }
+  .kpi-card:hover::after { transform: scaleX(1); }
   .kpi-card.clickable { cursor: pointer; }
-  .kpi-card.clickable:hover { border-color: var(--brand); transform: translateY(-2px); }
-  .kpi-card.clickable:hover::after { transform: scaleX(1); }
+  .kpi-card.clickable:hover { border-color: var(--brand); transform: translateY(-3px) scale(1.008); }
   .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .kpi-k { font-size: 12px; color: var(--muted); font-weight: 500; }
-  .kpi-ico { width: 32px; height: 32px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-bd); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .kpi-ico { width: 32px; height: 32px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-bd); display: flex; align-items: center; justify-content: center; flex-shrink: 0; animation: icoFloat 4.2s ease-in-out infinite; }
+  .kpi-card:nth-child(2) .kpi-ico { animation-delay: 0.6s; }
+  .kpi-card:nth-child(3) .kpi-ico { animation-delay: 1.2s; }
+  .kpi-card:nth-child(4) .kpi-ico { animation-delay: 1.8s; }
   .kpi-ico.b { background: var(--room-b-bg); color: var(--room-b); border-color: #bae6fd; }
   .kpi-ico.k { background: var(--room-k-bg); color: var(--room-k); border-color: #fde68a; }
   .kpi-ico.v { background: var(--room-v-bg); color: var(--room-v); border-color: #ddd6fe; }
@@ -150,9 +161,13 @@
   .alert-err.show { display: block; }
   .login-hint { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  /* ── APP SHELL (GLASS BENTO GRID ARCHITECTURE) ── */
+  /* ── APP SHELL (GLASS BENTO GRID ARCHITECTURE + AMBIENT MOTION) ── */
   #app-view { position: relative; display: none; height: 100vh; overflow: hidden; background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 45%, #eff6ff 100%); }
-  #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-1.jpg') center/cover no-repeat; opacity: 0.06; pointer-events: none; z-index: 0; }
+  #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-1.jpg') center/cover no-repeat; opacity: 0.07; pointer-events: none; z-index: 0; animation: pnsMotion 34s ease-in-out infinite alternate; }
+  .app-ambient { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .amb-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.36; will-change: transform; }
+  .amb-orb.o1 { width: 420px; height: 420px; top: -110px; right: 8%; background: radial-gradient(circle, rgba(16,185,129,0.45), transparent 70%); animation: orbFloat1 18s ease-in-out infinite alternate; }
+  .amb-orb.o2 { width: 380px; height: 380px; bottom: -100px; left: 22%; background: radial-gradient(circle, rgba(14,165,233,0.35), transparent 70%); animation: orbFloat2 22s ease-in-out infinite alternate; }
   body.logged-in #app-view { display: flex; }
 
   .sidebar { position: relative; z-index: 2; width: 236px; flex-shrink: 0; background: rgba(255,255,255,0.78); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-right: 1px solid rgba(226,232,240,0.85); display: flex; flex-direction: column; height: 100vh; }
@@ -188,7 +203,7 @@
 
   .content { flex: 1; overflow-y: auto; padding: 20px 24px 40px; }
   .view-sec { display: none; max-width: 1320px; margin: 0 auto; }
-  .view-sec.active { display: block; }
+  .view-sec.active { display: block; animation: viewIn 0.28s ease-out; }
 
   /* ── CALENDAR SPLIT VIEW (CAL.COM STYLE) ── */
   .cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -200,7 +215,8 @@
   .fpill.active { background: var(--brand-soft); color: var(--brand); }
 
   .cal-layout { display: grid; grid-template-columns: 1.08fr 1.25fr; gap: 16px; align-items: start; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .card { background: rgba(255,255,255,0.82); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.8); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,0.04); transition: box-shadow 0.2s, border-color 0.2s; }
+  .card:hover { box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
   .dow-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--border); background: #fcfcfd; }
   .dow-cell { text-align: center; padding: 9px 4px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: var(--border); gap: 1px; }
@@ -215,23 +231,40 @@
   .cal-day.is-today .day-num { background: var(--brand); color: #ffffff; font-weight: 600; }
   .cal-day.is-today.is-holiday .day-num { background: var(--red); color: #ffffff; }
   .chip-hol { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); font-weight: 500; }
-  .chip-ball { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .chip-ball { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-weight: 500; }
+  .chip-ball.is-live { background: #fef2f2; color: var(--red); border-color: #fecaca; animation: liveBeat 1.8s infinite; }
   .hol-banner { margin: 10px 12px 0; padding: 8px 11px; border-radius: 7px; background: var(--red-bg); border: 1px solid var(--red-bd); color: var(--red); font-size: 12px; font-weight: 500; display: none; align-items: center; gap: 7px; }
   .hol-banner.show { display: flex; }
-  .ball-panel { margin-top: 14px; }
-  .ball-head { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .ball-head h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .day-ball-strip { margin: 8px 12px 0; padding: 7px 10px; border-radius: 8px; background: rgba(236,253,245,0.75); border: 1px solid #a7f3d0; display: none; flex-direction: column; gap: 5px; }
+  .day-ball-strip.show { display: flex; }
+  .day-ball-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink); }
+  .day-ball-teams { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; min-width: 0; }
+  .bottom-bento { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 16px; margin-top: 16px; align-items: stretch; }
+  .ball-panel { display: flex; flex-direction: column; }
+  .ball-head { padding: 11px 14px; border-bottom: 1px solid rgba(226,232,240,0.8); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ball-head h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+  .live-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #fef2f2; color: var(--red); border: 1px solid #fecaca; letter-spacing: 0.04em; }
+  .live-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: pulseDot 1.1s infinite; }
   .ball-tabs { display: flex; gap: 4px; }
-  .ball-list { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
-  .ball-row { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid rgba(226,232,240,0.75); border-radius: 8px; font-size: 12px; background: rgba(255,255,255,0.7); }
+  .ball-list { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 270px; overflow-y: auto; flex: 1; }
+  .ball-row { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid rgba(226,232,240,0.8); border-radius: 9px; font-size: 12px; background: rgba(255,255,255,0.76); transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s; }
+  .ball-row:hover { transform: translateX(3px); border-color: var(--brand-bd); box-shadow: 0 3px 10px rgba(15,23,42,0.04); }
   .ball-teams { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
   .ball-team { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ink); }
   .ball-logo { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
-  .ball-score { font-weight: 700; font-size: 12px; padding: 2px 7px; border-radius: 5px; background: #0f172a; color: #ffffff; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .ball-score.live { background: var(--red); }
-  .ball-score.pre { background: #f1f5f9; color: var(--muted); font-weight: 600; }
+  .ball-vs { font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #f1f5f9; color: var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ball-vs.live { background: var(--red); color: #ffffff; animation: liveBeat 1.8s infinite; }
   .ball-lg { font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; text-align: center; }
   .ball-lg.idn { background: var(--red-bg); color: var(--red); }
+
+  /* ── CARD KOI SVG INTERAKTIF ── */
+  .koi-card { display: flex; flex-direction: column; position: relative; }
+  .koi-head { padding: 11px 14px; border-bottom: 1px solid rgba(226,232,240,0.8); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .koi-head h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .koi-hint { font-size: 11px; color: var(--brand); font-weight: 500; background: var(--brand-soft); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--brand-bd); }
+  .koi-pond-wrap { position: relative; flex: 1; min-height: 230px; background: radial-gradient(circle at 30% 25%, #e0f2fe 0%, #ccfbf1 48%, #a7f3d0 100%); cursor: pointer; overflow: hidden; user-select: none; }
+  .koi-svg { width: 100%; height: 100%; min-height: 230px; display: block; }
+  .koi-ripple { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 1.8; pointer-events: none; }
 
   /* ── E-DOC BENTO & TOOLBAR ── */
   .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.75); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
@@ -328,6 +361,7 @@
     .login-panel { padding: 12px 16px 28px; }
     .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cal-layout { grid-template-columns: 1fr; }
+    .bottom-bento { grid-template-columns: 1fr; }
   }
   @media (max-width: 768px) {
     .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 50; transition: left 0.2s ease; }
@@ -428,6 +462,10 @@
 
 <!-- ════════════════════ 2. APP SHELL ════════════════════ -->
 <div id="app-view">
+  <div class="app-ambient" aria-hidden="true">
+    <div class="amb-orb o1"></div>
+    <div class="amb-orb o2"></div>
+  </div>
   <div class="side-backdrop" id="side-backdrop" onclick="toggleSide(false)"></div>
 
   <aside class="sidebar" id="sidebar">
@@ -612,6 +650,7 @@
               <button type="button" class="btn btn-primary" style="height:32px;padding:0 10px;font-size:12px" onclick="openBookingModal(_selDate)">+ Pesan</button>
             </div>
             <div class="hol-banner" id="day-hol-banner"></div>
+            <div class="day-ball-strip" id="day-ball-strip"></div>
             <div class="room-cols-head">
               <div class="rch-cell">Jam</div>
               <div class="rch-cell" data-rc="besar">Besar (10)</div>
@@ -622,16 +661,51 @@
           </div>
         </div>
 
-        <div class="card ball-panel">
-          <div class="ball-head">
-            <h4>Info Jadwal Sepak Bola (Liga Inggris &amp; Liga Indonesia)</h4>
-            <div class="ball-tabs">
-              <button type="button" class="fpill active" data-bf="all" onclick="setBallFilter('all')">Semua</button>
-              <button type="button" class="fpill" data-bf="eng.1" onclick="setBallFilter('eng.1')">Liga Inggris</button>
-              <button type="button" class="fpill" data-bf="idn.1" onclick="setBallFilter('idn.1')">Liga Indonesia</button>
+        <div class="bottom-bento">
+          <div class="card ball-panel">
+            <div class="ball-head">
+              <h4>Jadwal Sepak Bola <span class="live-badge">LIVE</span></h4>
+              <div class="ball-tabs">
+                <button type="button" class="fpill active" data-bf="all" onclick="setBallFilter('all')">Semua</button>
+                <button type="button" class="fpill" data-bf="eng.1" onclick="setBallFilter('eng.1')">Liga Inggris</button>
+                <button type="button" class="fpill" data-bf="idn.1" onclick="setBallFilter('idn.1')">Liga 1 ID</button>
+              </div>
+            </div>
+            <div class="ball-list" id="ball-list"><div style="padding:8px;font-size:12px;color:var(--muted)">Memuat jadwal live Liga Inggris &amp; Liga 1 Indonesia...</div></div>
+          </div>
+
+          <div class="card koi-card" id="koi-pond-card">
+            <div class="koi-head">
+              <h4>Kolam Koi Interaktif</h4>
+              <span class="koi-hint">Sentuh / klik air</span>
+            </div>
+            <div class="koi-pond-wrap" id="koi-pond-wrap">
+              <svg class="koi-svg" id="koi-svg" viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" aria-label="Kolam ikan koi interaktif">
+                <defs>
+                  <radialGradient id="pondWater" cx="35%" cy="30%" r="75%">
+                    <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+                    <stop offset="55%" stop-color="#99f6e4" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#5eead4" stop-opacity="0.65"/>
+                  </radialGradient>
+                </defs>
+                <rect width="420" height="240" fill="url(#pondWater)"/>
+                <g opacity="0.35">
+                  <ellipse cx="64" cy="198" rx="18" ry="11" fill="#64748b"/>
+                  <ellipse cx="88" cy="212" rx="12" ry="8" fill="#94a3b8"/>
+                  <ellipse cx="355" cy="48" rx="16" ry="10" fill="#64748b"/>
+                  <ellipse cx="378" cy="60" rx="10" ry="7" fill="#94a3b8"/>
+                </g>
+                <g opacity="0.82">
+                  <path d="M58 58 a22 22 0 1 1 8 -14 l-8 14z" fill="#10b981"/>
+                  <path d="M352 184 a26 26 0 1 1 -10 -15 l10 15z" fill="#059669"/>
+                  <circle cx="338" cy="176" r="6" fill="#fbcfe8"/>
+                  <circle cx="338" cy="176" r="2.5" fill="#f59e0b"/>
+                </g>
+                <g id="koi-ripples"></g>
+                <g id="koi-fish-layer"></g>
+              </svg>
             </div>
           </div>
-          <div class="ball-list" id="ball-list"><div style="padding:8px;font-size:12px;color:var(--muted)">Memuat jadwal resmi Liga Inggris &amp; Liga 1 Indonesia...</div></div>
         </div>
       </section>
 
@@ -1456,10 +1530,11 @@
         var nm = String(it.person || it.section || 'Meeting').split(' ')[0];
         html += '<span class="chip ' + clsC + '"><span class="chip-dot"></span><span>' + esc(hh + ' ' + nm) + '</span></span>';
       });
-      if (!hol && items.length < 2 && dayBalls.length) {
-        html += '<span class="chip chip-ball">' + esc(dayBalls[0].short + ' ' + dayBalls[0].time) + '</span>';
+      if (!hol && dayBalls.length) {
+        var bm = dayBalls[0];
+        html += '<span class="chip chip-ball' + (bm.state === 'in' ? ' is-live' : '') + '">' + esc((bm.state === 'in' ? 'LIVE ' : bm.time + ' ') + bm.short) + '</span>';
       }
-      var shownCnt = hol ? 1 : 2;
+      var shownCnt = hol ? 1 : (dayBalls.length ? 1 : 2);
       if (items.length > shownCnt) html += '<span class="chip-more">+' + (items.length - shownCnt) + ' lagi</span>';
       html += '</button>';
     }
@@ -1478,6 +1553,28 @@
         hb.classList.add('show');
       } else {
         hb.classList.remove('show');
+      }
+    }
+    var db = document.getElementById('day-ball-strip');
+    if (db) {
+      var dBalls = _ballMatches.filter(function (m) { return m.ymd === _selDate; });
+      if (dBalls.length) {
+        db.innerHTML = dBalls.slice(0, 3).map(function (m) {
+          var badge = m.state === 'in'
+            ? '<span class="ball-vs live">LIVE</span>'
+            : '<span class="ball-vs">' + esc(m.time + ' WIB') + '</span>';
+          return '<div class="day-ball-item">'
+            + '<span class="day-ball-teams">'
+            + (m.homeLogo ? '<img class="ball-logo" style="width:16px;height:16px" src="' + esc(m.homeLogo) + '" alt="">' : '')
+            + '<span>' + esc(m.homeName) + ' vs ' + esc(m.awayName) + '</span>'
+            + (m.awayLogo ? '<img class="ball-logo" style="width:16px;height:16px" src="' + esc(m.awayLogo) + '" alt="">' : '')
+            + '</span>'
+            + badge
+            + '</div>';
+        }).join('');
+        db.classList.add('show');
+      } else {
+        db.classList.remove('show');
       }
     }
     var rooms = [
@@ -2006,23 +2103,23 @@
     if (sel.length) printLabels(sel);
   };
 
-  // ── JADWAL & SKOR SEPAK BOLA (LIGA INGGRIS & LIGA INDONESIA LIVE) ──
+  // ── JADWAL SEPAK BOLA LIVE SAJA (TANPA SKOR AKHIR · LIGA INGGRIS & LIGA 1 ID) ──
   function renderBallList() {
     var box = document.getElementById('ball-list');
     if (!box) return;
     var list = _ballMatches.filter(function (m) { return _ballFilter === 'all' || m.league === _ballFilter; });
     if (!list.length) {
-      box.innerHTML = '<div style="padding:8px;font-size:12px;color:var(--muted)">Belum ada jadwal pertandingan terbaru untuk filter ini (sumber publik EPL &amp; Liga 1).</div>';
+      box.innerHTML = '<div style="padding:8px;font-size:12px;color:var(--muted)">Belum ada jadwal pertandingan mendatang untuk filter ini (sumber live EPL &amp; Liga 1).</div>';
       return;
     }
-    box.innerHTML = list.slice(0, 12).map(function (m) {
-      var scCls = m.state === 'in' ? 'live' : (m.state === 'pre' ? 'pre' : '');
-      var scTxt = m.state === 'pre' ? (m.time + ' WIB') : (m.homeScore + ' - ' + m.awayScore + (m.detail ? ' · ' + m.detail : ''));
+    box.innerHTML = list.slice(0, 14).map(function (m) {
+      var isLive = m.state === 'in';
+      var vsTxt = isLive ? 'LIVE' : (m.time + ' WIB');
       return '<div class="ball-row">'
         + '<span class="ball-lg ' + (m.league === 'idn.1' ? 'idn' : '') + '">' + esc(m.leagueName) + '</span>'
         + '<div class="ball-teams">'
         + '<span class="ball-team">' + (m.homeLogo ? '<img class="ball-logo" src="' + esc(m.homeLogo) + '" alt="">' : '') + '<span>' + esc(m.homeName) + '</span></span>'
-        + '<span class="ball-score ' + scCls + '">' + esc(scTxt) + '</span>'
+        + '<span class="ball-vs' + (isLive ? ' live' : '') + '">' + esc(vsTxt) + '</span>'
         + '<span class="ball-team"><span>' + esc(m.awayName) + '</span>' + (m.awayLogo ? '<img class="ball-logo" src="' + esc(m.awayLogo) + '" alt="">' : '') + '</span>'
         + '</div>'
         + '<div style="color:var(--muted);font-size:11.5px;white-space:nowrap">' + esc(fmtDateId(m.ymd)) + '</div>'
@@ -2030,15 +2127,25 @@
     }).join('');
   }
   function loadBallSchedule() {
+    var nowWib = new Date(Date.now() + 7 * 3600000);
+    var endWib = new Date(nowWib.getTime() + 14 * 86400000);
+    function ymdNum(d) {
+      return d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+    }
+    var rangeParam = '?dates=' + ymdNum(nowWib) + '-' + ymdNum(endWib);
     var leagues = [
       { id: 'eng.1', name: 'Liga Inggris' },
       { id: 'idn.1', name: 'Liga 1 ID' }
     ];
     Promise.all(leagues.map(function (lg) {
-      return fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + lg.id + '/scoreboard')
+      return fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/' + lg.id + '/scoreboard' + rangeParam)
         .then(function (r) { return r.json(); })
         .then(function (j) {
-          return (j.events || []).map(function (ev) {
+          return (j.events || []).filter(function (ev) {
+            var comp = (ev.competitions && ev.competitions[0]) || {};
+            var st = (comp.status && comp.status.type) || {};
+            return st.state !== 'post';
+          }).map(function (ev) {
             var dt = new Date(ev.date);
             var wib = new Date(dt.getTime() + 7 * 3600000);
             var ymd = wib.getUTCFullYear() + '-' + String(wib.getUTCMonth() + 1).padStart(2, '0') + '-' + String(wib.getUTCDate()).padStart(2, '0');
@@ -2050,21 +2157,128 @@
             var st = (comp.status && comp.status.type) || {};
             return {
               league: lg.id, leagueName: lg.name, short: ev.shortName || 'Match', ymd: ymd, time: tm,
-              state: st.state || 'pre', detail: st.shortDetail || '',
+              state: st.state || 'pre',
               homeName: (home.team && (home.team.shortDisplayName || home.team.name)) || 'Home',
-              homeLogo: (home.team && home.team.logo) || '', homeScore: home.score || '0',
+              homeLogo: (home.team && home.team.logo) || '',
               awayName: (away.team && (away.team.shortDisplayName || away.team.name)) || 'Away',
-              awayLogo: (away.team && away.team.logo) || '', awayScore: away.score || '0'
+              awayLogo: (away.team && away.team.logo) || ''
             };
           });
         }).catch(function () { return []; });
     })).then(function (res) {
       _ballMatches = [].concat(res[0] || [], res[1] || []).sort(function (a, b) {
+        if (a.state === 'in' && b.state !== 'in') return -1;
+        if (b.state === 'in' && a.state !== 'in') return 1;
         return (a.ymd + a.time).localeCompare(b.ymd + b.time);
       });
       renderBallList();
       renderCalendar();
+      renderDaySlots();
     });
+  }
+
+  // ── KOLAM KOI SVG INTERAKTIF ──
+  function initKoiPond() {
+    var wrap = document.getElementById('koi-pond-wrap');
+    var svg = document.getElementById('koi-svg');
+    var fishLayer = document.getElementById('koi-fish-layer');
+    var rippleLayer = document.getElementById('koi-ripples');
+    if (!wrap || !svg || !fishLayer || !rippleLayer) return;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 420, H = 240;
+    var target = null;
+    var ripples = [];
+
+    var fishes = [
+      { x: 120, y: 95, angle: 0.3, speed: 0.95, scale: 1.0, phase: 0, body: '#ffffff', spot: '#ef4444', fin: '#fca5a5' },
+      { x: 280, y: 150, angle: 2.5, speed: 0.82, scale: 0.86, phase: 2.1, body: '#fef08a', spot: '#f59e0b', fin: '#fde047' },
+      { x: 205, y: 70, angle: -1.1, speed: 0.74, scale: 0.78, phase: 4.2, body: '#fb923c', spot: '#1e293b', fin: '#fed7aa' }
+    ];
+
+    fishes.forEach(function (f) {
+      var g = document.createElementNS(NS, 'g');
+      g.innerHTML =
+        '<ellipse cx="0" cy="0" rx="19" ry="7.5" fill="' + f.body + '" stroke="rgba(15,23,42,0.12)" stroke-width="0.6"/>' +
+        '<path d="M-16 0 L-28 -8 Q-23 0 -28 8 Z" fill="' + f.fin + '" opacity="0.9"/>' +
+        '<path d="M2 -6 Q7 -14 11 -5 Z" fill="' + f.fin + '" opacity="0.85"/>' +
+        '<path d="M2 6 Q7 14 11 5 Z" fill="' + f.fin + '" opacity="0.85"/>' +
+        '<ellipse cx="4" cy="-1.5" rx="6.5" ry="4" fill="' + f.spot + '" opacity="0.92"/>' +
+        '<ellipse cx="-6" cy="1.5" rx="4.5" ry="3" fill="' + f.spot + '" opacity="0.88"/>' +
+        '<circle cx="14" cy="-2.8" r="1.3" fill="#0f172a"/>' +
+        '<circle cx="14" cy="2.8" r="1.3" fill="#0f172a"/>';
+      fishLayer.appendChild(g);
+      f.el = g;
+      f.tail = g.children[1];
+    });
+
+    function addRipple(x, y) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x.toFixed(1));
+      c.setAttribute('cy', y.toFixed(1));
+      c.setAttribute('r', '3');
+      c.setAttribute('class', 'koi-ripple');
+      rippleLayer.appendChild(c);
+      ripples.push({ el: c, r: 3, alpha: 0.85 });
+    }
+
+    function ptFromEvt(e) {
+      var rect = svg.getBoundingClientRect();
+      var cx = (e.touches && e.touches[0] ? e.touches[0].clientX : e.clientX) - rect.left;
+      var cy = (e.touches && e.touches[0] ? e.touches[0].clientY : e.clientY) - rect.top;
+      return { x: (cx / rect.width) * W, y: (cy / rect.height) * H };
+    }
+
+    wrap.addEventListener('pointerdown', function (e) {
+      var p = ptFromEvt(e);
+      target = { x: p.x, y: p.y, ttl: 210 };
+      addRipple(p.x, p.y);
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (Math.random() < 0.12) {
+        var p = ptFromEvt(e);
+        target = { x: p.x, y: p.y, ttl: 90 };
+      }
+    });
+
+    function tickKoi() {
+      if (target) {
+        target.ttl--;
+        if (target.ttl <= 0) target = null;
+      }
+      fishes.forEach(function (f) {
+        f.phase += 0.14;
+        var desired = f.angle + Math.sin(f.phase * 0.12) * 0.025;
+        if (target) {
+          var dx = target.x - f.x, dy = target.y - f.y;
+          if (dx * dx + dy * dy > 320) desired = Math.atan2(dy, dx);
+        } else if (f.x < 34 || f.x > W - 34 || f.y < 30 || f.y > H - 30) {
+          desired = Math.atan2(H / 2 - f.y, W / 2 - f.x);
+        }
+        var diff = Math.atan2(Math.sin(desired - f.angle), Math.cos(desired - f.angle));
+        f.angle += diff * 0.045;
+        f.x += Math.cos(f.angle) * f.speed;
+        f.y += Math.sin(f.angle) * f.speed;
+        var deg = (f.angle * 180) / Math.PI;
+        var wag = Math.sin(f.phase) * 14;
+        f.el.setAttribute('transform', 'translate(' + f.x.toFixed(1) + ',' + f.y.toFixed(1) + ') rotate(' + deg.toFixed(1) + ') scale(' + f.scale + ')');
+        f.tail.setAttribute('transform', 'rotate(' + wag.toFixed(1) + ' -16 0)');
+      });
+      for (var i = ripples.length - 1; i >= 0; i--) {
+        var rp = ripples[i];
+        rp.r += 1.15;
+        rp.alpha -= 0.02;
+        if (rp.alpha <= 0) {
+          rp.el.remove();
+          ripples.splice(i, 1);
+        } else {
+          rp.el.setAttribute('r', rp.r.toFixed(1));
+          rp.el.setAttribute('opacity', rp.alpha.toFixed(2));
+        }
+      }
+      requestAnimationFrame(tickKoi);
+    }
+    requestAnimationFrame(tickKoi);
   }
 
   // ── BOOT (Verifikasi Sesi PHP Server-Side + Jam Live WIB) ──
@@ -2079,6 +2293,8 @@
   fillTimeSelects();
   loadUsersList();
   loadBallSchedule();
+  setInterval(loadBallSchedule, 60000);
+  initKoiPond();
   api('getMe').then(function (res) {
     if (res && res.csrfToken) _csrfToken = res.csrfToken;
     if (res && res.authenticated && res.user) {
