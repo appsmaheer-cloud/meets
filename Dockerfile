@@ -1,7 +1,9 @@
 FROM php:8.3-apache
 
-# Install ekstensi PDO MySQL & OPcache untuk performa tinggi
-RUN docker-php-ext-install pdo_mysql opcache \
+# Install ekstensi PDO PostgreSQL & OPcache
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
+    && docker-php-ext-install pdo_pgsql opcache \
+    && rm -rf /var/lib/apt/lists/* \
     && a2enmod rewrite headers
 
 # Arahkan DocumentRoot Apache ke /var/www/html/public agar core/, sql/, .env terisolasi

@@ -77,10 +77,10 @@ try {
         $u = require_auth($pdo);
         $st = $pdo->query(
             "SELECT id, request_no, user_id, user_name, section, room_id, room_name,
-                    tujuan, DATE_FORMAT(start_at, '%Y-%m-%d %H:%i:%s') AS start_at,
-                    DATE_FORMAT(end_at, '%Y-%m-%d %H:%i:%s') AS end_at,
+                    tujuan, TO_CHAR(start_at, 'YYYY-MM-DD HH24:MI:SS') AS start_at,
+                    TO_CHAR(end_at, 'YYYY-MM-DD HH24:MI:SS') AS end_at,
                     pakai_zoom, room_note, status, cancelled_by,
-                    DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s') AS created_at
+                    TO_CHAR(created_at, 'YYYY-MM-DD HH24:MI:SS') AS created_at
              FROM meeting_bookings
              ORDER BY start_at DESC
              LIMIT 2000"
@@ -304,7 +304,7 @@ try {
                 json_err('Tidak dapat menurunkan peran akun Admin yang sedang Anda gunakan sendiri.', 400);
             }
             $upd = $pdo->prepare(
-                'UPDATE users SET nik = ?, nama = ?, email = ?, section = ?, role = ?, allowed_modules = ? WHERE id = ?'
+                'UPDATE users SET nik = ?, nama = ?, email = ?, section = ?, role = ?, allowed_modules = ?, updated_at = NOW() WHERE id = ?'
             );
             $upd->execute([
                 $nik !== '' ? $nik : null,
@@ -324,7 +324,8 @@ try {
         } else {
             $ins = $pdo->prepare(
                 'INSERT INTO users (nik, nama, email, section, role, allowed_modules, pin_hash, is_default_pin)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, 1)'
+                 VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+                 RETURNING id'
             );
             $ins->execute([
                 $nik !== '' ? $nik : null,
@@ -335,7 +336,7 @@ try {
                 $mods,
                 password_hash('1234', PASSWORD_BCRYPT),
             ]);
-            $newId = (int)$pdo->lastInsertId();
+            $newId = (int)$ins->fetchColumn();
             audit_log($pdo, $admin, 'create_user', 'user', (string)$newId, "Role=$role");
             json_ok(['id' => $newId, 'message' => 'Pengguna baru berhasil ditambahkan (PIN awal: 1234).']);
         }

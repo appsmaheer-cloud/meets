@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Koneksi database PDO MySQL / MariaDB (Singleton).
+ * Koneksi database PDO PostgreSQL (Singleton).
  * Selalu memakai prepared statements asli (ATTR_EMULATE_PREPARES = false).
  */
 function db(): PDO
@@ -12,13 +12,13 @@ function db(): PDO
         return $pdo;
     }
 
-    $host = env_get('DB_HOST', '127.0.0.1');
-    $port = env_get('DB_PORT', '3306');
-    $name = env_get('DB_NAME', 'pns_gs_portal');
-    $user = env_get('DB_USER', 'root');
+    $host = env_get('DB_HOST', 'meeting_db');
+    $port = env_get('DB_PORT', '5432');
+    $name = env_get('DB_NAME', 'maheer_meeting');
+    $user = env_get('DB_USER', 'meeting_app');
     $pass = env_get('DB_PASS', '');
 
-    $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4', $host, $port, $name);
+    $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $host, $port, $name);
     $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -26,6 +26,6 @@ function db(): PDO
     ];
 
     $pdo = new PDO($dsn, $user, $pass, $options);
-    $pdo->exec("SET time_zone = '+07:00'");
+    $pdo->exec("SET TIME ZONE 'Asia/Jakarta'");
     return $pdo;
 }

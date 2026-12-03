@@ -236,9 +236,9 @@ function check_login_rate_limit(PDO $pdo, string $identifier): void
 {
     $ip = client_ip();
     $st = $pdo->prepare(
-        'SELECT COUNT(*) FROM login_attempts
+        "SELECT COUNT(*) FROM login_attempts
          WHERE (ip_address = ? OR identifier = ?)
-           AND attempted_at >= (NOW() - INTERVAL 15 MINUTE)'
+           AND attempted_at >= (NOW() - INTERVAL '15 minutes')"
     );
     $st->execute([$ip, strtolower($identifier)]);
     if ((int)$st->fetchColumn() >= 10) {
@@ -251,7 +251,7 @@ function record_login_failure(PDO $pdo, string $identifier): void
     $st = $pdo->prepare('INSERT INTO login_attempts (ip_address, identifier, attempted_at) VALUES (?, ?, NOW())');
     $st->execute([client_ip(), substr(strtolower($identifier), 0, 160)]);
     // Bersihkan record lama > 1 hari secara ringan
-    $pdo->exec('DELETE FROM login_attempts WHERE attempted_at < (NOW() - INTERVAL 1 DAY)');
+    $pdo->exec("DELETE FROM login_attempts WHERE attempted_at < (NOW() - INTERVAL '1 day')");
 }
 
 function clear_login_failures(PDO $pdo, string $identifier): void

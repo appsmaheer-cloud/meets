@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Skrip Migrasi CLI: Google Sheets (via GAS) -> Database Meeting VPS
+ * Skrip Migrasi CLI: Google Sheets (via GAS) -> PostgreSQL Meeting VPS
  * Jalankan di dalam container app:
  *   docker compose exec meeting_app php /var/www/html/scripts/sync_from_gas.php "URL_GAS"
  */
@@ -62,14 +62,16 @@ $uRes = gas_post($gasUrl, ['action' => 'getMasterOptions']);
 $users = $uRes['data']['users'] ?? [];
 $userCount = 0;
 
-$uSql = $pdo->prepare(
-    "INSERT INTO users (nik, nama, email, section, role, allowed_modules, pin_hash, is_default_pin)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 1)
-     ON DUPLICATE KEY UPDATE
-       nama = VALUES(nama),
-       section = VALUES(section),
-       role = VALUES(role),
-       allowed_modules = VALUES(allowed_modules)"
+$findByNik = $pdo->prepare('SELECT id FROM users WHERE nik = ? LIMIT 1');
+$findByEmail = $pdo->prepare('SELECT id FROM users WHERE LOWER(email) = LOWER(?) LIMIT 1');
+$findByNama = $pdo->prepare('SELECT id FROM users WHERE LOWER(nama) = LOWER(?) LIMIT 1');
+
+$updUser = $pdo->prepare(
+    'UPDATE users SET nik = ?, nama = ?, email = ?, section = ?, role = ?, allowed_modules = ?, updated_at = NOW() WHERE id = ?'
+);
+$insUser = $pdo->prepare(
+    'INSERT INTO users (nik, nama, email, section, role, allowed_modules, pin_hash, is_default_pin)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 1)'
 );
 
 foreach ($users as $u) {
@@ -85,15 +87,42 @@ foreach ($users as $u) {
     if ($mods === '') {
         $mods = $role === 'admin' ? 'meeting,admin' : 'meeting';
     }
-    $uSql->execute([
-        $nik !== '' ? $nik : null,
-        substr($nama, 0, 120),
-        $email !== '' ? substr($email, 0, 160) : null,
-        substr($section, 0, 120),
-        $role,
-        substr($mods, 0, 160),
-        $defaultPinHash,
-    ]);
+
+    $uid = 0;
+    if ($nik !== '') {
+        $findByNik->execute([$nik]);
+        $uid = (int)$findByNik->fetchColumn();
+    }
+    if ($uid <= 0 && $email !== '') {
+        $findByEmail->execute([$email]);
+        $uid = (int)$findByEmail->fetchColumn();
+    }
+    if ($uid <= 0) {
+        $findByNama->execute([$nama]);
+        $uid = (int)$findByNama->fetchColumn();
+    }
+
+    if ($uid > 0) {
+        $updUser->execute([
+            $nik !== '' ? $nik : null,
+            substr($nama, 0, 120),
+            $email !== '' ? substr($email, 0, 160) : null,
+            substr($section, 0, 120),
+            $role,
+            substr($mods, 0, 160),
+            $uid,
+        ]);
+    } else {
+        $insUser->execute([
+            $nik !== '' ? $nik : null,
+            substr($nama, 0, 120),
+            $email !== '' ? substr($email, 0, 160) : null,
+            substr($section, 0, 120),
+            $role,
+            substr($mods, 0, 160),
+            $defaultPinHash,
+        ]);
+    }
     $userCount++;
 }
 echo "      -> {$userCount} pengguna disinkronkan.\n";
@@ -114,12 +143,13 @@ $bSql = $pdo->prepare(
      (request_no, user_id, user_name, section, room_id, room_name, tujuan,
       start_at, end_at, pakai_zoom, room_note, status, cancelled_by, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE
-       room_name = VALUES(room_name),
-       tujuan = VALUES(tujuan),
-       start_at = VALUES(start_at),
-       end_at = VALUES(end_at),
-       status = VALUES(status)"
+     ON CONFLICT (request_no) DO UPDATE SET
+       room_name = EXCLUDED.room_name,
+       tujuan = EXCLUDED.tujuan,
+       start_at = EXCLUDED.start_at,
+       end_at = EXCLUDED.end_at,
+       status = EXCLUDED.status,
+       updated_at = NOW()"
 );
 
 foreach ($bookings as $idx => $b) {

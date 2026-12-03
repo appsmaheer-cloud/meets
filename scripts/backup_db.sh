@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Backup otomatis harian MariaDB — retensi 14 hari
-# Pasang di crontab: 0 2 * * * /var/www/pns-portal/scripts/backup_db.sh
+# Backup otomatis harian PostgreSQL (via container meeting_db) — retensi 14 hari
+# Pasang di crontab host VPS: 0 2 * * * /opt/maheerapps/meeting/scripts/backup_db.sh
 
 set -euo pipefail
 
@@ -13,23 +13,18 @@ if [[ ! -f "$ENV_FILE" ]]; then
   exit 1
 fi
 
-# Baca variabel DB dari .env secara aman
-DB_HOST=$(grep -E '^DB_HOST=' "$ENV_FILE" | head -n1 | cut -d'=' -f2- | tr -d '"'\''')
 DB_NAME=$(grep -E '^DB_NAME=' "$ENV_FILE" | head -n1 | cut -d'=' -f2- | tr -d '"'\''')
 DB_USER=$(grep -E '^DB_USER=' "$ENV_FILE" | head -n1 | cut -d'=' -f2- | tr -d '"'\''')
-DB_PASS=$(grep -E '^DB_PASS=' "$ENV_FILE" | head -n1 | cut -d'=' -f2- | tr -d '"'\''')
 
 mkdir -p "$BACKUP_DIR"
 chmod 750 "$BACKUP_DIR"
 
 STAMP=$(date +"%Y%m%d_%H%M%S")
-OUT_FILE="${BACKUP_DIR}/${DB_NAME}_${STAMP}.sql.gz"
+OUT_FILE="${BACKUP_DIR}/${DB_NAME:-maheer_meeting}_${STAMP}.sql.gz"
 
-MYSQL_PWD="$DB_PASS" mysqldump -h "${DB_HOST:-127.0.0.1}" -u "$DB_USER" \
-  --single-transaction --routines --triggers "$DB_NAME" | gzip -9 > "$OUT_FILE"
-
+cd "$APP_DIR"
+docker compose exec -T meeting_db pg_dump -U "${DB_USER:-meeting_app}" "${DB_NAME:-maheer_meeting}" | gzip -9 > "$OUT_FILE"
 chmod 640 "$OUT_FILE"
 
-# Hapus backup lebih dari 14 hari
-find "$BACKUP_DIR" -name "${DB_NAME}_*.sql.gz" -type f -mtime +14 -delete
-echo "Backup selesai: ${OUT_FILE}"
+find "$BACKUP_DIR" -name "*.sql.gz" -type f -mtime +14 -delete
+echo "Backup PostgreSQL selesai: ${OUT_FILE}"
