@@ -188,21 +188,26 @@ $bSql = $pdo->prepare(
 );
 
 foreach ($bookings as $idx => $b) {
-    $startAt = norm_dt((string)($b['start_at'] ?? ''));
-    $endAt = norm_dt((string)($b['end_at'] ?? ''));
-    if (!$startAt || !$endAt) {
+    $startAt = norm_dt((string)($b['start'] ?? $b['start_at'] ?? ''));
+    $endAt = norm_dt((string)($b['end'] ?? $b['end_at'] ?? ''));
+    if (!$startAt) {
         $bkSkip++;
         continue;
     }
-    $reqNo = trim((string)($b['request_no'] ?? ''));
+    if (!$endAt || strtotime($endAt) <= strtotime($startAt)) {
+        $endAt = date('Y-m-d H:i:s', strtotime($startAt) + 3600);
+    }
+    $reqNo = trim((string)($b['reqNum'] ?? $b['request_no'] ?? ''));
     if ($reqNo === '') {
         $reqNo = 'MR-MIG-' . str_pad((string)($idx + 1), 5, '0', STR_PAD_LEFT);
     }
-    $uName = trim((string)($b['user_name'] ?? 'Karyawan'));
-    $uid = $nameToId[strtolower($uName)] ?? null;
-    $rName = trim((string)($b['room_name'] ?? 'Ruang Meeting Besar'));
+    $uName = trim((string)($b['person'] ?? $b['user_name'] ?? 'Karyawan'));
+    $shortName = trim(preg_replace('/\s*\([^)]*\)/', '', explode(',', $uName)[0]));
+    $uid = $nameToId[strtolower($uName)] ?? ($nameToId[strtolower($shortName)] ?? null);
+    $rName = trim((string)($b['room'] ?? $b['room_name'] ?? 'Ruang Meeting Besar'));
     $rId = stripos($rName, 'kecil') !== false ? 2 : (stripos($rName, 'virtual') !== false || stripos($rName, 'zoom') !== false ? 3 : 1);
     $status = stripos((string)($b['status'] ?? ''), 'cancel') !== false ? 'Cancelled' : 'Confirmed';
+    $zoomVal = !empty($b['pakai_zoom']) || (isset($b['zoom']) && trim((string)$b['zoom']) !== '' && !preg_match('/^(0|no|tidak|-)$/i', trim((string)$b['zoom'])));
 
     $bSql->execute([
         substr($reqNo, 0, 40),
@@ -214,8 +219,8 @@ foreach ($bookings as $idx => $b) {
         substr(trim((string)($b['tujuan'] ?? '')), 0, 255),
         $startAt,
         $endAt,
-        !empty($b['pakai_zoom']) ? 1 : 0,
-        substr(trim((string)($b['room_note'] ?? '')), 0, 255),
+        $zoomVal ? 1 : 0,
+        substr(trim((string)($b['room_note'] ?? $b['zoom'] ?? '')), 0, 255),
         $status,
         substr(trim((string)($b['cancelled_by'] ?? '')), 0, 120) ?: null,
         norm_dt((string)($b['created_at'] ?? '')) ?? date('Y-m-d H:i:s'),
