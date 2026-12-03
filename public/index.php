@@ -117,7 +117,7 @@
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .clock-pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--body); font-variant-numeric: tabular-nums; }
   .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .kpi-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s; text-align: left; animation: cardIn 0.25s ease-out both; overflow: hidden; }
+  .kpi-card { position: relative; background: rgba(255,255,255,0.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); border-radius: 12px; padding: 14px 16px; transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s; text-align: left; animation: cardIn 0.25s ease-out both; overflow: hidden; box-shadow: 0 4px 18px rgba(15,23,42,0.04); }
   .kpi-card:nth-child(2) { animation-delay: 0.04s; }
   .kpi-card:nth-child(3) { animation-delay: 0.08s; }
   .kpi-card:nth-child(4) { animation-delay: 0.12s; }
@@ -150,33 +150,37 @@
   .alert-err.show { display: block; }
   .login-hint { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  /* ── APP SHELL (MINIMALIST LINEAR / CAL.COM ARCHITECTURE) ── */
-  #app-view { display: none; height: 100vh; overflow: hidden; }
+  /* ── APP SHELL (GLASS BENTO GRID ARCHITECTURE) ── */
+  #app-view { position: relative; display: none; height: 100vh; overflow: hidden; background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 45%, #eff6ff 100%); }
+  #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-1.jpg') center/cover no-repeat; opacity: 0.06; pointer-events: none; z-index: 0; }
   body.logged-in #app-view { display: flex; }
 
-  .sidebar { width: 228px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100vh; }
-  .side-head { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-soft); }
+  .sidebar { position: relative; z-index: 2; width: 236px; flex-shrink: 0; background: rgba(255,255,255,0.78); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-right: 1px solid rgba(226,232,240,0.85); display: flex; flex-direction: column; height: 100vh; }
+  .side-head { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(226,232,240,0.65); }
   .side-head > div { min-width: 0; }
   .side-head .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
   .side-nav { flex: 1; overflow-y: auto; padding: 12px 10px; }
-  .nav-lbl { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 12px 10px 6px; }
+  .nav-lbl { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; padding: 12px 10px 6px; }
   .nav-lbl:first-child { padding-top: 2px; }
-  .nav-btn { width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 10px; margin-bottom: 2px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--body); font-size: 13.5px; font-weight: 400; cursor: pointer; text-decoration: none; text-align: left; }
-  .nav-btn:hover { background: var(--bg); color: var(--ink); }
+  .nav-btn { width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--body); font-size: 13.5px; font-weight: 400; cursor: pointer; text-decoration: none; text-align: left; transition: background 0.14s, border-color 0.14s, color 0.14s; }
+  .nav-btn:hover { background: rgba(255,255,255,0.78); color: var(--ink); border-color: rgba(226,232,240,0.7); }
   .nav-btn.active { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-bd); font-weight: 500; }
   .nav-btn svg { flex-shrink: 0; opacity: 0.85; }
   .nav-btn.active svg { opacity: 1; }
-  .nav-sep { height: 1px; background: var(--border-soft); margin: 12px 6px; }
+  .nav-sep { height: 1px; background: rgba(226,232,240,0.7); margin: 10px 6px; }
+  .side-mod-card { margin: 8px 10px; padding: 10px 12px; border-radius: 9px; background: rgba(248,250,252,0.82); border: 1px solid rgba(226,232,240,0.85); font-size: 11.5px; }
+  .side-mod-title { font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .side-mod-list { color: var(--muted); line-height: 1.4; }
 
-  .side-foot { padding: 12px; border-top: 1px solid var(--border-soft); display: flex; align-items: center; gap: 9px; }
+  .side-foot { padding: 12px; border-top: 1px solid rgba(226,232,240,0.65); display: flex; align-items: center; gap: 9px; }
   .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-bd); display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; flex-shrink: 0; }
   .u-info { flex: 1; min-width: 0; }
   .u-name { font-size: 12.5px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .u-sec { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .foot-actions { display: flex; gap: 2px; }
 
-  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: var(--bg); }
-  .topbar { height: 56px; flex-shrink: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .main { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: transparent; }
+  .topbar { height: 56px; flex-shrink: 0; background: rgba(255,255,255,0.76); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom: 1px solid rgba(226,232,240,0.85); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .tb-menu-btn { display: none; }
   .tb-title { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -218,10 +222,34 @@
   .ball-head { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .ball-head h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
   .ball-tabs { display: flex; gap: 4px; }
-  .ball-list { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
-  .ball-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border-soft); border-radius: 7px; font-size: 12px; background: #fcfcfd; }
-  .ball-lg { font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .ball-list { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+  .ball-row { display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid rgba(226,232,240,0.75); border-radius: 8px; font-size: 12px; background: rgba(255,255,255,0.7); }
+  .ball-teams { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
+  .ball-team { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ink); }
+  .ball-logo { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+  .ball-score { font-weight: 700; font-size: 12px; padding: 2px 7px; border-radius: 5px; background: #0f172a; color: #ffffff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ball-score.live { background: var(--red); }
+  .ball-score.pre { background: #f1f5f9; color: var(--muted); font-weight: 600; }
+  .ball-lg { font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; text-align: center; }
   .ball-lg.idn { background: var(--red-bg); color: var(--red); }
+
+  /* ── E-DOC BENTO & TOOLBAR ── */
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: rgba(255,255,255,0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.75); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+  .pill-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .ptab { border: 1px solid var(--border); background: rgba(255,255,255,0.85); color: var(--body); font-size: 12.5px; font-weight: 500; height: 34px; padding: 0 11px; border-radius: 7px; cursor: pointer; }
+  .ptab.active { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-bd); }
+  .tb-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tb-select, .tb-search { height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 7px; background: rgba(255,255,255,0.9); color: var(--ink); font-size: 12.5px; }
+  .tb-search { min-width: 220px; }
+  .bulk-bar { display: none; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--brand-soft); border: 1px solid var(--brand-bd); border-radius: 8px; margin-bottom: 12px; font-size: 13px; color: var(--brand); font-weight: 500; }
+  .bulk-bar.show { display: flex; }
+  .code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; color: var(--ink); background: #f1f5f9; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+  .sub-txt { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .st-pill { display: inline-block; font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--body); white-space: nowrap; }
+  .st-ok { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-bd); }
+  .st-wait { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+  .st-info { background: var(--blue-bg); color: var(--blue); border-color: #bfdbfe; }
+  .act-row { display: flex; gap: 5px; justify-content: flex-end; flex-wrap: nowrap; }
 
   .chip { display: flex; align-items: center; gap: 4px; width: 100%; padding: 2px 5px; border-radius: 4px; font-size: 11px; line-height: 1.35; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .chip-b { background: var(--room-b-bg); color: var(--room-b); }
@@ -238,12 +266,12 @@
   .rch-cell { padding: 9px 6px; font-size: 11.5px; font-weight: 600; color: var(--ink); text-align: center; border-left: 1px solid var(--border-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rch-cell:first-child { border-left: none; color: var(--muted); }
   .rch-cell.active { color: var(--brand); background: var(--brand-soft); }
-  .slot-list { padding: 8px 10px; max-height: 560px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-  .slot-row-3 { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 5px; }
+  .slot-list { padding: 8px 10px; max-height: 560px; overflow-y: auto; }
+  .slot-grid-3 { display: grid; grid-template-columns: 44px repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(10, minmax(42px, auto)); gap: 5px; align-items: stretch; }
   .slot-time { font-size: 11.5px; font-weight: 500; color: var(--muted); padding-top: 8px; font-variant-numeric: tabular-nums; text-align: center; }
-  .slot-free { border: 1px dashed var(--border); border-radius: 6px; padding: 6px 8px; background: var(--surface); color: var(--muted); font-size: 11.5px; text-align: center; cursor: pointer; display: flex; justify-content: center; align-items: center; min-height: 36px; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+  .slot-free { border: 1px dashed rgba(203,213,225,0.85); border-radius: 6px; padding: 6px 8px; background: rgba(255,255,255,0.65); color: var(--muted); font-size: 11.5px; text-align: center; cursor: pointer; display: flex; justify-content: center; align-items: center; min-height: 36px; transition: border-color 0.15s, background 0.15s, color 0.15s; }
   .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
-  .slot-busy { border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 6px; padding: 5px 7px; background: #fcfdfd; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; min-width: 0; }
+  .slot-busy { border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 7px; padding: 6px 8px; background: #fcfdfd; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-width: 0; }
   .slot-busy.b-besar { border-left-color: var(--room-b); background: var(--room-b-bg); }
   .slot-busy.b-kecil { border-left-color: var(--room-k); background: var(--room-k-bg); }
   .slot-busy.b-virtual { border-left-color: var(--room-v); background: var(--room-v-bg); }
@@ -361,12 +389,12 @@
         </div>
         <div>
           <div class="brand-name">Pratama Nusantara Sakti</div>
-          <div class="brand-sub">Ruang Meeting &middot; General Services</div>
+          <div class="brand-sub">Maheer Apps &middot; General Services</div>
         </div>
       </div>
 
       <h1>Masuk Portal</h1>
-      <p class="login-lead">Pilih nama karyawan atau ketik NIK dan masukkan PIN akses Anda.</p>
+      <p class="login-lead">Satu akses untuk Ruang Meeting, E-DOC, dan modul layanan internal lainnya.</p>
 
       <div id="login-err" class="alert-err" role="alert"></div>
 
@@ -392,7 +420,7 @@
       </form>
 
       <div class="login-hint">
-        Hak akses modul dan peran (Karyawan / GS / Admin) terdeteksi otomatis otomatis dari server perusahaan.
+        Hak akses modul dan peran (Karyawan / GS / Admin) terdeteksi otomatis dari server perusahaan.
       </div>
     </div>
   </section>
@@ -408,7 +436,7 @@
         <img src="favicon.png" alt="Logo PNS" class="brand-logo">
       </div>
       <div>
-        <div class="brand-name">Ruang Meeting</div>
+        <div class="brand-name">Maheer Apps</div>
         <div class="brand-sub">PT Pratama Nusantara Sakti</div>
       </div>
     </div>
@@ -422,25 +450,39 @@
       <button type="button" class="nav-btn" data-v="mine" onclick="switchView('mine')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>Jadwal Saya</span>
+        <span class="nav-badge" id="nb-mine" style="display:none">0</span>
       </button>
 
+      <div id="edoc-nav-grp" style="display:none">
+        <div class="nav-sep"></div>
+        <div class="nav-lbl">E-DOC &amp; Kurir GS</div>
+        <button type="button" class="nav-btn" id="nav-edoc-out" data-v="edoc-out" onclick="switchView('edoc-out')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span>Dokumen Keluar</span>
+        </button>
+        <button type="button" class="nav-btn" id="nav-edoc-in" data-v="edoc-in" onclick="switchView('edoc-in')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span>Dokumen Masuk</span>
+        </button>
+      </div>
+
       <div id="admin-nav-grp" style="display:none">
+        <div class="nav-sep"></div>
         <div class="nav-lbl">Admin</div>
         <button type="button" class="nav-btn" data-v="users" onclick="switchView('users')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span>Pengguna &amp; Akses</span>
         </button>
       </div>
-
-      <div id="edoc-link-grp" style="display:none">
-        <div class="nav-sep"></div>
-        <div class="nav-lbl">Modul Lain</div>
-        <a class="nav-btn" href="edoc.php">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-          <span>E-DOC &amp; Label GS</span>
-        </a>
-      </div>
     </nav>
+
+    <div class="side-mod-card" id="side-mod-card">
+      <div class="side-mod-title">
+        <span>Modul Aktif</span>
+        <span class="role-tag is-gs" id="side-role-pill">Karyawan</span>
+      </div>
+      <div class="side-mod-list" id="side-mod-list">Ruang Meeting</div>
+    </div>
 
     <div class="side-foot">
       <div class="avatar" id="u-av">U</div>
@@ -472,13 +514,13 @@
           <span class="cap-dot"></span>
           <span id="tb-clock">--:--:-- WIB</span>
         </div>
-        <button type="button" class="btn btn-ghost" onclick="loadBookings(true)" title="Tarik data terbaru dari server">
+        <button type="button" class="btn btn-ghost" onclick="refreshActiveView()" title="Tarik data terbaru dari server">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           <span>Refresh</span>
         </button>
-        <button type="button" class="btn btn-primary" onclick="openBookingModal()">
+        <button type="button" id="btn-top-primary" class="btn btn-primary" onclick="onTopPrimaryClick()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Booking</span>
+          <span id="btn-top-lbl">Booking</span>
         </button>
       </div>
     </header>
@@ -620,7 +662,106 @@
         </div>
       </section>
 
-      <!-- VIEW 3: PENGGUNA & AKSES (ADMIN ONLY) -->
+      <!-- VIEW 3: E-DOC DOKUMEN KELUAR -->
+      <section class="view-sec" id="view-edoc-out">
+        <div class="page-head">
+          <div>
+            <h2>Dokumen Keluar</h2>
+            <p>Pengiriman surat &amp; dokumen via kurir internal atau ekspedisi, lengkap dengan cetak label kode General Service.</p>
+          </div>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-card"><div class="kpi-k">Total Keluar</div><div class="kpi-v" id="k-out-tot">0</div></div>
+          <div class="kpi-card"><div class="kpi-k">Kurir Internal (OB)</div><div class="kpi-v" id="k-out-ob">0</div></div>
+          <div class="kpi-card"><div class="kpi-k">Ekspedisi</div><div class="kpi-v" id="k-out-exp">0</div></div>
+          <div class="kpi-card"><div class="kpi-k">Selesai Terkirim</div><div class="kpi-v" id="k-out-done">0</div></div>
+        </div>
+        <div class="toolbar">
+          <div class="pill-tabs">
+            <button type="button" class="ptab active" data-sf="all" onclick="setOutFilter('all')">Semua</button>
+            <button type="button" class="ptab" data-sf="Diajukan" onclick="setOutFilter('Diajukan')">Diajukan</button>
+            <button type="button" class="ptab" data-sf="Diterima GS" onclick="setOutFilter('Diterima GS')">Diterima GS</button>
+            <button type="button" class="ptab" data-sf="Dalam Pengiriman" onclick="setOutFilter('Dalam Pengiriman')">Dikirim</button>
+            <button type="button" class="ptab" data-sf="Terkirim" onclick="setOutFilter('Terkirim')">Terkirim</button>
+            <button type="button" class="ptab" data-sf="need_resi" onclick="setOutFilter('need_resi')">Perlu Resi</button>
+          </div>
+          <div class="tb-controls">
+            <select id="f-chan" class="tb-select" aria-label="Filter jalur" onchange="renderOutbound()">
+              <option value="all">Semua Jalur</option>
+              <option value="OB / Messenger GS">Kurir OB</option>
+              <option value="Vendor Ekspedisi">Ekspedisi</option>
+            </select>
+            <input type="text" id="f-q" class="tb-search" aria-label="Cari dokumen keluar" placeholder="Cari kode, resi, penerima..." oninput="renderOutbound()">
+          </div>
+        </div>
+        <div class="bulk-bar" id="bulk-bar">
+          <span><strong id="bulk-cnt">0</strong> dokumen dipilih</span>
+          <button type="button" class="btn btn-primary" style="height:32px;font-size:12px" onclick="printSelected()">Print Label Terpilih</button>
+        </div>
+        <div class="card">
+          <div class="tbl-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36px;text-align:center"><input type="checkbox" id="cb-all" aria-label="Pilih semua" onchange="toggleAllCb(this.checked)"></th>
+                  <th>Kode GS &amp; Tanggal</th>
+                  <th>Perihal</th>
+                  <th>Pengirim</th>
+                  <th>Penerima &amp; Tujuan</th>
+                  <th>Jalur &amp; Resi</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="out-tbody"><tr><td colspan="8" class="empty-box">Memuat data E-DOC...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: E-DOC DOKUMEN MASUK -->
+      <section class="view-sec" id="view-edoc-in">
+        <div class="page-head">
+          <div>
+            <h2>Dokumen Masuk</h2>
+            <p>Paket &amp; surat tiba di meja General Services. Pencatatan dan penyerahan dilakukan oleh Admin / Petugas GS.</p>
+          </div>
+        </div>
+        <div class="kpi-strip" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="kpi-card"><div class="kpi-k">Total Paket Masuk</div><div class="kpi-v" id="k-in-tot">0</div></div>
+          <div class="kpi-card"><div class="kpi-k">Menunggu Diambil</div><div class="kpi-v" id="k-in-wait">0</div></div>
+          <div class="kpi-card"><div class="kpi-k">Sudah Diserahkan</div><div class="kpi-v" id="k-in-done">0</div></div>
+        </div>
+        <div class="toolbar">
+          <div class="pill-tabs">
+            <button type="button" class="ptab active" data-if="all" onclick="setInFilter('all')">Semua</button>
+            <button type="button" class="ptab" data-if="pending" onclick="setInFilter('pending')">Menunggu</button>
+            <button type="button" class="ptab" data-if="delivered" onclick="setInFilter('delivered')">Sudah Diserahkan</button>
+          </div>
+          <div class="tb-controls">
+            <input type="text" id="f-in-q" class="tb-search" aria-label="Cari dokumen masuk" placeholder="Cari penerima, pengirim, resi..." oninput="renderInbound()">
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode &amp; Tanggal</th>
+                  <th>Perihal / Paket</th>
+                  <th>Dari (Pengirim / Kurir)</th>
+                  <th>Tujuan / Penerima</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="in-tbody"><tr><td colspan="6" class="empty-box">Memuat dokumen masuk...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PENGGUNA & AKSES (ADMIN ONLY) -->
       <section class="view-sec" id="view-users">
         <div class="page-head">
           <div>
@@ -764,6 +905,99 @@
       <div class="modal-foot">
         <button type="button" class="btn btn-ghost" onclick="closeModal('usr-modal')">Batal</button>
         <button type="submit" id="btn-eu-save" class="btn btn-primary">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════════════ MODAL KIRIM DOKUMEN (E-DOC OUTBOUND) ════════════════════ -->
+<div class="modal-bg" id="out-modal" onclick="if(event.target===this)closeModal('out-modal')">
+  <div class="modal-card" style="max-width:540px">
+    <div class="modal-head">
+      <h3>Kirim Dokumen Baru</h3>
+      <button type="button" class="btn btn-ghost btn-icon" onclick="closeModal('out-modal')" aria-label="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form onsubmit="event.preventDefault(); submitOutbound();">
+      <div class="modal-body">
+        <div class="field"><label for="o-title">Perihal / Isi Dokumen</label><input type="text" id="o-title" required placeholder="Contoh: Kontrak Kerjasama &amp; Faktur Pajak"></div>
+        <div class="grid-2">
+          <div class="field"><label for="o-type">Jenis Berkas</label><select id="o-type"><option>Dokumen</option><option>Surat Resmi</option><option>Faktur / Invoice</option><option>Paket Barang</option></select></div>
+          <div class="field"><label for="o-urg">Prioritas</label><select id="o-urg"><option>Biasa</option><option>Penting</option><option>Rahasia</option><option>Urgent</option></select></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="o-rec">Nama Penerima</label><input type="text" id="o-rec" required placeholder="Nama lengkap penerima"></div>
+          <div class="field"><label for="o-comp">Perusahaan / Instansi</label><input type="text" id="o-comp" placeholder="Nama perusahaan tujuan"></div>
+        </div>
+        <div class="field"><label for="o-addr">Alamat Lengkap Tujuan</label><textarea id="o-addr" required placeholder="Jl. ..., Kelurahan, Kecamatan, Kota, Kode Pos"></textarea></div>
+        <div class="grid-2">
+          <div class="field"><label for="o-city">Kota Tujuan</label><input type="text" id="o-city" placeholder="Contoh: Jakarta Selatan"></div>
+          <div class="field"><label for="o-phone">No. HP / Telepon Penerima</label><input type="text" id="o-phone" placeholder="08xxxxxxxxxx"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="o-deliv">Jalur Pengiriman</label><select id="o-deliv"><option value="Vendor Ekspedisi">Vendor Ekspedisi</option><option value="OB / Messenger GS">OB / Messenger GS</option></select></div>
+          <div class="field"><label for="o-cour">Ekspedisi / Kurir</label><select id="o-cour"><option>JNE</option><option>J&amp;T Express</option><option>SiCepat</option><option>AnterAja</option><option>Paxels</option><option>POS Indonesia</option><option>Kurir OB</option></select></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('out-modal')">Batal</button>
+        <button type="submit" id="btn-out-save" class="btn btn-primary">Simpan &amp; Siapkan Label</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════════════ MODAL CATAT MASUK (E-DOC INBOUND) ════════════════════ -->
+<div class="modal-bg" id="in-modal" onclick="if(event.target===this)closeModal('in-modal')">
+  <div class="modal-card" style="max-width:460px">
+    <div class="modal-head">
+      <h3>Catat Paket / Dokumen Masuk</h3>
+      <button type="button" class="btn btn-ghost btn-icon" onclick="closeModal('in-modal')" aria-label="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form onsubmit="event.preventDefault(); submitInbound();">
+      <div class="modal-body">
+        <div class="field"><label for="i-rec">Tujuan / Penerima Karyawan</label><input type="text" id="i-rec" required placeholder="Nama karyawan atau departemen"></div>
+        <div class="field"><label for="i-from">Pengirim / Ekspedisi</label><input type="text" id="i-from" required placeholder="Contoh: JNE Express / Bank Mandiri"></div>
+        <div class="field"><label for="i-title">Perihal / Keterangan Paket</label><input type="text" id="i-title" required placeholder="Contoh: Amplop Faktur Pajak"></div>
+        <div class="grid-2">
+          <div class="field"><label for="i-resi">No. Resi / AWB (Opsional)</label><input type="text" id="i-resi" placeholder="JP1234567890"></div>
+          <div class="field"><label for="i-loc">Lokasi Simpan di GS</label><input type="text" id="i-loc" placeholder="Rak Inbound / Meja GS"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('in-modal')">Batal</button>
+        <button type="submit" id="btn-in-save" class="btn btn-primary">Simpan Paket Masuk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════════════ MODAL UPDATE RESI / STATUS (E-DOC GS) ════════════════════ -->
+<div class="modal-bg" id="st-modal" onclick="if(event.target===this)closeModal('st-modal')">
+  <div class="modal-card" style="max-width:440px">
+    <div class="modal-head">
+      <h3>Update Status &amp; Resi</h3>
+      <button type="button" class="btn btn-ghost btn-icon" onclick="closeModal('st-modal')" aria-label="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form onsubmit="event.preventDefault(); submitStatusUpdate();">
+      <div class="modal-body">
+        <input type="hidden" id="st-id">
+        <div class="field">
+          <label for="st-val">Status Pengiriman</label>
+          <select id="st-val"><option>Diajukan</option><option>Diterima GS</option><option>Dalam Pengiriman</option><option>Terkirim</option><option>Dibatalkan</option></select>
+        </div>
+        <div class="field"><label for="st-resi">Nomor Resi / AWB</label><input type="text" id="st-resi" placeholder="Masukkan nomor resi ekspedisi"></div>
+        <div class="field"><label for="st-ob">Nama Kurir OB (Jika Internal)</label><input type="text" id="st-ob" placeholder="Opsional"></div>
+        <div class="field"><label for="st-note">Catatan GS</label><textarea id="st-note" placeholder="Catatan progres pengiriman"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('st-modal')">Batal</button>
+        <button type="submit" id="btn-st-save" class="btn btn-primary">Simpan Status</button>
       </div>
     </form>
   </div>
@@ -975,22 +1209,49 @@
     btn.disabled = false; btn.textContent = 'Masuk';
   };
 
-  function canAccessEdoc() {
+  var _activeView = 'calendar';
+  var _docs = [];
+  var _outFilter = 'all';
+  var _inFilter = 'all';
+
+  function isGs() { return !!(_session && (_session.isAdmin || _session.isGs || _session.role === 'admin' || _session.role === 'gs')); }
+  function canAccessEdocOut() {
     if (!_session) return false;
     if (_session.isAdmin || _session.isGs) return true;
-    var mods = String(_session.allowed_modules || '');
-    return mods.indexOf('edoc-out') !== -1 || mods.indexOf('edoc-in') !== -1;
+    return String(_session.allowed_modules || '').indexOf('edoc-out') !== -1;
+  }
+  function canAccessEdocIn() {
+    if (!_session) return false;
+    if (_session.isAdmin || _session.isGs) return true;
+    return String(_session.allowed_modules || '').indexOf('edoc-in') !== -1;
   }
 
   function enterApp() {
     document.body.classList.add('logged-in');
     document.getElementById('u-av').textContent = (_session.nama || 'U').charAt(0).toUpperCase();
     document.getElementById('u-name').textContent = _session.nama || '-';
-    document.getElementById('u-sec').textContent = (_session.section || '-') + (_session.isAdmin ? ' · Admin' : '');
+    document.getElementById('u-sec').textContent = (_session.section || '-') + (_session.isAdmin ? ' · Admin' : (_session.isGs ? ' · GS' : ''));
+    var hasOut = canAccessEdocOut(), hasIn = canAccessEdocIn();
+    document.getElementById('edoc-nav-grp').style.display = (hasOut || hasIn) ? 'block' : 'none';
+    document.getElementById('nav-edoc-out').style.display = hasOut ? 'flex' : 'none';
+    document.getElementById('nav-edoc-in').style.display = hasIn ? 'flex' : 'none';
     document.getElementById('admin-nav-grp').style.display = _session.isAdmin ? 'block' : 'none';
-    document.getElementById('edoc-link-grp').style.display = canAccessEdoc() ? 'block' : 'none';
-    switchView(window.IS_ADMIN_PORTAL && _session.isAdmin ? 'users' : 'calendar');
+
+    var rolePill = document.getElementById('side-role-pill');
+    rolePill.textContent = _session.isAdmin ? 'Admin GS' : (_session.isGs ? 'Petugas GS' : 'Karyawan');
+    rolePill.className = 'role-tag ' + (_session.isAdmin ? 'is-admin' : (_session.isGs ? 'is-gs' : ''));
+    var modNames = ['Ruang Meeting'];
+    if (hasOut || hasIn) modNames.push('E-DOC');
+    if (_session.isAdmin) modNames.push('Admin');
+    document.getElementById('side-mod-list').textContent = modNames.join(' · ');
+
+    var hView = (location.hash || '').replace('#', '');
+    var initV = hView || window.INIT_VIEW || (window.IS_ADMIN_PORTAL && _session.isAdmin ? 'users' : 'calendar');
+    if (initV === 'edoc-out' && !hasOut) initV = 'calendar';
+    if (initV === 'edoc-in' && !hasIn) initV = 'calendar';
+    switchView(initV);
     loadBookings(false);
+    if (hasOut || hasIn) loadDocs(false);
     if (_session.isAdmin) loadAdminUsers();
     if (_session.isDefaultPin) setTimeout(openPinModal, 500);
   }
@@ -1002,13 +1263,37 @@
   };
   window.switchView = function (v) {
     if (v === 'users' && !(_session && _session.isAdmin)) return;
+    if (v === 'edoc-out' && !canAccessEdocOut()) return;
+    if (v === 'edoc-in' && !canAccessEdocIn()) return;
+    _activeView = v;
     document.querySelectorAll('.view-sec').forEach(function (s) { s.classList.toggle('active', s.id === 'view-' + v); });
     document.querySelectorAll('.nav-btn[data-v]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-v') === v); });
-    var titles = { calendar: 'Kalender Meeting', mine: 'Jadwal Saya', users: 'Pengguna & Akses Modul' };
-    document.getElementById('tb-title').textContent = titles[v] || 'Kalender Meeting';
+    var titles = { calendar: 'Kalender Meeting', mine: 'Jadwal Saya', 'edoc-out': 'E-DOC · Dokumen Keluar', 'edoc-in': 'E-DOC · Dokumen Masuk', users: 'Pengguna & Akses Modul' };
+    document.getElementById('tb-title').textContent = titles[v] || 'Maheer Apps Portal';
+
+    var topBtn = document.getElementById('btn-top-primary');
+    var topLbl = document.getElementById('btn-top-lbl');
+    if (v === 'edoc-out') { topBtn.style.display = 'inline-flex'; topLbl.textContent = 'Kirim Dokumen'; }
+    else if (v === 'edoc-in') { topBtn.style.display = isGs() ? 'inline-flex' : 'none'; topLbl.textContent = 'Catat Masuk'; }
+    else { topBtn.style.display = 'inline-flex'; topLbl.textContent = 'Booking'; }
+
     toggleSide(false);
     if (v === 'mine') renderMine();
     if (v === 'users') loadAdminUsers();
+    if (v === 'edoc-out') { if (!_docs.length) loadDocs(false); else renderOutbound(); }
+    if (v === 'edoc-in') { if (!_docs.length) loadDocs(false); else renderInbound(); }
+  };
+  window.refreshActiveView = function () {
+    if (_activeView === 'edoc-out' || _activeView === 'edoc-in') loadDocs(true);
+    else if (_activeView === 'users') loadAdminUsers();
+    else loadBookings(true);
+  };
+  window.onTopPrimaryClick = function () {
+    if (_activeView === 'edoc-out') document.getElementById('out-modal').classList.add('open');
+    else if (_activeView === 'edoc-in') {
+      if (!isGs()) { toast('Hanya Admin / Petugas GS yang dapat mencatat paket masuk.', 'err'); return; }
+      document.getElementById('in-modal').classList.add('open');
+    } else openBookingModal();
   };
 
   // ── BOOKINGS & CALENDAR ──
@@ -1125,6 +1410,8 @@
     var fEl = document.getElementById('kpi-free'); if (fEl) fEl.textContent = freeTotal + ' / 30';
     var bar = document.getElementById('kpi-free-bar'); if (bar) bar.style.width = Math.round((freeTotal / 30) * 100) + '%';
     animNum(document.getElementById('kpi-mine'), mineCnt);
+    var nb = document.getElementById('nb-mine');
+    if (nb) { nb.textContent = mineCnt; nb.style.display = mineCnt > 0 ? 'inline-block' : 'none'; }
   }
 
   function renderCalendar() {
@@ -1208,34 +1495,43 @@
     });
     document.getElementById('day-sub').textContent = dayItems.length + ' jadwal aktif di 3 ruangan · klik slot kosong untuk pesan';
 
-    var html = '';
+    var html = '<div class="slot-grid-3">';
     for (var h = 8; h <= 17; h++) {
-      var hh = String(h).padStart(2, '0') + ':00';
-      var nextHh = String(h + 1).padStart(2, '0') + ':00';
-      html += '<div class="slot-row-3"><div class="slot-time">' + hh + '</div>';
-      rooms.forEach(function (rm) {
-        var hit = dayItems.find(function (b) {
-          if (roomTypeKey(b.room) !== rm.key) return false;
-          var s = parseInt(String(b.start || '').substring(11, 13), 10);
-          var e = parseInt(String(b.end || '').substring(11, 13), 10);
-          if (isNaN(e) || e <= s) e = s + 1;
-          return h >= s && h < e;
-        });
-        if (hit) {
-          var myN = _session ? String(_session.nama || '').toLowerCase() : '';
-          var canEdit = _session && (_session.isAdmin || hit.isMine || Number(hit.user_id) === Number(_session.id) || (myN && String(hit.person || '').toLowerCase().indexOf(myN) !== -1));
-          var spanTime = String(hit.start || '').substring(11, 16) + '–' + String(hit.end || '').substring(11, 16);
-          html += '<div class="slot-busy b-' + rm.key + '" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
-            + '<div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
-            + '<div class="sb-meta">' + esc((hit.person || '-').split(' ')[0]) + ' · ' + esc(spanTime) + '</div>'
-            + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn" style="padding:2px 6px;font-size:10.5px" onclick="openRescheduleModal(\'' + esc(hit.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" style="padding:2px 6px;font-size:10.5px" onclick="cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
-            + '</div>';
-        } else {
-          html += '<button type="button" class="slot-free" onclick="openBookingModal(\'' + _selDate + '\',\'' + hh + '\',\'' + nextHh + '\',\'' + rm.name + '\')">+ Pesan</button>';
-        }
-      });
-      html += '</div>';
+      var rowIdx = h - 7;
+      html += '<div class="slot-time" style="grid-column:1;grid-row:' + rowIdx + '">' + String(h).padStart(2, '0') + ':00</div>';
     }
+    rooms.forEach(function (rm, rIdx) {
+      var colIdx = rIdx + 2;
+      var rmItems = dayItems.filter(function (b) { return roomTypeKey(b.room) === rm.key; });
+      var occupiedRows = {};
+      rmItems.forEach(function (hit) {
+        var s = parseInt(String(hit.start || '').substring(11, 13), 10);
+        var e = parseInt(String(hit.end || '').substring(11, 13), 10);
+        var em = parseInt(String(hit.end || '').substring(14, 16), 10);
+        if (em > 0) e++;
+        if (isNaN(s) || s < 8) s = 8;
+        if (isNaN(e) || e <= s) e = s + 1;
+        if (e > 18) e = 18;
+        if (s >= 18) return;
+        for (var rr = s; rr < e; rr++) occupiedRows[rr] = true;
+        var rStart = s - 7, rEnd = e - 7;
+        var myN = _session ? String(_session.nama || '').toLowerCase() : '';
+        var canEdit = _session && (_session.isAdmin || hit.isMine || Number(hit.user_id) === Number(_session.id) || (myN && String(hit.person || '').toLowerCase().indexOf(myN) !== -1));
+        var spanTime = String(hit.start || '').substring(11, 16) + '–' + String(hit.end || '').substring(11, 16);
+        html += '<div class="slot-busy b-' + rm.key + '" style="grid-column:' + colIdx + ';grid-row:' + rStart + ' / ' + rEnd + '" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
+          + '<div><div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
+          + '<div class="sb-meta">' + esc((hit.person || '-').split(' ')[0]) + ' · ' + esc(spanTime) + '</div></div>'
+          + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn" style="padding:2px 7px;font-size:10.5px" onclick="openRescheduleModal(\'' + esc(hit.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" style="padding:2px 7px;font-size:10.5px" onclick="cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
+          + '</div>';
+      });
+      for (var h2 = 8; h2 <= 17; h2++) {
+        if (occupiedRows[h2]) continue;
+        var hh2 = String(h2).padStart(2, '0') + ':00';
+        var nextHh2 = String(h2 + 1).padStart(2, '0') + ':00';
+        html += '<button type="button" class="slot-free" style="grid-column:' + colIdx + ';grid-row:' + (h2 - 7) + '" onclick="openBookingModal(\'' + _selDate + '\',\'' + hh2 + '\',\'' + nextHh2 + '\',\'' + rm.name + '\')">+ Pesan</button>';
+      }
+    });
+    html += '</div>';
     document.getElementById('slot-list').innerHTML = html;
   }
 
@@ -1470,7 +1766,247 @@
     });
   };
 
-  // ── JADWAL SEPAK BOLA (LIGA INGGRIS & LIGA INDONESIA LIVE) ──
+  // ── MODUL E-DOC TERPADU (OUTBOUND, INBOUND & PRINT LABEL GS) ──
+  function apiEdoc(action, extra) {
+    var payload = Object.assign({}, extra || {}, { action: action });
+    var headers = { 'Content-Type': 'application/json' };
+    if (_csrfToken) headers['X-CSRF-Token'] = _csrfToken;
+    return fetch('./api/edoc.php', {
+      method: 'POST', credentials: 'same-origin', headers: headers, body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || j.ok === false) throw new Error((j && j.error) || 'Gagal menghubungi API E-DOC.');
+      return j.rows !== undefined ? j.rows : (j.data !== undefined ? j.data : j);
+    });
+  }
+  window.loadDocs = function (notify) {
+    if (!_session) return;
+    if (notify) toast('Memuat data E-DOC dari server...');
+    apiEdoc('getEdocList', { userId: _session.id, isAdmin: isGs(), scope: isGs() ? 'all' : 'my' }).then(function (rows) {
+      _docs = Array.isArray(rows) ? rows : ((rows && rows.rows) || []);
+      renderOutbound();
+      renderInbound();
+      if (notify) toast('Data E-DOC diperbarui (' + _docs.length + ' data).', 'ok');
+    }).catch(function (e) { if (notify) toast(e.message, 'err'); });
+  };
+  window.setOutFilter = function (sf) {
+    _outFilter = sf;
+    document.querySelectorAll('#view-edoc-out .ptab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-sf') === sf); });
+    renderOutbound();
+  };
+  window.setInFilter = function (f) {
+    _inFilter = f;
+    document.querySelectorAll('#view-edoc-in .ptab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-if') === f); });
+    renderInbound();
+  };
+  function buildGsCode(r) {
+    var no = String(r.doc_no || '').trim();
+    if (/^GS-/i.test(no)) return no;
+    if (no) return 'GS-' + no;
+    return (r.delivery_type === 'OB / Messenger GS' ? 'GS-EDOC-OB-' : 'GS-EDOC-') + String(r.id || '0').padStart(4, '0');
+  }
+  window.renderOutbound = function () {
+    var allOut = _docs.filter(function (r) { return r.direction !== 'inbound' && String(r.doc_no || '').indexOf('IN-') === -1; });
+    if (!isGs() && _session) {
+      var nm = String(_session.nama || '').toLowerCase();
+      allOut = allOut.filter(function (r) { return String(r.sender_name || '').toLowerCase().indexOf(nm) !== -1 || Number(r.user_id) === Number(_session.id); });
+    }
+    var obCnt = allOut.filter(function (r) { return r.delivery_type === 'OB / Messenger GS'; }).length;
+    var doneCnt = allOut.filter(function (r) { return /terkirim/i.test(r.status || ''); }).length;
+    document.getElementById('k-out-tot').textContent = allOut.length;
+    document.getElementById('k-out-ob').textContent = obCnt;
+    document.getElementById('k-out-exp').textContent = allOut.length - obCnt;
+    document.getElementById('k-out-done').textContent = doneCnt;
+    var ch = document.getElementById('f-chan').value;
+    var q = (document.getElementById('f-q').value || '').toLowerCase().trim();
+    var list = allOut.filter(function (r) {
+      if (_outFilter === 'need_resi') {
+        if (r.delivery_type === 'OB / Messenger GS' || r.tracking_no || /terkirim|batal/i.test(r.status || '')) return false;
+      } else if (_outFilter !== 'all' && String(r.status || '').toLowerCase() !== _outFilter.toLowerCase()) return false;
+      if (ch !== 'all' && r.delivery_type !== ch) return false;
+      if (q && (buildGsCode(r) + ' ' + r.doc_title + ' ' + r.sender_name + ' ' + r.recipient_name + ' ' + r.recipient_company + ' ' + r.tracking_no).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var tb = document.getElementById('out-tbody');
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="empty-box">Belum ada dokumen keluar pada filter ini.</td></tr>'; return; }
+    var gs = isGs();
+    tb.innerHTML = list.map(function (r) {
+      var st = r.status || 'Diajukan';
+      var stCls = /terkirim/i.test(st) ? 'st-ok' : (/pengiriman|diterima/i.test(st) ? 'st-info' : 'st-wait');
+      var resiHtml = r.tracking_no ? '<div class="sub-txt">Resi: <strong style="color:var(--ink)">' + esc(r.tracking_no) + '</strong></div>' : (r.delivery_type === 'OB / Messenger GS' ? '<div class="sub-txt">' + esc(r.courier_name || 'Menunggu OB') + '</div>' : '<div class="sub-txt" style="color:var(--amber)">Belum ada resi</div>');
+      return '<tr>'
+        + '<td style="text-align:center"><input type="checkbox" class="doc-cb" value="' + esc(r.id) + '" aria-label="Pilih dokumen ' + esc(buildGsCode(r)) + '" onchange="updateBulk()"></td>'
+        + '<td><span class="code-pill">' + esc(buildGsCode(r)) + '</span><div class="sub-txt">' + esc(String(r.created_at || '').substring(0, 10)) + '</div></td>'
+        + '<td><div style="font-weight:500;color:var(--ink)">' + esc(r.doc_title || '-') + '</div><div class="sub-txt">' + esc(r.doc_type || 'Dokumen') + ' · ' + esc(r.urgency || 'Biasa') + '</div></td>'
+        + '<td><div style="font-weight:500;color:var(--ink)">' + esc(r.sender_name || '-') + '</div><div class="sub-txt">' + esc(r.section || '-') + '</div></td>'
+        + '<td><div style="font-weight:500;color:var(--ink)">' + esc(r.recipient_name || '-') + '</div><div class="sub-txt">' + esc(r.recipient_company || r.destination_city || r.recipient_address || '-') + '</div></td>'
+        + '<td><div style="font-weight:500;color:var(--ink)">' + esc(r.delivery_type === 'OB / Messenger GS' ? 'Kurir OB' : (r.courier_type || 'Ekspedisi')) + '</div>' + resiHtml + '</td>'
+        + '<td><span class="st-pill ' + stCls + '">' + esc(st) + '</span></td>'
+        + '<td><div class="act-row"><button type="button" class="mini-btn" onclick="printLabelById(\'' + esc(r.id) + '\')">Print Label</button>' + (gs ? '<button type="button" class="mini-btn" onclick="openStatusModal(\'' + esc(r.id) + '\')">Update</button>' : '') + '</div></td></tr>';
+    }).join('');
+    updateBulk();
+  };
+  window.renderInbound = function () {
+    var allIn = _docs.filter(function (r) { return r.direction === 'inbound' || String(r.doc_no || '').indexOf('IN-') !== -1; });
+    if (!isGs() && _session) {
+      var nm = String(_session.nama || '').toLowerCase();
+      allIn = allIn.filter(function (r) { return String(r.recipient_name || '').toLowerCase().indexOf(nm) !== -1; });
+    }
+    var doneCnt = allIn.filter(function (r) { return /diserahkan/i.test(r.status || ''); }).length;
+    document.getElementById('k-in-tot').textContent = allIn.length;
+    document.getElementById('k-in-wait').textContent = allIn.length - doneCnt;
+    document.getElementById('k-in-done').textContent = doneCnt;
+    var q = (document.getElementById('f-in-q').value || '').toLowerCase().trim();
+    var list = allIn.filter(function (r) {
+      var isDone = /diserahkan/i.test(r.status || '');
+      if (_inFilter === 'pending' && isDone) return false;
+      if (_inFilter === 'delivered' && !isDone) return false;
+      if (q && (r.doc_no + ' ' + r.doc_title + ' ' + r.sender_name + ' ' + r.recipient_name + ' ' + r.tracking_no).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    var tb = document.getElementById('in-tbody');
+    if (!list.length) { tb.innerHTML = '<tr><td colspan="6" class="empty-box">Belum ada dokumen masuk.</td></tr>'; return; }
+    var gs = isGs();
+    tb.innerHTML = list.map(function (r) {
+      var isDone = /diserahkan/i.test(r.status || '');
+      return '<tr>'
+        + '<td><span class="code-pill">' + esc(r.doc_no || ('IN-' + r.id)) + '</span><div class="sub-txt">' + esc(String(r.created_at || '').substring(0, 10)) + '</div></td>'
+        + '<td><div style="font-weight:500;color:var(--ink)">' + esc(r.doc_title || '-') + '</div><div class="sub-txt">' + esc(r.tracking_no ? ('Resi: ' + r.tracking_no) : (r.storage_loc || '-')) + '</div></td>'
+        + '<td>' + esc(r.sender_name || r.courier_type || '-') + '</td>'
+        + '<td><div style="font-weight:500;color:var(--ink)">' + esc(r.recipient_name || '-') + '</div>' + (r.received_by ? '<div class="sub-txt">Diterima: ' + esc(r.received_by) + '</div>' : '') + '</td>'
+        + '<td><span class="st-pill ' + (isDone ? 'st-ok' : 'st-wait') + '">' + esc(isDone ? 'Sudah Diserahkan' : 'Menunggu di GS') + '</span></td>'
+        + '<td style="text-align:right">' + (gs && !isDone ? '<button type="button" class="mini-btn" onclick="doHandover(\'' + esc(r.id) + '\',\'' + esc(r.recipient_name || '') + '\')">Serahkan</button>' : '<span class="sub-txt">-</span>') + '</td></tr>';
+    }).join('');
+  };
+  window.toggleAllCb = function (ck) { document.querySelectorAll('.doc-cb').forEach(function (c) { c.checked = ck; }); updateBulk(); };
+  window.updateBulk = function () {
+    var n = document.querySelectorAll('.doc-cb:checked').length;
+    document.getElementById('bulk-cnt').textContent = n;
+    document.getElementById('bulk-bar').classList.toggle('show', n > 0);
+  };
+  window.submitOutbound = function () {
+    var btn = document.getElementById('btn-out-save');
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    var payload = {
+      doc_title: document.getElementById('o-title').value.trim(), doc_type: document.getElementById('o-type').value,
+      urgency: document.getElementById('o-urg').value, recipient_name: document.getElementById('o-rec').value.trim(),
+      recipient_company: document.getElementById('o-comp').value.trim(), recipient_address: document.getElementById('o-addr').value.trim(),
+      destination_city: document.getElementById('o-city').value.trim(), recipient_phone: document.getElementById('o-phone').value.trim(),
+      delivery_type: document.getElementById('o-deliv').value, courier_type: document.getElementById('o-cour').value
+    };
+    apiEdoc('submitEdoc', payload).then(function (saved) {
+      btn.disabled = false; btn.textContent = 'Simpan & Siapkan Label';
+      closeModal('out-modal'); toast('Dokumen keluar berhasil dicatat.', 'ok'); loadDocs(false);
+      if (saved && (saved.doc_no || saved.id)) printLabels([Object.assign({}, payload, { sender_name: _session.nama, section: _session.section }, saved)]);
+    }).catch(function (e) { toast(e.message, 'err'); btn.disabled = false; btn.textContent = 'Simpan & Siapkan Label'; });
+  };
+  window.submitInbound = function () {
+    if (!isGs()) return;
+    var btn = document.getElementById('btn-in-save');
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    apiEdoc('submitEdocInbound', {
+      recipient_name: document.getElementById('i-rec').value.trim(), sender_name: document.getElementById('i-from').value.trim(),
+      doc_title: document.getElementById('i-title').value.trim(), tracking_no: document.getElementById('i-resi').value.trim(),
+      storage_loc: document.getElementById('i-loc').value.trim()
+    }).then(function () {
+      btn.disabled = false; btn.textContent = 'Simpan Paket Masuk';
+      closeModal('in-modal'); toast('Paket masuk tercatat.', 'ok'); loadDocs(false);
+    }).catch(function (e) { toast(e.message, 'err'); btn.disabled = false; btn.textContent = 'Simpan Paket Masuk'; });
+  };
+  window.doHandover = function (id, defRec) {
+    if (!isGs()) return;
+    var rec = prompt('Nama penerima yang mengambil dokumen:', defRec || '');
+    if (!rec) return;
+    apiEdoc('submitEdocHandover', { id: id, received_by: rec.trim() }).then(function () {
+      toast('Dokumen ditandai sudah diserahkan.', 'ok'); loadDocs(false);
+    }).catch(function (e) { toast(e.message, 'err'); });
+  };
+  window.openStatusModal = function (id) {
+    var doc = _docs.find(function (r) { return String(r.id) === String(id); });
+    if (!doc) return;
+    document.getElementById('st-id').value = doc.id;
+    document.getElementById('st-val').value = doc.status || 'Diterima GS';
+    document.getElementById('st-resi').value = doc.tracking_no || '';
+    document.getElementById('st-ob').value = doc.courier_name || '';
+    document.getElementById('st-note').value = doc.notes || '';
+    document.getElementById('st-modal').classList.add('open');
+  };
+  window.submitStatusUpdate = function () {
+    var btn = document.getElementById('btn-st-save');
+    btn.disabled = true; btn.textContent = 'Menyimpan...';
+    apiEdoc('updateEdocStatus', {
+      id: document.getElementById('st-id').value, status: document.getElementById('st-val').value,
+      tracking_no: document.getElementById('st-resi').value.trim(), courier_name: document.getElementById('st-ob').value.trim(),
+      notes: document.getElementById('st-note').value.trim()
+    }).then(function () {
+      btn.disabled = false; btn.textContent = 'Simpan Status';
+      closeModal('st-modal'); toast('Status & resi diperbarui.', 'ok'); loadDocs(false);
+    }).catch(function (e) { toast(e.message, 'err'); btn.disabled = false; btn.textContent = 'Simpan Status'; });
+  };
+  function makeBarcodeSvg(code) {
+    var str = '*' + String(code || 'GS-EDOC').toUpperCase().replace(/[^A-Z0-9\-]/g, '') + '*';
+    var bars = [], x = 4;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      for (var b = 0; b < 6; b++) {
+        var w = ((c >> b) & 1) ? 2.4 : 1.1;
+        if (b % 2 === 0) bars.push('<rect x="' + x.toFixed(1) + '" y="0" width="' + w.toFixed(1) + '" height="40" fill="#0f172a"/>');
+        x += w + 0.9;
+      }
+      x += 1.4;
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + Math.max(160, Math.ceil(x + 4)) + ' 40" style="width:100%;max-width:250px;height:40px;display:block;margin:4px auto">' + bars.join('') + '</svg>';
+  }
+  function printLabels(list) {
+    if (!list || !list.length) return;
+    var cards = list.map(function (d) {
+      var gsCode = buildGsCode(d);
+      var cour = d.delivery_type === 'OB / Messenger GS' ? 'KURIR INTERNAL (OB GS)' : String(d.courier_type || 'EKSPEDISI').toUpperCase();
+      var addr = esc(d.recipient_address || d.destination_city || '-');
+      var city = esc(d.destination_city || '');
+      return '<div class="sheet"><div class="head"><div><div class="co">PT PRATAMA NUSANTARA SAKTI</div><div class="dp">GENERAL SERVICES · LABEL PENGIRIMAN RESMI</div></div>'
+        + '<div style="text-align:right"><div class="cour">' + esc(cour) + '</div><div class="urg">' + esc(String(d.urgency || 'BIASA').toUpperCase()) + '</div></div></div>'
+        + '<div class="code-box"><div class="cap">KODE GENERAL SERVICE</div><div class="code">' + esc(gsCode) + '</div>' + makeBarcodeSvg(gsCode)
+        + '<div class="resi">' + (d.tracking_no ? ('NO. RESI / AWB: <strong>' + esc(d.tracking_no) + '</strong>') : 'NO. RESI / AWB: ....................................') + '</div></div>'
+        + '<div class="sec"><div class="tag">KEPADA / PENERIMA (TO):</div><div class="to-nm">' + esc(d.recipient_name || '-') + '</div>'
+        + (d.recipient_company ? '<div class="to-co">' + esc(d.recipient_company) + '</div>' : '')
+        + '<div class="to-ad">' + addr + (city && addr.toLowerCase().indexOf(city.toLowerCase()) === -1 ? ', ' + city : '') + '</div>'
+        + '<div class="to-ph">Telp / HP: <strong>' + esc(d.recipient_phone || '-') + '</strong></div></div>'
+        + '<div class="sec"><div class="tag">DARI / PENGIRIM (FROM):</div><div style="font-size:10.5px"><strong>' + esc(d.sender_name || '-') + '</strong> · Bagian ' + esc(d.section || 'General Services') + '</div>'
+        + '<div style="font-size:9.5px;color:#334155;margin-top:2px">PT Pratama Nusantara Sakti (Head Office / RO) — General Services</div></div>'
+        + '<div class="meta"><div><span>ISI / PERIHAL</span><strong>' + esc(d.doc_title || 'Dokumen') + '</strong></div><div><span>JENIS</span><strong>' + esc(d.doc_type || 'Dokumen') + '</strong></div><div><span>TANGGAL</span><strong>' + esc(String(d.created_at || new Date().toISOString()).substring(0, 10)) + '</strong></div></div>'
+        + '<div class="notice">DOKUMEN PENTING PERUSAHAAN — JANGAN DILIPAT / JANGAN BASAH</div>'
+        + '<div class="sign"><div><span>Petugas GS</span><div class="ln"></div></div><div><span>Kurir / Ekspedisi</span><div class="ln"></div></div><div><span>Penerima</span><div class="ln"></div></div></div></div>';
+    }).join('');
+    var win = window.open('', '_blank', 'width=520,height=740');
+    if (!win) { toast('Izinkan pop-up browser untuk mencetak label.', 'err'); return; }
+    win.document.open();
+    win.document.write('<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Label Pengiriman GS</title><style>'
+      + '@page{size:100mm 150mm;margin:4mm}*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#0f172a}'
+      + 'body{background:#f1f5f9;padding:12px}.bar{max-width:100mm;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:12px}'
+      + '.bar button{background:#0f766e;color:#fff;border:none;padding:6px 14px;border-radius:6px;font-weight:600;cursor:pointer}'
+      + '.sheet{width:96mm;min-height:138mm;margin:0 auto 12px;background:#fff;border:2px solid #0f172a;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always}.sheet:last-child{page-break-after:auto}'
+      + '.head{display:flex;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:6px;gap:6px}.co{font-size:11px;font-weight:800}.dp{font-size:8.5px;font-weight:600;color:#334155;margin-top:2px}'
+      + '.cour{font-size:10px;font-weight:800;border:1.5px solid #0f172a;padding:2px 6px;display:inline-block}.urg{font-size:8.5px;font-weight:700;margin-top:2px}'
+      + '.code-box{text-align:center;border-bottom:1.5px dashed #0f172a;padding:6px 0}.cap{font-size:8px;font-weight:700;color:#475569;letter-spacing:.08em}.code{font-family:Courier New,monospace;font-size:15px;font-weight:800;letter-spacing:.05em}'
+      + '.resi{font-size:9.5px;margin-top:3px;padding:2px 6px;border:1px solid #cbd5e1;display:inline-block}'
+      + '.sec{padding:7px 0;border-bottom:1px solid #cbd5e1}.tag{font-size:8.5px;font-weight:700;color:#475569;margin-bottom:3px}'
+      + '.to-nm{font-size:15px;font-weight:800;line-height:1.2}.to-co{font-size:11.5px;font-weight:700;margin-top:2px}.to-ad{font-size:11px;line-height:1.4;margin-top:4px}.to-ph{font-size:10.5px;margin-top:4px}'
+      + '.meta{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;padding:6px 0;border-bottom:1px solid #cbd5e1}.meta span{display:block;font-size:7.5px;font-weight:700;color:#475569}.meta strong{display:block;font-size:9.5px;margin-top:1px}'
+      + '.notice{font-size:8px;font-weight:700;text-align:center;padding:4px;border:1px solid #0f172a;margin:6px 0}'
+      + '.sign{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:4px;text-align:center}.sign span{font-size:8px;color:#475569;display:block;margin-bottom:18px}.ln{border-bottom:1px solid #0f172a}'
+      + '@media print{body{background:#fff;padding:0}.bar{display:none!important}.sheet{margin:0;width:100%;border:1.5px solid #0f172a}}'
+      + '</style></head><body><div class="bar"><span>Label Paket Indonesia (A6 / 100&times;150mm)</span><button onclick="window.print()">Cetak Label</button></div>'
+      + cards + '<' + 'script>setTimeout(function(){window.focus();window.print();},300);<' + '/script></body></html>');
+    win.document.close();
+  }
+  window.printLabelById = function (id) { var doc = _docs.find(function (r) { return String(r.id) === String(id); }); if (doc) printLabels([doc]); };
+  window.printSelected = function () {
+    var ids = []; document.querySelectorAll('.doc-cb:checked').forEach(function (c) { ids.push(String(c.value)); });
+    var sel = _docs.filter(function (r) { return ids.indexOf(String(r.id)) !== -1; });
+    if (sel.length) printLabels(sel);
+  };
+
+  // ── JADWAL & SKOR SEPAK BOLA (LIGA INGGRIS & LIGA INDONESIA LIVE) ──
   function renderBallList() {
     var box = document.getElementById('ball-list');
     if (!box) return;
@@ -1480,10 +2016,16 @@
       return;
     }
     box.innerHTML = list.slice(0, 12).map(function (m) {
+      var scCls = m.state === 'in' ? 'live' : (m.state === 'pre' ? 'pre' : '');
+      var scTxt = m.state === 'pre' ? (m.time + ' WIB') : (m.homeScore + ' - ' + m.awayScore + (m.detail ? ' · ' + m.detail : ''));
       return '<div class="ball-row">'
-        + '<div><span class="ball-lg ' + (m.league === 'idn.1' ? 'idn' : '') + '">' + esc(m.leagueName) + '</span> '
-        + '<strong style="color:var(--ink);margin-left:6px">' + esc(m.name) + '</strong></div>'
-        + '<div style="color:var(--muted);white-space:nowrap">' + esc(fmtDateId(m.ymd) + ' · ' + m.time + ' WIB') + '</div>'
+        + '<span class="ball-lg ' + (m.league === 'idn.1' ? 'idn' : '') + '">' + esc(m.leagueName) + '</span>'
+        + '<div class="ball-teams">'
+        + '<span class="ball-team">' + (m.homeLogo ? '<img class="ball-logo" src="' + esc(m.homeLogo) + '" alt="">' : '') + '<span>' + esc(m.homeName) + '</span></span>'
+        + '<span class="ball-score ' + scCls + '">' + esc(scTxt) + '</span>'
+        + '<span class="ball-team"><span>' + esc(m.awayName) + '</span>' + (m.awayLogo ? '<img class="ball-logo" src="' + esc(m.awayLogo) + '" alt="">' : '') + '</span>'
+        + '</div>'
+        + '<div style="color:var(--muted);font-size:11.5px;white-space:nowrap">' + esc(fmtDateId(m.ymd)) + '</div>'
         + '</div>';
     }).join('');
   }
@@ -1501,7 +2043,19 @@
             var wib = new Date(dt.getTime() + 7 * 3600000);
             var ymd = wib.getUTCFullYear() + '-' + String(wib.getUTCMonth() + 1).padStart(2, '0') + '-' + String(wib.getUTCDate()).padStart(2, '0');
             var tm = String(wib.getUTCHours()).padStart(2, '0') + ':' + String(wib.getUTCMinutes()).padStart(2, '0');
-            return { league: lg.id, leagueName: lg.name, name: ev.name || ev.shortName || '-', short: ev.shortName || 'Match', ymd: ymd, time: tm };
+            var comp = (ev.competitions && ev.competitions[0]) || {};
+            var cs = comp.competitors || [];
+            var home = cs.find(function (c) { return c.homeAway === 'home'; }) || cs[0] || {};
+            var away = cs.find(function (c) { return c.homeAway === 'away'; }) || cs[1] || {};
+            var st = (comp.status && comp.status.type) || {};
+            return {
+              league: lg.id, leagueName: lg.name, short: ev.shortName || 'Match', ymd: ymd, time: tm,
+              state: st.state || 'pre', detail: st.shortDetail || '',
+              homeName: (home.team && (home.team.shortDisplayName || home.team.name)) || 'Home',
+              homeLogo: (home.team && home.team.logo) || '', homeScore: home.score || '0',
+              awayName: (away.team && (away.team.shortDisplayName || away.team.name)) || 'Away',
+              awayLogo: (away.team && away.team.logo) || '', awayScore: away.score || '0'
+            };
           });
         }).catch(function () { return []; });
     })).then(function (res) {
