@@ -17,16 +17,20 @@
     --muted: #64748b;
     --border: #e2e8f0;
     --border-soft: #f1f5f9;
-    --brand: #0f766e;
-    --brand-hover: #115e59;
-    --brand-soft: #f0fdfa;
-    --brand-bd: #99f6e4;
-    --room-b: #0369a1;
-    --room-b-bg: #f0f9ff;
-    --room-k: #b45309;
-    --room-k-bg: #fffbeb;
-    --room-v: #6d28d9;
-    --room-v-bg: #f5f3ff;
+    --brand: #2563eb;
+    --brand-hover: #1d4ed8;
+    --brand-soft: #eff6ff;
+    --brand-bd: #bfdbfe;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --room-b: #1d4ed8;
+    --room-b-bg: #eff6ff;
+    --room-k: #0284c7;
+    --room-k-bg: #f0f9ff;
+    --room-v: #4f46e5;
+    --room-v-bg: #eef2ff;
     --red: #dc2626;
     --red-bg: #fef2f2;
     --red-bd: #fecaca;
@@ -77,7 +81,7 @@
   .sky-bird { position: absolute; top: 13%; left: 0; color: rgba(255,255,255,0.82); animation: birdFly1 22s linear infinite; }
   .sky-bird.b2 { top: 20%; animation: birdFly2 29s linear infinite 4s; }
   .sky-cloud { position: absolute; top: 6%; left: 10%; width: 320px; height: 90px; border-radius: 999px; background: radial-gradient(ellipse at center, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); animation: cloudDrift 26s ease-in-out infinite alternate; }
-  .login-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(15,23,42,0.74) 0%, rgba(15,23,42,0.44) 52%, rgba(15,118,110,0.28) 100%); }
+  .login-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(15,23,42,0.74) 0%, rgba(15,23,42,0.44) 52%, rgba(37,99,235,0.28) 100%); }
   .login-visual { position: relative; z-index: 2; padding: 48px 52px; color: #ffffff; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
   .login-caption { max-width: 480px; }
   .login-caption .cap-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #99f6e4; margin-bottom: 10px; }
@@ -130,7 +134,7 @@
   .kpi-card::before { content: ''; position: absolute; top: 0; left: -120%; width: 65%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent); transform: skewX(-18deg); transition: left 0.65s ease; pointer-events: none; }
   .kpi-card:hover::before { left: 150%; }
   .kpi-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.24s ease; }
-  .kpi-card:hover { border-color: rgba(15,118,110,0.3); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.07); }
+  .kpi-card:hover { border-color: rgba(37,99,235,0.34); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(37,99,235,0.08); }
   .kpi-card:hover::after { transform: scaleX(1); }
   .kpi-card.clickable { cursor: pointer; }
   .kpi-card.clickable:hover { border-color: var(--brand); transform: translateY(-3px) scale(1.008); }
@@ -161,13 +165,13 @@
   .alert-err.show { display: block; }
   .login-hint { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  /* ── APP SHELL (GLASS BENTO GRID ARCHITECTURE + AMBIENT MOTION) ── */
-  #app-view { position: relative; display: none; height: 100vh; overflow: hidden; background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 48%, #ecfeff 100%); }
-  #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-app.jpg') center/cover no-repeat; opacity: 0.28; pointer-events: none; z-index: 0; animation: pnsMotion 34s ease-in-out infinite alternate; }
+  /* ── APP SHELL (ZOOM / TEAMS CLEAN BLUE GLASS BENTO) ── */
+  #app-view { position: relative; display: none; height: 100vh; overflow: hidden; background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 48%, #eef2ff 100%); }
+  #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-app.jpg') center/cover no-repeat; opacity: 0.24; pointer-events: none; z-index: 0; animation: pnsMotion 34s ease-in-out infinite alternate; }
   .app-ambient { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .amb-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.38; will-change: transform; }
-  .amb-orb.o1 { width: 420px; height: 420px; top: -110px; right: 8%; background: radial-gradient(circle, rgba(16,185,129,0.45), transparent 70%); animation: orbFloat1 18s ease-in-out infinite alternate; }
-  .amb-orb.o2 { width: 380px; height: 380px; bottom: -100px; left: 22%; background: radial-gradient(circle, rgba(14,165,233,0.35), transparent 70%); animation: orbFloat2 22s ease-in-out infinite alternate; }
+  .amb-orb { position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.36; will-change: transform; }
+  .amb-orb.o1 { width: 440px; height: 440px; top: -120px; right: 8%; background: radial-gradient(circle, rgba(37,99,235,0.38), transparent 70%); animation: orbFloat1 18s ease-in-out infinite alternate; }
+  .amb-orb.o2 { width: 400px; height: 400px; bottom: -110px; left: 22%; background: radial-gradient(circle, rgba(99,102,241,0.3), transparent 70%); animation: orbFloat2 22s ease-in-out infinite alternate; }
   body.logged-in #app-view { display: flex; }
 
   .sidebar { position: relative; z-index: 2; width: 236px; flex-shrink: 0; background: rgba(255,255,255,0.68); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border-right: 1px solid rgba(255,255,255,0.75); display: flex; flex-direction: column; height: 100vh; }
@@ -179,7 +183,7 @@
   .nav-lbl:first-child { padding-top: 2px; }
   .nav-btn { width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 10px; margin-bottom: 3px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--body); font-size: 13.5px; font-weight: 400; cursor: pointer; text-decoration: none; text-align: left; transition: background 0.14s, border-color 0.14s, color 0.14s; }
   .nav-btn:hover { background: rgba(255,255,255,0.78); color: var(--ink); border-color: rgba(226,232,240,0.7); }
-  .nav-btn.active { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-bd); font-weight: 500; }
+  .nav-btn.active { background: var(--brand); color: #ffffff; border-color: var(--brand); font-weight: 500; box-shadow: 0 4px 12px rgba(37,99,235,0.24); }
   .nav-btn svg { flex-shrink: 0; opacity: 0.85; }
   .nav-btn.active svg { opacity: 1; }
   .nav-sep { height: 1px; background: rgba(226,232,240,0.7); margin: 10px 6px; }
@@ -224,18 +228,18 @@
   .cal-day:hover:not(.is-empty) { background: rgba(255,255,255,0.86); }
   .cal-day.is-empty { background: rgba(248,250,252,0.42); cursor: default; }
   .cal-day.is-wkd { background: rgba(248,250,252,0.52); }
-  .cal-day.is-sel { background: rgba(240,253,250,0.88); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  .cal-day.is-sel { background: rgba(239,246,255,0.92); box-shadow: inset 0 0 0 1.5px var(--brand); }
   .day-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12.5px; font-weight: 500; color: var(--ink); }
   .cal-day.is-wkd .day-num { color: var(--muted); }
   .cal-day.is-holiday .day-num { color: var(--red); font-weight: 600; }
   .cal-day.is-today .day-num { background: var(--brand); color: #ffffff; font-weight: 600; }
   .cal-day.is-today.is-holiday .day-num { background: var(--red); color: #ffffff; }
   .chip-hol { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-bd); font-weight: 500; }
-  .chip-ball { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-weight: 500; }
+  .chip-ball { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-weight: 500; }
   .chip-ball.is-live { background: #fef2f2; color: var(--red); border-color: #fecaca; animation: liveBeat 1.8s infinite; }
   .hol-banner { margin: 10px 12px 0; padding: 8px 11px; border-radius: 7px; background: var(--red-bg); border: 1px solid var(--red-bd); color: var(--red); font-size: 12px; font-weight: 500; display: none; align-items: center; gap: 7px; }
   .hol-banner.show { display: flex; }
-  .day-ball-strip { margin: 8px 12px 0; padding: 7px 10px; border-radius: 8px; background: rgba(236,253,245,0.75); border: 1px solid #a7f3d0; display: none; flex-direction: column; gap: 5px; }
+  .day-ball-strip { margin: 8px 12px 0; padding: 7px 10px; border-radius: 8px; background: rgba(239,246,255,0.82); border: 1px solid #bfdbfe; display: none; flex-direction: column; gap: 5px; }
   .day-ball-strip.show { display: flex; }
   .day-ball-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink); }
   .day-ball-teams { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; min-width: 0; }
@@ -262,7 +266,7 @@
   .koi-head { padding: 11px 14px; border-bottom: 1px solid rgba(226,232,240,0.8); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .koi-head h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
   .koi-hint { font-size: 11px; color: var(--brand); font-weight: 500; background: var(--brand-soft); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--brand-bd); }
-  .koi-pond-wrap { position: relative; flex: 1; min-height: 230px; background: radial-gradient(circle at 30% 25%, #e0f2fe 0%, #ccfbf1 48%, #a7f3d0 100%); cursor: pointer; overflow: hidden; user-select: none; }
+  .koi-pond-wrap { position: relative; flex: 1; min-height: 230px; background: radial-gradient(circle at 30% 25%, #eff6ff 0%, #bae6fd 52%, #7dd3fc 100%); cursor: pointer; overflow: hidden; user-select: none; }
   .koi-svg { width: 100%; height: 100%; min-height: 230px; display: block; }
   .koi-ripple { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 1.8; pointer-events: none; }
 
@@ -308,9 +312,9 @@
   .slot-free:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
   .slot-busy { border: 1px solid rgba(226,232,240,0.8); border-left: 4px solid var(--brand); border-radius: 10px; padding: 8px 10px; background: #fcfdfd; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-width: 0; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: transform 0.16s, box-shadow 0.16s; }
   .slot-busy:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,23,42,0.08); }
-  .slot-busy.b-besar { border-left-color: var(--room-b); background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe; }
-  .slot-busy.b-kecil { border-left-color: var(--room-k); background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
-  .slot-busy.b-virtual { border-left-color: var(--room-v); background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%); border-color: #ddd6fe; }
+  .slot-busy.b-besar { border-left-color: #2563eb; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe; }
+  .slot-busy.b-kecil { border-left-color: #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bae6fd; }
+  .slot-busy.b-virtual { border-left-color: #4f46e5; background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
   .sb-time { font-size: 10.5px; font-weight: 600; color: var(--body); opacity: 0.85; font-variant-numeric: tabular-nums; }
   .sb-title { font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sb-meta { font-size: 11px; color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -691,9 +695,9 @@
               <svg class="koi-svg" id="koi-svg" viewBox="0 0 420 240" preserveAspectRatio="xMidYMid slice" aria-label="Kolam ikan koi interaktif">
                 <defs>
                   <radialGradient id="pondWater" cx="35%" cy="30%" r="75%">
-                    <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
-                    <stop offset="55%" stop-color="#99f6e4" stop-opacity="0.72"/>
-                    <stop offset="100%" stop-color="#5eead4" stop-opacity="0.65"/>
+                    <stop offset="0%" stop-color="#eff6ff" stop-opacity="0.96"/>
+                    <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.78"/>
+                    <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.72"/>
                   </radialGradient>
                 </defs>
                 <rect width="420" height="240" fill="url(#pondWater)"/>
