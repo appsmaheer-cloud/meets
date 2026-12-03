@@ -38,13 +38,41 @@
   button, input, select, textarea { font-family: inherit; font-size: inherit; }
   button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-  /* ── LOGIN VIDEO + FROSTED GLASS ENTERPRISE ── */
+  /* ── LOGIN PHOTO + ANIMATED BIRDS + FROSTED GLASS ENTERPRISE ── */
+  @keyframes pnsMotion {
+    0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+    50%  { transform: scale(1.06) translate3d(-1.2%, -0.6%, 0); }
+    100% { transform: scale(1.02) translate3d(0.8%, -0.3%, 0); }
+  }
+  @keyframes birdFly1 {
+    0%   { transform: translate3d(-8vw, 18px, 0) scale(0.9); opacity: 0; }
+    10%  { opacity: 0.85; }
+    50%  { transform: translate3d(26vw, -12px, 0) scale(1.05); opacity: 0.9; }
+    90%  { opacity: 0.8; }
+    100% { transform: translate3d(62vw, 8px, 0) scale(0.85); opacity: 0; }
+  }
+  @keyframes birdFly2 {
+    0%   { transform: translate3d(-12vw, 42px, 0) scale(0.75); opacity: 0; }
+    15%  { opacity: 0.7; }
+    55%  { transform: translate3d(22vw, 14px, 0) scale(0.9); opacity: 0.75; }
+    90%  { opacity: 0.65; }
+    100% { transform: translate3d(56vw, 28px, 0) scale(0.7); opacity: 0; }
+  }
+  @keyframes cloudDrift {
+    0%   { transform: translate3d(-6%, 0, 0); }
+    100% { transform: translate3d(8%, 0, 0); }
+  }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-  #login-view { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; overflow: hidden; background: #0f172a url('bg-1.jpg') center/cover no-repeat; }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+  #login-view { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; overflow: hidden; background: #0f172a; }
   body.logged-in #login-view { display: none; }
-  .login-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-  .login-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.56) 52%, rgba(15,118,110,0.42) 100%); }
+  .login-photo { position: absolute; inset: -4%; width: 108%; height: 108%; background: url('bg-1.jpg') center/cover no-repeat; animation: pnsMotion 30s ease-in-out infinite alternate; will-change: transform; z-index: 0; }
+  .login-sky-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .sky-bird { position: absolute; top: 13%; left: 0; color: rgba(255,255,255,0.82); animation: birdFly1 22s linear infinite; }
+  .sky-bird.b2 { top: 20%; animation: birdFly2 29s linear infinite 4s; }
+  .sky-cloud { position: absolute; top: 6%; left: 10%; width: 320px; height: 90px; border-radius: 999px; background: radial-gradient(ellipse at center, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); animation: cloudDrift 26s ease-in-out infinite alternate; }
+  .login-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(15,23,42,0.74) 0%, rgba(15,23,42,0.44) 52%, rgba(15,118,110,0.28) 100%); }
   .login-visual { position: relative; z-index: 2; padding: 48px 52px; color: #ffffff; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
   .login-caption { max-width: 480px; }
   .login-caption .cap-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #99f6e4; margin-bottom: 10px; }
@@ -89,11 +117,25 @@
   .btn:active:not(:disabled) { transform: translateY(1px); }
   .clock-pill { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--body); font-variant-numeric: tabular-nums; }
   .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; transition: border-color 0.15s, transform 0.15s; text-align: left; }
+  .kpi-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s; text-align: left; animation: cardIn 0.25s ease-out both; overflow: hidden; }
+  .kpi-card:nth-child(2) { animation-delay: 0.04s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.08s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.12s; }
+  .kpi-card::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform 0.22s ease; }
+  .kpi-card:hover { border-color: #cbd5e1; box-shadow: 0 6px 18px rgba(15,23,42,0.05); }
   .kpi-card.clickable { cursor: pointer; }
-  .kpi-card.clickable:hover { border-color: var(--brand); transform: translateY(-1px); }
-  .kpi-k { font-size: 12px; color: var(--muted); font-weight: 500; display: flex; align-items: center; justify-content: space-between; }
-  .kpi-v { font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kpi-card.clickable:hover { border-color: var(--brand); transform: translateY(-2px); }
+  .kpi-card.clickable:hover::after { transform: scaleX(1); }
+  .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .kpi-k { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .kpi-ico { width: 32px; height: 32px; border-radius: 8px; background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-bd); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .kpi-ico.b { background: var(--room-b-bg); color: var(--room-b); border-color: #bae6fd; }
+  .kpi-ico.k { background: var(--room-k-bg); color: var(--room-k); border-color: #fde68a; }
+  .kpi-ico.v { background: var(--room-v-bg); color: var(--room-v); border-color: #ddd6fe; }
+  .kpi-v { font-size: 24px; font-weight: 600; color: var(--ink); margin-top: 6px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .kpi-bar { height: 4px; border-radius: 999px; background: var(--border-soft); margin-top: 8px; overflow: hidden; }
+  .kpi-bar-fill { height: 100%; border-radius: 999px; background: var(--brand); transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); width: 0%; }
   .btn-primary { background: var(--brand); color: #ffffff; border-color: var(--brand); }
   .btn-primary:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
   .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -279,11 +321,14 @@
 </head>
 <body>
 
-<!-- ════════════════════ 1. VIDEO + FROSTED GLASS LOGIN ════════════════════ -->
+<!-- ════════════════════ 1. PHOTO MOTION + ANIMATED BIRDS + FROSTED GLASS LOGIN ════════════════════ -->
 <main id="login-view">
-  <video class="login-video" autoplay muted loop playsinline poster="bg-1.jpg" aria-hidden="true">
-    <source src="video-pns.mp4" type="video/mp4">
-  </video>
+  <div class="login-photo" aria-hidden="true"></div>
+  <div class="login-sky-fx" aria-hidden="true">
+    <div class="sky-cloud"></div>
+    <svg class="sky-bird" width="38" height="18" viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 12c4-5 9-5 12 0 3-5 8-5 12 0"/><path d="M19 6c2-3 5-3 7 0 2-3 5-3 7 0" opacity="0.7"/></svg>
+    <svg class="sky-bird b2" width="28" height="14" viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 12c4-5 9-5 12 0 3-5 8-5 12 0"/></svg>
+  </div>
   <div class="login-scrim" aria-hidden="true"></div>
 
   <section class="login-visual" aria-hidden="true">
@@ -443,20 +488,44 @@
       <section class="view-sec active" id="view-calendar">
         <div class="kpi-strip">
           <div class="kpi-card">
-            <div class="kpi-k"><span>Booking Bulan Ini</span></div>
-            <div class="kpi-v" id="kpi-month">0</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-k">Booking Bulan Ini</div>
+                <div class="kpi-v" id="kpi-month">0</div>
+              </div>
+              <div class="kpi-ico b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            </div>
+            <div class="kpi-sub">Total jadwal aktif bulan terpilih</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-k"><span>Jadwal Hari Ini</span></div>
-            <div class="kpi-v" id="kpi-today">0</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-k">Jadwal Hari Ini</div>
+                <div class="kpi-v" id="kpi-today">0</div>
+              </div>
+              <div class="kpi-ico k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            </div>
+            <div class="kpi-sub">Pertemuan terjadwal hari ini</div>
           </div>
           <button type="button" class="kpi-card clickable" onclick="openBookingModal(_selDate)">
-            <div class="kpi-k"><span>Slot Kosong (<span id="kpi-room-lbl">Besar</span>)</span></div>
-            <div class="kpi-v" id="kpi-free">-</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-k">Slot Kosong (<span id="kpi-room-lbl">3 Ruang</span>)</div>
+                <div class="kpi-v" id="kpi-free">-</div>
+              </div>
+              <div class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+            </div>
+            <div class="kpi-bar"><div class="kpi-bar-fill" id="kpi-free-bar"></div></div>
           </button>
           <button type="button" class="kpi-card clickable" onclick="switchView('mine')">
-            <div class="kpi-k"><span>Jadwal Saya</span></div>
-            <div class="kpi-v" id="kpi-mine">0</div>
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-k">Jadwal Saya</div>
+                <div class="kpi-v" id="kpi-mine">0</div>
+              </div>
+              <div class="kpi-ico v"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            </div>
+            <div class="kpi-sub">Klik untuk Ubah / Reschedule</div>
           </button>
         </div>
 
@@ -1012,32 +1081,50 @@
     updateKpis();
   };
 
+  function animNum(el, target) {
+    if (!el) return;
+    var to = parseInt(target, 10) || 0;
+    var from = parseInt(el.textContent, 10);
+    if (isNaN(from) || from === to) { el.textContent = to; return; }
+    var start = performance.now(), dur = 360;
+    function step(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * eased);
+      if (p < 1) requestAnimationFrame(step); else el.textContent = to;
+    }
+    requestAnimationFrame(step);
+  }
+
   function updateKpis() {
     var todayStr = toYmd(new Date());
     var prefix = _curY + '-' + String(_curM + 1).padStart(2, '0') + '-';
     var monthCnt = 0, todayCnt = 0, mineCnt = 0;
     var myName = _session ? String(_session.nama || '').toLowerCase() : '';
-    var busyHours = {};
+    var busyMap = { besar: {}, kecil: {}, virtual: {} };
     _bookings.forEach(function (b) {
       if (String(b.status || '').toLowerCase() === 'cancelled') return;
       var ds = String(b.startDate || '').substring(0, 10);
       if (ds.indexOf(prefix) === 0) monthCnt++;
       if (ds === todayStr) todayCnt++;
       if (myName && String(b.person || '').toLowerCase().indexOf(myName) !== -1) mineCnt++;
-      if (ds === _selDate && roomTypeKey(b.room) === roomTypeKey(_dayRoom)) {
+      if (ds === _selDate) {
+        var rk = roomTypeKey(b.room);
         var s = parseInt(String(b.start || '').substring(11, 13), 10);
         var e = parseInt(String(b.end || '').substring(11, 13), 10);
         if (isNaN(e) || e <= s) e = s + 1;
-        for (var h = s; h < e; h++) busyHours[h] = true;
+        for (var h = s; h < e; h++) busyMap[rk][h] = true;
       }
     });
-    var freeCnt = 0;
-    for (var h2 = 8; h2 <= 17; h2++) if (!busyHours[h2]) freeCnt++;
-    var mEl = document.getElementById('kpi-month'); if (mEl) mEl.textContent = monthCnt;
-    var tEl = document.getElementById('kpi-today'); if (tEl) tEl.textContent = todayCnt;
-    var fEl = document.getElementById('kpi-free'); if (fEl) fEl.textContent = freeCnt + ' / 10';
-    var rEl = document.getElementById('kpi-room-lbl'); if (rEl) rEl.textContent = /kecil/i.test(_dayRoom) ? 'Kecil' : (/virtual|zoom/i.test(_dayRoom) ? 'Zoom' : 'Besar');
-    var miEl = document.getElementById('kpi-mine'); if (miEl) miEl.textContent = mineCnt;
+    var freeTotal = 0;
+    ['besar', 'kecil', 'virtual'].forEach(function (rk) {
+      for (var h2 = 8; h2 <= 17; h2++) if (!busyMap[rk][h2]) freeTotal++;
+    });
+    animNum(document.getElementById('kpi-month'), monthCnt);
+    animNum(document.getElementById('kpi-today'), todayCnt);
+    var fEl = document.getElementById('kpi-free'); if (fEl) fEl.textContent = freeTotal + ' / 30';
+    var bar = document.getElementById('kpi-free-bar'); if (bar) bar.style.width = Math.round((freeTotal / 30) * 100) + '%';
+    animNum(document.getElementById('kpi-mine'), mineCnt);
   }
 
   function renderCalendar() {
@@ -1135,12 +1222,13 @@
           return h >= s && h < e;
         });
         if (hit) {
-          var canEdit = _session && (_session.isAdmin || hit.isMine || String(hit.person || '').toLowerCase() === String(_session.nama || '').toLowerCase());
+          var myN = _session ? String(_session.nama || '').toLowerCase() : '';
+          var canEdit = _session && (_session.isAdmin || hit.isMine || Number(hit.user_id) === Number(_session.id) || (myN && String(hit.person || '').toLowerCase().indexOf(myN) !== -1));
           var spanTime = String(hit.start || '').substring(11, 16) + '–' + String(hit.end || '').substring(11, 16);
           html += '<div class="slot-busy b-' + rm.key + '" title="' + esc((hit.tujuan || '') + ' · ' + (hit.person || '') + ' (' + spanTime + ')') + '">'
             + '<div class="sb-title">' + esc(hit.tujuan || hit.person || 'Terisi') + '</div>'
             + '<div class="sb-meta">' + esc((hit.person || '-').split(' ')[0]) + ' · ' + esc(spanTime) + '</div>'
-            + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn del" style="padding:2px 6px;font-size:10.5px" onclick="cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
+            + (canEdit ? '<div class="sb-act"><button type="button" class="mini-btn" style="padding:2px 6px;font-size:10.5px" onclick="openRescheduleModal(\'' + esc(hit.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" style="padding:2px 6px;font-size:10.5px" onclick="cancelBk(\'' + esc(hit.reqNum) + '\',\'' + esc(hit.id) + '\')">Batal</button></div>' : '')
             + '</div>';
         } else {
           html += '<button type="button" class="slot-free" onclick="openBookingModal(\'' + _selDate + '\',\'' + hh + '\',\'' + nextHh + '\',\'' + rm.name + '\')">+ Pesan</button>';
@@ -1172,7 +1260,7 @@
         + '<td>' + esc(b.room) + '</td>'
         + '<td>' + esc(b.tujuan || '-') + '</td>'
         + '<td><span class="pill ' + (isC ? 'pill-cancel' : 'pill-ok') + '">' + esc(b.status || 'Confirmed') + '</span></td>'
-        + '<td style="text-align:right">' + (isC ? '-' : '<button type="button" class="mini-btn del" onclick="cancelBk(\'' + esc(b.reqNum) + '\',\'' + esc(b.id) + '\')">Batalkan</button>') + '</td>'
+        + '<td style="text-align:right;white-space:nowrap">' + (isC ? '-' : '<button type="button" class="mini-btn" style="margin-right:6px" onclick="openRescheduleModal(\'' + esc(b.reqNum) + '\')">Ubah</button><button type="button" class="mini-btn del" onclick="cancelBk(\'' + esc(b.reqNum) + '\',\'' + esc(b.id) + '\')">Batalkan</button>') + '</td>'
         + '</tr>';
     }).join('');
   }
@@ -1190,6 +1278,7 @@
   };
   window.openBookingModal = function (ymd, startH, endH, room) {
     document.getElementById('bk-err').classList.remove('show');
+    document.getElementById('bk-modal-title').textContent = 'Booking Ruang Meeting';
     document.getElementById('bk-reqno').value = '';
     var rPick = room || _dayRoom || 'Ruang Meeting Besar';
     if (/virtual|zoom/i.test(rPick)) rPick = 'Ruang Meeting Virtual';
@@ -1199,13 +1288,37 @@
     document.getElementById('bk-end').value = endH || '10:00';
     document.getElementById('bk-tujuan').value = '';
     document.getElementById('bk-zoom').checked = false;
+    document.getElementById('btn-bk-save').textContent = 'Simpan Booking';
     updateDateHuman();
     document.getElementById('bk-modal').classList.add('open');
     document.getElementById('bk-tujuan').focus();
   };
+  window.openRescheduleModal = function (reqNo) {
+    var b = _bookings.find(function (x) { return String(x.reqNum) === String(reqNo); });
+    if (!b) return;
+    document.getElementById('bk-err').classList.remove('show');
+    document.getElementById('bk-modal-title').textContent = 'Reschedule / Ubah Jadwal';
+    document.getElementById('bk-reqno').value = b.reqNum;
+    var rPick = b.room || 'Ruang Meeting Besar';
+    if (/virtual|zoom/i.test(rPick)) rPick = 'Ruang Meeting Virtual';
+    else if (/kecil/i.test(rPick)) rPick = 'Ruang Meeting Kecil';
+    else rPick = 'Ruang Meeting Besar';
+    document.getElementById('bk-room').value = rPick;
+    document.getElementById('bk-date').value = String(b.startDate || b.start || '').substring(0, 10);
+    var sh = String(b.start || '').substring(11, 13) + ':00';
+    var eh = String(b.end || '').substring(11, 13) + ':00';
+    document.getElementById('bk-start').value = document.querySelector('#bk-start option[value="' + sh + '"]') ? sh : '09:00';
+    document.getElementById('bk-end').value = document.querySelector('#bk-end option[value="' + eh + '"]') ? eh : '10:00';
+    document.getElementById('bk-tujuan').value = b.tujuan || '';
+    document.getElementById('bk-zoom').checked = !!(b.pakai_zoom || /virtual|zoom/i.test(b.room || ''));
+    document.getElementById('btn-bk-save').textContent = 'Simpan Perubahan';
+    updateDateHuman();
+    document.getElementById('bk-modal').classList.add('open');
+  };
   window.closeModal = function (id) { document.getElementById(id).classList.remove('open'); };
 
   window.submitBooking = function () {
+    var reqNo = document.getElementById('bk-reqno').value.trim();
     var room = document.getElementById('bk-room').value;
     var dt = document.getElementById('bk-date').value;
     var sh = document.getElementById('bk-start').value;
@@ -1217,29 +1330,27 @@
     err.classList.remove('show');
     if (!dt || !tujuan) { err.textContent = 'Tanggal dan tujuan meeting wajib diisi.'; err.classList.add('show'); return; }
     if (eh <= sh) { err.textContent = 'Jam selesai harus lebih besar dari jam mulai.'; err.classList.add('show'); return; }
+    var isEdit = reqNo !== '';
     btn.disabled = true; btn.textContent = 'Menyimpan...';
-    api('submitBooking', {
-      room: room,
-      startDate: dt + ' ' + sh + ':00',
-      endDate: dt + ' ' + eh + ':00',
+    api(isEdit ? 'rescheduleBooking' : 'submitBooking', {
+      request_no: reqNo,
+      room_name: room,
+      date: dt,
+      start_time: sh,
+      end_time: eh,
       tujuan: tujuan,
-      pakai_zoom: zoom ? 1 : 0,
-      person: _session.nama,
-      userName: _session.nama,
-      userId: _session.id,
-      email: _session.email,
-      section: _session.section
+      pakai_zoom: zoom ? 1 : 0
     }).then(function () {
-      btn.disabled = false; btn.textContent = 'Simpan Booking';
+      btn.disabled = false; btn.textContent = isEdit ? 'Simpan Perubahan' : 'Simpan Booking';
       closeModal('bk-modal');
       _selDate = dt;
       _dayRoom = room;
-      toast('Booking ruang meeting berhasil disimpan.', 'ok');
+      toast(isEdit ? 'Jadwal meeting berhasil diubah.' : 'Booking ruang meeting berhasil disimpan.', 'ok');
       loadBookings(false);
     }).catch(function (e) {
       err.textContent = e.message || 'Gagal menyimpan booking.';
       err.classList.add('show');
-      btn.disabled = false; btn.textContent = 'Simpan Booking';
+      btn.disabled = false; btn.textContent = isEdit ? 'Simpan Perubahan' : 'Simpan Booking';
     });
   };
 

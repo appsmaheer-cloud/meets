@@ -36,12 +36,20 @@
   button, input, select, textarea { font-family: inherit; font-size: inherit; }
   button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
+  @keyframes pnsMotion { 0% { transform: scale(1.0) translate3d(0,0,0); } 50% { transform: scale(1.06) translate3d(-1.2%,-0.6%,0); } 100% { transform: scale(1.02) translate3d(0.8%,-0.3%,0); } }
+  @keyframes birdFly1 { 0% { transform: translate3d(-8vw,18px,0) scale(0.9); opacity:0; } 10% { opacity:0.85; } 90% { opacity:0.8; } 100% { transform: translate3d(62vw,8px,0) scale(0.85); opacity:0; } }
+  @keyframes birdFly2 { 0% { transform: translate3d(-12vw,42px,0) scale(0.75); opacity:0; } 15% { opacity:0.7; } 90% { opacity:0.65; } 100% { transform: translate3d(56vw,28px,0) scale(0.7); opacity:0; } }
+  @keyframes cloudDrift { 0% { transform: translate3d(-6%,0,0); } 100% { transform: translate3d(8%,0,0); } }
   @keyframes modalIn { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-  #login-view { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; overflow: hidden; background: #0f172a url('bg-1.jpg') center/cover no-repeat; }
+  #login-view { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; overflow: hidden; background: #0f172a; }
   body.logged-in #login-view { display: none; }
-  .login-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
-  .login-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.56) 52%, rgba(15,118,110,0.42) 100%); }
+  .login-photo { position: absolute; inset: -4%; width: 108%; height: 108%; background: url('bg-1.jpg') center/cover no-repeat; animation: pnsMotion 30s ease-in-out infinite alternate; will-change: transform; z-index: 0; }
+  .login-sky-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .sky-bird { position: absolute; top: 13%; left: 0; color: rgba(255,255,255,0.82); animation: birdFly1 22s linear infinite; }
+  .sky-bird.b2 { top: 20%; animation: birdFly2 29s linear infinite 4s; }
+  .sky-cloud { position: absolute; top: 6%; left: 10%; width: 320px; height: 90px; border-radius: 999px; background: radial-gradient(ellipse at center, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 72%); animation: cloudDrift 26s ease-in-out infinite alternate; }
+  .login-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(15,23,42,0.74) 0%, rgba(15,23,42,0.44) 52%, rgba(15,118,110,0.28) 100%); }
   .login-visual { position: relative; z-index: 2; padding: 48px 52px; color: #ffffff; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
   .login-caption { max-width: 480px; }
   .login-caption .cap-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #99f6e4; margin-bottom: 10px; }
@@ -196,9 +204,12 @@
 
 <!-- ════════════════════ LOGIN ════════════════════ -->
 <main id="login-view">
-  <video class="login-video" autoplay muted loop playsinline poster="bg-1.jpg" aria-hidden="true">
-    <source src="video-pns.mp4" type="video/mp4">
-  </video>
+  <div class="login-photo" aria-hidden="true"></div>
+  <div class="login-sky-fx" aria-hidden="true">
+    <div class="sky-cloud"></div>
+    <svg class="sky-bird" width="38" height="18" viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 12c4-5 9-5 12 0 3-5 8-5 12 0"/><path d="M19 6c2-3 5-3 7 0 2-3 5-3 7 0" opacity="0.7"/></svg>
+    <svg class="sky-bird b2" width="28" height="14" viewBox="0 0 38 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 12c4-5 9-5 12 0 3-5 8-5 12 0"/></svg>
+  </div>
   <div class="login-scrim" aria-hidden="true"></div>
   <section class="login-visual" aria-hidden="true">
     <div class="login-caption">
