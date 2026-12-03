@@ -166,7 +166,7 @@
   .login-hint { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
   /* ── APP SHELL (ZOOM / TEAMS CLEAN BLUE GLASS BENTO) ── */
-  #app-view { position: relative; display: none; height: 100vh; overflow: hidden; background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 48%, #eef2ff 100%); }
+  #app-view { position: relative; display: none; height: 100vh; height: 100dvh; overflow: hidden; background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 48%, #eef2ff 100%); }
   #app-view::before { content: ''; position: absolute; inset: 0; background: url('bg-app.jpg') center/cover no-repeat; opacity: 0.24; pointer-events: none; z-index: 0; animation: pnsMotion 34s ease-in-out infinite alternate; }
   .app-ambient { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .amb-orb { position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.36; will-change: transform; }
@@ -174,7 +174,7 @@
   .amb-orb.o2 { width: 400px; height: 400px; bottom: -110px; left: 22%; background: radial-gradient(circle, rgba(99,102,241,0.3), transparent 70%); animation: orbFloat2 22s ease-in-out infinite alternate; }
   body.logged-in #app-view { display: flex; }
 
-  .sidebar { position: relative; z-index: 2; width: 236px; flex-shrink: 0; background: rgba(255,255,255,0.68); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border-right: 1px solid rgba(255,255,255,0.75); display: flex; flex-direction: column; height: 100vh; }
+  .sidebar { position: relative; z-index: 2; width: 236px; flex-shrink: 0; background: rgba(255,255,255,0.68); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border-right: 1px solid rgba(255,255,255,0.75); display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
   .side-head { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(226,232,240,0.65); }
   .side-head > div { min-width: 0; }
   .side-head .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
@@ -220,10 +220,11 @@
   .u-sec { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .foot-actions { display: flex; gap: 2px; }
 
-  .main { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: transparent; }
+  .main { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; background: transparent; }
   .topbar { height: 56px; flex-shrink: 0; background: rgba(255,255,255,0.66); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid rgba(255,255,255,0.75); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .tb-menu-btn { display: none; }
+  .tb-logout-mob { display: none; }
   .tb-title { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tb-right { display: flex; align-items: center; gap: 8px; }
 
@@ -434,6 +435,7 @@
     .sidebar.open { left: 0; }
     .side-backdrop.open { display: block; }
     .tb-menu-btn { display: inline-flex; width: 40px; height: 40px; }
+    .tb-logout-mob { display: inline-flex; width: 38px; height: 38px; }
     .topbar { padding: 0 12px; }
     .topbar .btn-ghost span, .clock-pill { display: none; }
     .content { padding: 14px 12px 32px; }
@@ -580,8 +582,11 @@
             <span class="nav-sub-lbl"><span class="nav-sub-dot" style="background:#7c3aed"></span>Zoom Virtual</span>
             <span class="nav-sub-cnt" id="nb-virtual">0</span>
           </button>
-          <button type="button" class="nav-sub" data-v="mine" onclick="switchView('mine')">
-            <span class="nav-sub-lbl">Tabel Jadwal</span>
+          <button type="button" class="nav-sub" data-v="mine" data-ms-nav="all" onclick="openMeetingTable('all')">
+            <span class="nav-sub-lbl">Jadwal Meeting</span>
+          </button>
+          <button type="button" class="nav-sub" data-v="mine" data-ms-nav="mine" onclick="openMeetingTable('mine')">
+            <span class="nav-sub-lbl">My Book</span>
             <span class="nav-sub-cnt" id="nb-mine" style="display:none">0</span>
           </button>
         </div>
@@ -670,6 +675,9 @@
         <button type="button" id="btn-top-primary" class="btn btn-primary" onclick="onTopPrimaryClick()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span id="btn-top-lbl">Booking</span>
+        </button>
+        <button type="button" class="btn btn-danger btn-icon tb-logout-mob" onclick="doLogout()" title="Keluar" aria-label="Keluar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
       </div>
     </header>
@@ -1438,7 +1446,21 @@
     });
   };
 
-  window.doLogout = function () {
+  var _idleTimer = null;
+  var IDLE_LIMIT_MS = 30 * 60 * 1000; // 30 menit tidak aktif -> auto logout
+  function resetIdleTimer() {
+    if (!_session) return;
+    clearTimeout(_idleTimer);
+    _idleTimer = setTimeout(function () {
+      if (_session) doLogout('Sesi berakhir otomatis karena tidak aktif selama 30 menit.');
+    }, IDLE_LIMIT_MS);
+  }
+  ['mousemove', 'keydown', 'click', 'touchstart', 'scroll'].forEach(function (evt) {
+    document.addEventListener(evt, resetIdleTimer, { passive: true });
+  });
+
+  window.doLogout = function (reasonMsg) {
+    clearTimeout(_idleTimer);
     api('logout').catch(function () {});
     _session = null;
     _csrfToken = '';
@@ -1446,6 +1468,11 @@
     document.getElementById('login-pin').value = '';
     var btn = document.getElementById('btn-login');
     btn.disabled = false; btn.textContent = 'Masuk';
+    if (reasonMsg) {
+      var err = document.getElementById('login-err');
+      if (err) { err.textContent = reasonMsg; err.classList.add('show'); }
+      toast(reasonMsg, 'err');
+    }
   };
 
   var _activeView = 'calendar';
@@ -1466,6 +1493,7 @@
   }
 
   function enterApp() {
+    resetIdleTimer();
     document.body.classList.add('logged-in');
     document.getElementById('u-av').textContent = (_session.nama || 'U').charAt(0).toUpperCase();
     document.getElementById('u-name').textContent = _session.nama || '-';
@@ -1520,10 +1548,12 @@
     document.querySelectorAll('.nav-sub[data-v]').forEach(function (b) {
       var bv = b.getAttribute('data-v');
       var brf = b.getAttribute('data-rf');
+      var bms = b.getAttribute('data-ms-nav');
       if (v === 'calendar' && bv === 'calendar') b.classList.toggle('active', brf === _roomFilter);
+      else if (v === 'mine' && bv === 'mine') b.classList.toggle('active', bms === _mineScope);
       else b.classList.toggle('active', bv === v);
     });
-    var titles = { calendar: 'Kalender Meeting', mine: 'Tabel Jadwal Meeting', 'edoc-out': 'E-DOC · Dokumen Keluar', 'edoc-in': 'E-DOC · Dokumen Masuk', users: 'Pengguna & Akses Modul' };
+    var titles = { calendar: 'Kalender Meeting', mine: _mineScope === 'mine' ? 'My Book' : 'Jadwal Meeting', 'edoc-out': 'E-DOC · Dokumen Keluar', 'edoc-in': 'E-DOC · Dokumen Masuk', users: 'Pengguna & Akses Modul' };
     document.getElementById('tb-title').textContent = titles[v] || 'General Support Portal';
 
     var topBtn = document.getElementById('btn-top-primary');
@@ -1628,9 +1658,15 @@
     setRoomFilter(_roomFilter);
     toggleSide(false);
   };
-  window.openQuickSearch = function () {
+  window.openMeetingTable = function (scope) {
+    _mineScope = scope === 'mine' ? 'mine' : 'all';
+    document.querySelectorAll('.ptab[data-ms]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-ms') === _mineScope);
+    });
     switchView('mine');
-    setMineScope('all');
+  };
+  window.openQuickSearch = function () {
+    openMeetingTable('all');
     setTimeout(function () {
       var inp = document.getElementById('mine-q');
       if (inp) inp.focus();
@@ -1741,7 +1777,7 @@
       var ds = String(b.startDate || b.start || '').substring(0, 10);
       if (ds.indexOf(prefix) !== 0) return;
       var rk = roomTypeKey(b.room);
-      if (_roomFilter !== 'all' && rk !== _roomFilter) return;
+      if (_roomFilter !== 'all' && !(_roomFilter === 'virtual' ? rk === 'virtual' : (rk === _roomFilter || rk === 'virtual'))) return;
       if (!byDate[ds]) byDate[ds] = [];
       byDate[ds].push(b);
       monthTotal++;
@@ -1817,22 +1853,33 @@
         db.classList.remove('show');
       }
     }
-    var rooms = [
+    function roomVisibleInFilter(rk) {
+      if (_roomFilter === 'all') return true;
+      if (_roomFilter === 'virtual') return rk === 'virtual';
+      return rk === _roomFilter || rk === 'virtual';
+    }
+    var allRooms = [
       { key: 'besar', name: 'Ruang Meeting Besar', label: 'Besar' },
       { key: 'kecil', name: 'Ruang Meeting Kecil', label: 'Kecil' },
       { key: 'virtual', name: 'Ruang Meeting Virtual', label: 'Zoom' }
     ];
+    var rooms = allRooms.filter(function (rm) { return roomVisibleInFilter(rm.key); });
+    var headEl = document.querySelector('.room-cols-head');
+    if (headEl) headEl.style.gridTemplateColumns = '44px repeat(' + rooms.length + ', minmax(0, 1fr))';
     document.querySelectorAll('.rch-cell[data-rc]').forEach(function (el) {
       var rk = el.getAttribute('data-rc');
+      var vis = roomVisibleInFilter(rk);
+      el.style.display = vis ? '' : 'none';
       el.classList.toggle('active', _roomFilter === 'all' || _roomFilter === rk);
     });
     var dayItems = _bookings.filter(function (b) {
       return String(b.status || '').toLowerCase() !== 'cancelled' &&
-             String(b.startDate || b.start || '').substring(0, 10) === _selDate;
+             String(b.startDate || b.start || '').substring(0, 10) === _selDate &&
+             roomVisibleInFilter(roomTypeKey(b.room));
     });
-    document.getElementById('day-sub').textContent = dayItems.length + ' jadwal aktif di 3 ruangan · klik slot kosong untuk pesan';
+    document.getElementById('day-sub').textContent = dayItems.length + ' jadwal aktif di ' + rooms.length + ' ruangan · klik slot kosong untuk pesan';
 
-    var html = '<div class="slot-grid-3">';
+    var html = '<div class="slot-grid-3" style="grid-template-columns:44px repeat(' + rooms.length + ', minmax(0, 1fr))">';
     for (var h = 8; h <= 17; h++) {
       var rowIdx = h - 7;
       html += '<div class="slot-time" style="grid-column:1;grid-row:' + rowIdx + '">' + String(h).padStart(2, '0') + ':00</div>';
@@ -1929,7 +1976,8 @@
       var items = _bookings.filter(function (b) {
         if (String(b.status || '').toLowerCase() === 'cancelled') return false;
         if (String(b.startDate || b.start || '').substring(0, 10) !== dy.ymd) return false;
-        if (_roomFilter !== 'all' && roomTypeKey(b.room) !== _roomFilter) return false;
+        var rkG = roomTypeKey(b.room);
+        if (_roomFilter !== 'all' && !(_roomFilter === 'virtual' ? rkG === 'virtual' : (rkG === _roomFilter || rkG === 'virtual'))) return false;
         return true;
       }).sort(function (a, b) { return String(a.start || '').localeCompare(String(b.start || '')); });
       weekCount += items.length;
@@ -2041,6 +2089,13 @@
     document.querySelectorAll('.ptab[data-ms]').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-ms') === _mineScope);
     });
+    if (_activeView === 'mine') {
+      document.querySelectorAll('.nav-sub[data-v="mine"]').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-ms-nav') === _mineScope);
+      });
+      var tbT = document.getElementById('tb-title');
+      if (tbT) tbT.textContent = _mineScope === 'mine' ? 'My Book' : 'Jadwal Meeting';
+    }
     renderMine();
   };
   function renderMine() {

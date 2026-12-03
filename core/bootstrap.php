@@ -70,8 +70,9 @@ function init_api_request(): void
 {
     header('Content-Type: application/json; charset=utf-8');
     header('X-Content-Type-Options: nosniff');
-    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Frame-Options: DENY');
     header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
     header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 
     // CORS ketat hanya jika APP_URL dikonfigurasi dan cocok
@@ -96,13 +97,14 @@ function init_api_request(): void
 
         ini_set('session.use_strict_mode', '1');
         ini_set('session.use_only_cookies', '1');
+        ini_set('session.gc_maxlifetime', '14400');
         session_name('PNS_GS_SID');
         session_set_cookie_params([
-            'lifetime' => 60 * 60 * 12, // 12 jam
+            'lifetime' => 0, // Session cookie: otomatis hilang saat browser ditutup
             'path'     => '/',
             'secure'   => $isHttps,
             'httponly' => true,
-            'samesite' => 'Lax',
+            'samesite' => 'Strict',
         ]);
         session_start();
     }
@@ -112,10 +114,35 @@ function init_api_request(): void
     }
 }
 
+const SESSION_IDLE_TTL = 1800;  // 30 menit tidak aktif -> auto logout
+const SESSION_ABS_TTL  = 14400; // Maksimal 4 jam sejak login -> wajib login ulang
+
+function destroy_session_clean(): void
+{
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
+    }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_destroy();
+    }
+}
+
 function client_ip(): string
 {
-    // Hanya percaya REMOTE_ADDR untuk rate limit agar tidak bisa di-spoof header
-    return substr((string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'), 0, 45);
+    $remote = (string)($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    // Di balik reverse proxy Docker (NPM), ambil X-Real-IP / X-Forwarded-For jika remote adalah private subnet
+    if (preg_match('/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/', $remote)) {
+        $fwd = (string)($_SERVER['HTTP_X_REAL_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '');
+        if ($fwd !== '') {
+            $first = trim(explode(',', $fwd)[0]);
+            if (filter_var($first, FILTER_VALIDATE_IP)) {
+                return substr($first, 0, 45);
+            }
+        }
+    }
+    return substr($remote, 0, 45);
 }
 
 function json_ok(mixed $data = null, int $status = 200): never
@@ -179,20 +206,40 @@ function format_user_session(array $row): array
     ];
 }
 
-function current_user(PDO $pdo): ?array
+function current_user(PDO $pdo, bool $touchActivity = true): ?array
 {
     $uid = (int)($_SESSION['pns_uid'] ?? 0);
     if ($uid <= 0) {
         return null;
     }
+    $now = time();
+    $lastAct = (int)($_SESSION['last_activity'] ?? 0);
+    $loginAt = (int)($_SESSION['login_at'] ?? 0);
+    $uaHash = hash('sha256', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
+
+    // Cek idle timeout (30 menit), batas absolut (4 jam), & binding User-Agent
+    if (
+        ($lastAct > 0 && ($now - $lastAct) > SESSION_IDLE_TTL) ||
+        ($loginAt > 0 && ($now - $loginAt) > SESSION_ABS_TTL) ||
+        (!empty($_SESSION['ua_hash']) && !hash_equals((string)$_SESSION['ua_hash'], $uaHash))
+    ) {
+        destroy_session_clean();
+        return null;
+    }
+
     $st = $pdo->prepare('SELECT * FROM users WHERE id = ? AND is_active = 1 LIMIT 1');
     $st->execute([$uid]);
     $row = $st->fetch();
     if (!$row) {
-        unset($_SESSION['pns_uid']);
+        destroy_session_clean();
         return null;
     }
-    return format_user_session($row);
+    if ($touchActivity) {
+        $_SESSION['last_activity'] = $now;
+    }
+    $out = format_user_session($row);
+    $out['idleTimeoutSec'] = SESSION_IDLE_TTL;
+    return $out;
 }
 
 function require_auth(PDO $pdo): array
@@ -231,7 +278,7 @@ function user_can_module(array $u, string $module): bool
     return in_array(strtolower($module), $mods, true);
 }
 
-// 4. Rate Limiting Login (maks 10 gagal / 15 menit)
+// 4. Rate Limiting Login (maks 5 gagal / 15 menit)
 function check_login_rate_limit(PDO $pdo, string $identifier): void
 {
     $ip = client_ip();
@@ -241,8 +288,8 @@ function check_login_rate_limit(PDO $pdo, string $identifier): void
            AND attempted_at >= (NOW() - INTERVAL '15 minutes')"
     );
     $st->execute([$ip, strtolower($identifier)]);
-    if ((int)$st->fetchColumn() >= 10) {
-        json_err('Terlalu banyak percobaan login gagal. Coba lagi dalam 15 menit.', 429);
+    if ((int)$st->fetchColumn() >= 5) {
+        json_err('Terlalu banyak percobaan login gagal (maks 5x). Akun/IP dikunci sementara 15 menit.', 429);
     }
 }
 
@@ -286,7 +333,8 @@ function audit_log(PDO $pdo, ?array $actor, string $action, string $entityType, 
 function handle_shared_action(PDO $pdo, string $action, array $in): bool
 {
     if ($action === 'getMe') {
-        $u = current_user($pdo);
+        // Jangan perpanjang last_activity saat pengecekan pasif
+        $u = current_user($pdo, false);
         json_ok([
             'authenticated' => $u !== null,
             'user'          => $u,
@@ -295,32 +343,23 @@ function handle_shared_action(PDO $pdo, string $action, array $in): bool
     }
 
     if ($action === 'logout') {
-        $u = current_user($pdo);
+        $u = current_user($pdo, false);
         if ($u) {
             audit_log($pdo, $u, 'logout', 'user', (string)$u['id'], 'Logout sesi');
         }
-        $_SESSION = [];
-        if (ini_get('session.use_cookies')) {
-            $p = session_get_cookie_params();
-            setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
-        }
-        session_destroy();
+        destroy_session_clean();
         json_ok(['loggedOut' => true]);
     }
 
     if ($action === 'getMasterOptions') {
-        // Hanya kirim kolom minimal untuk dropdown pilih nama (tanpa email/pin_hash/NIK penuh)
+        // Minimalkan eksposur PII: jangan kirim role/isAdmin/email/NIK sebelum login
         $rows = $pdo->query(
-            'SELECT nama, section, role FROM users WHERE is_active = 1 ORDER BY nama ASC'
+            'SELECT nama, section FROM users WHERE is_active = 1 ORDER BY nama ASC'
         )->fetchAll();
         $users = array_map(static function (array $r): array {
-            $role = strtolower((string)$r['role']);
             return [
                 'nama'    => (string)$r['nama'],
                 'section' => (string)$r['section'],
-                'role'    => $role,
-                'isAdmin' => $role === 'admin',
-                'isGs'    => $role === 'gs' || $role === 'admin',
             ];
         }, $rows);
         json_ok(['users' => $users]);
@@ -346,15 +385,21 @@ function handle_shared_action(PDO $pdo, string $action, array $in): bool
 
         if (!$row || !password_verify($pin, (string)$row['pin_hash'])) {
             record_login_failure($pdo, $ident);
+            usleep(350000); // Anti brute-force & timing mitigation
             json_err('Nama/NIK atau PIN salah.', 401);
         }
 
         clear_login_failures($pdo, $ident);
         session_regenerate_id(true);
+        $now = time();
         $_SESSION['pns_uid'] = (int)$row['id'];
+        $_SESSION['login_at'] = $now;
+        $_SESSION['last_activity'] = $now;
+        $_SESSION['ua_hash'] = hash('sha256', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
         $user = format_user_session($row);
+        $user['idleTimeoutSec'] = SESSION_IDLE_TTL;
         audit_log($pdo, $user, 'login', 'user', (string)$user['id'], 'Login berhasil');
         json_ok($user);
     }
@@ -362,27 +407,33 @@ function handle_shared_action(PDO $pdo, string $action, array $in): bool
     if ($action === 'changePin') {
         $u = require_auth($pdo);
         require_csrf();
+        check_login_rate_limit($pdo, 'pin_' . $u['id']);
 
         $oldPin = trim((string)($in['oldPin'] ?? ''));
         $newPin = trim((string)($in['newPin'] ?? ''));
-        if ($oldPin === '' || strlen($newPin) < 4 || strlen($newPin) > 12) {
-            json_err('PIN baru harus 4–12 karakter.', 400);
+        if ($oldPin === '' || strlen($newPin) < 6 || strlen($newPin) > 12) {
+            json_err('PIN baru minimal 6–12 karakter agar aman.', 400);
         }
-        if ($newPin === '1234') {
-            json_err('PIN baru tidak boleh sama dengan PIN default (1234).', 400);
+        $weakPins = ['1234', '123456', '654321', '000000', '111111', '222222', '123123', 'password'];
+        if (in_array(strtolower($newPin), $weakPins, true)) {
+            json_err('PIN terlalu mudah ditebak. Gunakan kombinasi yang lebih kuat.', 400);
         }
 
         $st = $pdo->prepare('SELECT pin_hash FROM users WHERE id = ? LIMIT 1');
         $st->execute([$u['id']]);
         $curHash = (string)$st->fetchColumn();
         if (!password_verify($oldPin, $curHash)) {
+            record_login_failure($pdo, 'pin_' . $u['id']);
+            usleep(350000);
             json_err('PIN lama yang Anda masukkan salah!', 400);
         }
 
+        clear_login_failures($pdo, 'pin_' . $u['id']);
         $newHash = password_hash($newPin, PASSWORD_BCRYPT);
         $upd = $pdo->prepare('UPDATE users SET pin_hash = ?, is_default_pin = 0 WHERE id = ?');
         $upd->execute([$newHash, $u['id']]);
 
+        session_regenerate_id(true);
         audit_log($pdo, $u, 'change_pin', 'user', (string)$u['id'], 'Perubahan PIN mandiri');
         json_ok(['message' => 'PIN berhasil diperbarui.']);
     }
